@@ -48,7 +48,13 @@ pub fn derive_type_error_enum_int(
             };
             let spec_case = ScSpecUdtErrorEnumCaseV0 {
                 doc: docs_from_attrs(&v.attrs),
-                name: name.try_into().unwrap_or_else(|_| StringM::default()),
+                name: name.try_into().unwrap_or_else(|_| {
+                    errors.push(Error::new(
+                        ident.span(),
+                        "enum variant name is too long, must be no more than 60 bytes",
+                    ));
+                    StringM::default()
+                }),
                 value: discriminant,
             };
             let try_from = quote! { #discriminant => Self::#ident };
