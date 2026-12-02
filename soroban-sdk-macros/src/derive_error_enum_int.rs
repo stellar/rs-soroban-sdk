@@ -51,7 +51,7 @@ pub fn derive_type_error_enum_int(
                 name: name.try_into().unwrap_or_else(|_| {
                     errors.push(Error::new(
                         ident.span(),
-                        "enum variant name is too long, must be no more than 60 bytes",
+                        format!("enum variant name is too long: {}, max is 60", name.len()),
                     ));
                     StringM::default()
                 }),
