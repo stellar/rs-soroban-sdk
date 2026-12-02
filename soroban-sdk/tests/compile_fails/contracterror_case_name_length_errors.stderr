@@ -1,0 +1,5 @@
+error: enum variant name is too long, must be no more than 60 bytes
+ --> tests/compile_fails/contracterror_case_name_length_errors.rs:9:5
+  |
+9 |     BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB = 2,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
