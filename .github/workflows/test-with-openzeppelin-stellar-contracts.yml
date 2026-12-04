@@ -16,6 +16,7 @@ concurrency:
 # compiles it. No permissions ensures that any exploit in an external
 # repository does not gain access to anything in this repo.
 permissions: {}
+cache-mode: read
 
 jobs:
   collect-crates:
