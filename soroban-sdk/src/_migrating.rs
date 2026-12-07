@@ -80,14 +80,22 @@
 //!    [`ContractExecutable::Wasm`].
 //!
 //!    ```
-//!    use soroban_sdk::{contract, contractimpl, BytesN, ContractExecutable, Env};
+//!    use soroban_sdk::{
+//!        contract, contractimpl, symbol_short, Address, BytesN, ContractExecutable, Env,
+//!    };
 //!
 //!    #[contract]
 //!    pub struct Contract;
 //!
 //!    #[contractimpl]
 //!    impl Contract {
+//!        pub fn __constructor(env: Env, admin: Address) {
+//!            env.storage().instance().set(&symbol_short!("admin"), &admin);
+//!        }
+//!
 //!        pub fn upgrade(env: Env, wasm_hash: BytesN<32>) {
+//!            let admin: Address = env.storage().instance().get(&symbol_short!("admin")).unwrap();
+//!            admin.require_auth();
 //!            // 👇 👀 Replaces update_current_contract_wasm, and takes any executable.
 //!            env.deployer()
 //!                .update_current_contract(ContractExecutable::Wasm(wasm_hash));
@@ -99,13 +107,15 @@
 //!    # }
 //!    # #[cfg(feature = "testutils")]
 //!    # fn main() {
+//!        # use soroban_sdk::testutils::Address as _;
 //!        let env = Env::default();
-//!        let contract_address = env.register(Contract, ());
+//!        let admin = Address::generate(&env);
+//!        let contract_address = env.register(Contract, (&admin,));
 //!        let contract = ContractClient::new(&env, &contract_address);
 //!        // Upload the contract code before using it as the executable.
 //!        const WASM: &[u8] = include_bytes!("../doctest_fixtures/contract.wasm");
 //!        let wasm_hash = env.deployer().upload_contract_wasm(WASM);
-//!        contract.upgrade(&wasm_hash);
+//!        contract.mock_all_auths().upgrade(&wasm_hash);
 //!    }
 //!    # #[cfg(not(feature = "testutils"))]
 //!    # fn main() { }
