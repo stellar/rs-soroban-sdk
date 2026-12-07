@@ -107,7 +107,7 @@
 //!    # }
 //!    # #[cfg(feature = "testutils")]
 //!    # fn main() {
-//!        # use soroban_sdk::testutils::Address as _;
+//!        use soroban_sdk::testutils::Address as _;
 //!        let env = Env::default();
 //!        let admin = Address::generate(&env);
 //!        let contract_address = env.register(Contract, (&admin,));
