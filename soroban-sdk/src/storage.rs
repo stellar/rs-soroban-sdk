@@ -103,7 +103,11 @@ impl Storage {
     /// values.
     ///
     /// This should be used for data that needs to only exist for a limited
-    /// period of time, such as oracle data, claimable balances, offer, etc.
+    /// period of time, such as oracle data, offer, etc.
+    ///
+    /// Temporary storage should not be used for data that represents value,
+    /// such as balances, because the data is permanently lost when the entry
+    /// expires. Use Persistent storage for such data.
     pub fn temporary(&self) -> Temporary {
         debug_assert_in_contract!(self.env);
 
