@@ -74,6 +74,14 @@ impl<'w> Register for &'w [u8] {
     }
 }
 
+/// A snapshot of the state of a test [`Env`].
+///
+/// Contains the [`Env`]'s [`Generators`], the authorizations and events that
+/// have occurred, and the ledger info and state.
+///
+/// Create one with [`Env::to_snapshot`] and load one with
+/// [`Env::from_snapshot`] to save and later restore the state of a test. For
+/// ledger info and state only, see [`LedgerSnapshot`].
 #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub struct Snapshot {
@@ -196,6 +204,16 @@ impl AuthSnapshot {
     }
 }
 
+/// Counters a test [`Env`] uses to generate values, such as addresses, nonces,
+/// mux ids, and Wasm hashes.
+///
+/// Generated values are sequential, starting from 1. Generated addresses and
+/// Wasm hashes are 24 zero bytes followed by the counter as 8 big-endian bytes.
+///
+/// Generators are saved in a [`Snapshot`] and restored by
+/// [`Env::from_snapshot`]. They are not saved in a [`LedgerSnapshot`], and an
+/// [`Env`] created with [`Env::from_ledger_snapshot`] starts with new
+/// generators.
 #[derive(Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub struct Generators {
