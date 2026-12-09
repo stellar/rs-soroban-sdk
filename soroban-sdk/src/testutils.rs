@@ -588,6 +588,13 @@ pub trait Address {
     /// Implementation note: this always builds the contract addresses now. This
     /// shouldn't normally matter though, as contracts should be agnostic to
     /// the underlying Address value.
+    ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated address may not be unique and may already be in use
+    /// in the loaded ledger state. To save and restore a test's state use
+    /// [`Env::to_snapshot`] and [`Env::from_snapshot`], where this does not
+    /// happen.
     fn generate(env: &Env) -> crate::Address;
 }
 
@@ -596,6 +603,13 @@ pub trait MuxedAddress {
     ///
     /// Note, the underlying `Address` will be an account (not contract)
     /// address. Use [`MuxedAddress::new`] to multiplex a contract address.
+    ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated muxed address may not be unique and may already be
+    /// in use in the loaded ledger state. To save and restore a test's state
+    /// use [`Env::to_snapshot`] and [`Env::from_snapshot`], where this does not
+    /// happen.
     fn generate(env: &Env) -> crate::MuxedAddress;
 
     /// Returns a new `MuxedAddress` that has the same `Address` part as the

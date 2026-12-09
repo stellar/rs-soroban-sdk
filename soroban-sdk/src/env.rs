@@ -840,6 +840,13 @@ impl Env {
     /// If you need to specify the address the contract should be registered at,
     /// use [`Env::register_at`].
     ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated contract address may not be unique and may already
+    /// be in use in the loaded ledger state. To save and restore a test's state
+    /// use [`Env::to_snapshot`] and [`Env::from_snapshot`], where this does not
+    /// happen.
+    ///
     /// ### Authorization
     ///
     /// If the contract has a constructor, it is called during registration
@@ -998,6 +1005,13 @@ impl Env {
     /// A new Wasm hash is generated for every call. If you need to specify the
     /// Wasm hash the contract should be uploaded to, use [`Env::upload_at`].
     ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated Wasm hash may not be unique and may already be in
+    /// use in the loaded ledger state. To save and restore a test's state use
+    /// [`Env::to_snapshot`] and [`Env::from_snapshot`], where this does not
+    /// happen.
+    ///
     /// Returns the Wasm hash the contract was uploaded to.
     ///
     /// ### Examples
@@ -1086,6 +1100,13 @@ impl Env {
     ///
     /// If a contract has a constructor defined, then it will be called with
     /// no arguments. If a constructor takes arguments, use `register`.
+    ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated contract address may not be unique and may already
+    /// be in use in the loaded ledger state. To save and restore a test's state
+    /// use [`Env::to_snapshot`] and [`Env::from_snapshot`], where this does not
+    /// happen.
     ///
     /// The constructor call has authorization mocked, the same as
     /// [`register`][Self::register]; see that function for how to test
@@ -1187,6 +1208,13 @@ impl Env {
     /// with that contract ID. Providing `None` causes the Env to generate a new
     /// contract ID that is assigned to the contract.
     ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated contract address may not be unique and may already
+    /// be in use in the loaded ledger state. To save and restore a test's state
+    /// use [`Env::to_snapshot`] and [`Env::from_snapshot`], where this does not
+    /// happen.
+    ///
     /// If the contract has a constructor, it is called during registration
     /// with authorization mocked, the same as [`register`][Self::register];
     /// see that function for how to test constructor authorization.
@@ -1267,6 +1295,13 @@ impl Env {
     /// The contract will wrap a randomly-generated Stellar asset. This function
     /// is useful for using in the tests when an arbitrary token contract
     /// instance is needed.
+    ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated asset and contract address may not be unique and may
+    /// already be in use in the loaded ledger state. To save and restore a
+    /// test's state use [`Env::to_snapshot`] and [`Env::from_snapshot`], where
+    /// this does not happen.
     pub fn register_stellar_asset_contract_v2(&self, admin: Address) -> StellarAssetContract {
         let issuer_pk = self.with_generator(|mut g| g.address());
         let issuer_id = xdr::AccountId(xdr::PublicKey::PublicKeyTypeEd25519(xdr::Uint256(
@@ -1336,6 +1371,13 @@ impl Env {
     /// The contract will wrap a randomly-generated Stellar asset. This function
     /// is useful for using in the tests when an arbitrary token contract
     /// instance is needed.
+    ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the generated asset and contract address may not be unique and may
+    /// already be in use in the loaded ledger state. To save and restore a
+    /// test's state use [`Env::to_snapshot`] and [`Env::from_snapshot`], where
+    /// this does not happen.
     #[deprecated(note = "use [Env::register_stellar_asset_contract_v2]")]
     pub fn register_stellar_asset_contract(&self, admin: Address) -> Address {
         self.register_stellar_asset_contract_v2(admin).address()
@@ -1420,6 +1462,13 @@ impl Env {
     /// Authorizations not matching a mocked auth will fail.
     ///
     /// To mock all auths, use [`mock_all_auths`][Self::mock_all_auths].
+    ///
+    /// If the [Env] was created with [`Env::from_ledger_snapshot`] or
+    /// [`Env::from_ledger_snapshot_file`] from a ledger snapshot taken from a
+    /// test, the nonces generated for the mocked authorizations may not be
+    /// unique and may already be in use in the loaded ledger state. To save and
+    /// restore a test's state use [`Env::to_snapshot`] and
+    /// [`Env::from_snapshot`], where this does not happen.
     ///
     /// ### Examples
     /// ```
