@@ -9,8 +9,7 @@ Always reference these instructions first and fallback to search or bash command
 ### Bootstrap and Setup
 - Install Rust toolchain:
   - `curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh`
-  - `rustup install stable`
-  - `rustup +stable target add wasm32v1-none`
+  - `rustup toolchain install` (from the repository root, installs the version pinned in `rust-toolchain.toml` with the wasm32v1-none target)
 - Install Rust nightly (required for documentation):
   - `rustup install nightly`
   - `rustup +nightly target add wasm32v1-none`
@@ -87,7 +86,7 @@ After making changes to the SDK, always validate with these scenarios:
 ### Important Files
 - `Cargo.toml` - Workspace configuration
 - `Makefile` - Common development commands
-- `rust-toolchain.toml` - Specifies stable toolchain with wasm32v1-none target
+- `rust-toolchain.toml` - Pins the rust version used for development and CI's latest rust jobs, with wasm32v1-none target
 - `.github/workflows/rust.yml` - CI pipeline configuration
 - `deny.toml` - Dependency and license validation
 

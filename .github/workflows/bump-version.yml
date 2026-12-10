@@ -26,7 +26,6 @@ jobs:
     - uses: actions/checkout@v7
       with:
         ref: 'release/v${{ inputs.version }}'
-    - run: rustup update
     - run: rustup install nightly
     - name: Update fuzz Cargo.lock
       run: cargo +nightly update --manifest-path tests/fuzz/fuzz/Cargo.toml soroban-sdk
