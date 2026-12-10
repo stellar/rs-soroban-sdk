@@ -318,6 +318,45 @@ pub trait Ledger {
     /// Sets the timestamp.
     fn set_timestamp(&self, timestamp: u64);
 
+    /// Advances the ledger to the next ledger.
+    ///
+    /// Helpful for tests that span multiple ledgers.
+    ///
+    /// Increments the sequence number by 1, and the timestamp by a
+    /// pseudo-random number of seconds between 1 and an undefined upper bound.
+    ///
+    /// Note that ledger close times on network can change both over time and
+    /// due to network protocol upgrades. Contracts should not rely on a
+    /// specific relationship between ledger timestamps and sequence number. In
+    /// a similar fashion to live networks the lower and upper bounds used by
+    /// this function may change in any release.
+    ///
+    /// The increment is deterministic to ensure test reproducibility.
+    ///
+    /// ### Panics
+    ///
+    /// If the sequence number or timestamp overflows. This is unlikely in
+    /// practice, and only occurs if the ledger has been set to a sequence
+    /// number or timestamp at or near its maximum value.
+    ///
+    /// ### Examples
+    ///
+    /// ```
+    /// use soroban_sdk::{testutils::Ledger as _, Env};
+    ///
+    /// let env = Env::default();
+    /// let start = env.ledger().get();
+    ///
+    /// for _ in 0..10 {
+    ///     env.ledger().next();
+    ///     // Invoke contracts in this ledger...
+    /// }
+    ///
+    /// assert_eq!(env.ledger().sequence(), start.sequence_number + 10);
+    /// assert!(env.ledger().timestamp() >= start.timestamp + 10);
+    /// ```
+    fn next(&self);
+
     /// Sets the network ID.
     fn set_network_id(&self, network_id: [u8; 32]);
 
