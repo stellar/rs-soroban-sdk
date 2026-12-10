@@ -217,6 +217,10 @@ impl Default for Env {
         }
     }
 
+    /// Create an Env for use in tests.
+    ///
+    /// The ledger starts with a sequence number of `1` and a timestamp of `1`.
+    /// Use [`Ledger`][crate::testutils::Ledger] to change them.
     #[cfg(any(test, feature = "testutils"))]
     fn default() -> Self {
         Self::new_with_config(EnvTestConfig::default())
@@ -680,6 +684,9 @@ impl Env {
     }
 
     /// Create an Env with the test config.
+    ///
+    /// The ledger starts with a sequence number of `1` and a timestamp of `1`.
+    /// Use [`Ledger`][crate::testutils::Ledger] to change them.
     pub fn new_with_config(config: EnvTestConfig) -> Env {
         struct EmptySnapshotSource();
 

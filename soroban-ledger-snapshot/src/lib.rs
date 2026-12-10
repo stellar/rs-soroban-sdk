@@ -262,8 +262,8 @@ impl Default for LedgerSnapshot {
     fn default() -> Self {
         Self {
             protocol_version: meta::INTERFACE_VERSION.protocol,
-            sequence_number: Default::default(),
-            timestamp: Default::default(),
+            sequence_number: 1,
+            timestamp: 1,
             network_id: Default::default(),
             base_reserve: Default::default(),
             ledger_entries: Vec::default(),

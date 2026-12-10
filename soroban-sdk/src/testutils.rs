@@ -302,6 +302,9 @@ pub(crate) fn default_ledger_info() -> LedgerInfo {
 }
 
 /// Test utilities for [`Ledger`][crate::ledger::Ledger].
+///
+/// An [`Env`] created with [`Env::default`] starts with a ledger sequence
+/// number of `1` and a timestamp of `1`.
 pub trait Ledger {
     /// Set ledger info.
     fn set(&self, l: LedgerInfo);
