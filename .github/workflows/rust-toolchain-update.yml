@@ -1,0 +1,56 @@
+name: Rust Toolchain Update
+
+# CI uses the rust version pinned in rust-toolchain.toml, so that release
+# branches keep building with the rust version from when they were cut. This
+# keeps the pin on main current by opening a PR when a new stable rust is out.
+
+on:
+  schedule:
+  - cron: '0 6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+defaults:
+  run:
+    shell: bash
+
+jobs:
+
+  update:
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+    - name: Pin the latest stable rust version
+      id: pin
+      run: |
+        # The release manifest rustup itself reads to install stable.
+        version="$(curl -sSf https://static.rust-lang.org/dist/channel-rust-stable.toml \
+          | sed -n '/^\[pkg\.rust\]$/,/^version/s/^version = "\([^ ]*\) .*/\1/p')"
+        test -n "$version"
+        sed -i "s/^channel = .*/channel = \"$version\"/" rust-toolchain.toml
+        echo "version=$version" >> $GITHUB_OUTPUT
+    - name: Open a pull request
+      env:
+        GH_TOKEN: ${{ github.token }}
+        VERSION: ${{ steps.pin.outputs.version }}
+      run: |
+        if git diff --quiet; then
+          echo "rust-toolchain.toml already pins $VERSION"
+          exit 0
+        fi
+        branch="rust/$VERSION"
+        if git ls-remote --exit-code --heads origin "$branch"; then
+          echo "Branch $branch already exists"
+          exit 0
+        fi
+        git config user.name 'github-actions[bot]'
+        git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+        git switch -c "$branch"
+        git commit -am "Update rust toolchain to $VERSION"
+        git push origin "$branch"
+        gh pr create \
+          --title "Update rust toolchain to $VERSION" \
+          --body "Updates the rust version pinned in rust-toolchain.toml, which CI uses as the latest rust version, to the latest stable."

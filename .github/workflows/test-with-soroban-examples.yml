@@ -63,10 +63,12 @@ jobs:
         ref: main
         path: soroban-examples
 
-    - name: Install Rust
+    - name: Install and use latest rust version pinned in rs-soroban-sdk's rust-toolchain.toml
+      if: matrix.rust == 'latest'
+      working-directory: rs-soroban-sdk
       run: |
-        rustup update
-        rustup target add wasm32v1-none
+        rustup toolchain install
+        echo RUSTUP_TOOLCHAIN="$(rustup show active-toolchain | cut -d' ' -f1)" >> $GITHUB_ENV
 
     - name: Install and use beta or nightly rust version
       if: matrix.rust != 'latest'

@@ -1,4 +1,4 @@
 [toolchain]
-channel = "stable"
+channel = "1.100.1"
 targets = ["wasm32v1-none"]
 components = ["rustc", "cargo", "rustfmt", "clippy", "rust-src"]
