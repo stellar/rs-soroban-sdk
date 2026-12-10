@@ -135,6 +135,29 @@ impl testutils::Ledger for Ledger {
         });
     }
 
+    fn next(&self) {
+        use rand::{Rng, SeedableRng};
+        self.with_mut(|ledger_info| {
+            let mut seed = [0u8; 32];
+            seed[..4].copy_from_slice(&ledger_info.sequence_number.to_be_bytes());
+            seed[4..12].copy_from_slice(&ledger_info.timestamp.to_be_bytes());
+            let mut rng = rand::rngs::StdRng::from_seed(seed);
+            let delta: u64 = if rng.gen_ratio(19, 20) {
+                rng.gen_range(1..=5)
+            } else {
+                rng.gen_range(6..=30)
+            };
+            ledger_info.sequence_number = ledger_info
+                .sequence_number
+                .checked_add(1)
+                .expect("ledger sequence number overflow");
+            ledger_info.timestamp = ledger_info
+                .timestamp
+                .checked_add(delta)
+                .expect("ledger timestamp overflow");
+        });
+    }
+
     fn set_network_id(&self, network_id: [u8; 32]) {
         self.with_mut(|ledger_info| {
             ledger_info.network_id = network_id;
