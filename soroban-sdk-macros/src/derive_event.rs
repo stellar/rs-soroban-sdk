@@ -188,7 +188,10 @@ fn derive_impls(args: &ContractEventArgs, input: &DeriveInput) -> Result<TokenSt
         .iter()
         .map(|field| {
             let ident = field.ident.as_ref().unwrap();
-            let is_topic = field.attrs.iter().any(|a| a.path().is_ident("topic"));
+            let is_topic = field
+                .attrs
+                .iter()
+                .any(|a| a.path().get_ident().is_some_and(|i| i.unraw() == "topic"));
             let location = if is_topic {
                 ScSpecEventParamLocationV0::TopicList
             } else {
