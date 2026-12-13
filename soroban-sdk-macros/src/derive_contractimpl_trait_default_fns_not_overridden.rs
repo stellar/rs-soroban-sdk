@@ -1,4 +1,5 @@
 use crate::{
+    attribute::is_attr_cfg,
     default_crate_path,
     derive_args::derive_args_impl,
     derive_client::derive_client_impl,
@@ -120,7 +121,7 @@ fn derive(args: &Args) -> Result<TokenStream2, Error> {
 fn cfg_condition(attrs: &[Attribute]) -> Result<Option<TokenStream2>, Error> {
     let cfgs = attrs
         .iter()
-        .filter(|attr| attr.path().is_ident("cfg"))
+        .filter(|attr| is_attr_cfg(attr))
         .map(|attr| attr.parse_args::<TokenStream2>().map_err(Error::from))
         .collect::<Result<Vec<_>, Error>>()?;
 
