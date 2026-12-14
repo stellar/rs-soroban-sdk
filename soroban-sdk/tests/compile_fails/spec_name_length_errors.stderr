@@ -27,6 +27,12 @@ note: erroneous constant encountered
    = note: this note originates in the attribute macro `contractevent` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 note: erroneous constant encountered
+  --> tests/compile_fails/spec_name_length_errors.rs:23:14
+   |
+23 | ...l: long_module_name_long_module_name_long_module...le_name_long_module_name_long_module_name_end::T...
+   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^...^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+note: erroneous constant encountered
   --> tests/compile_fails/spec_name_length_errors.rs:21:1
    |
 21 | #[contracttype]
