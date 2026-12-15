@@ -1,15 +1,31 @@
 //! Deploy contains types for deploying contracts.
 //!
-//! Contracts are assigned an ID that is derived from a set of arguments. A
-//! contract may choose which set of arguments to use to deploy with:
+//! Contracts are assigned a deterministic address that is derived from a set
+//! of arguments. A contract may choose which set of arguments to use to
+//! deploy with:
 //!
 //! - [Deployer::with_current_contract] – A contract deployed by the currently
-//! executing contract will have an ID derived from the currently executing
-//! contract's ID.
+//! executing contract will have an address derived from the currently
+//! executing contract's address and a salt.
 //!
 //! The deployer can be created using [Env::deployer].
 //!
+//! Deployment consumes an address permanently. In contracts where
+//! deployment, and allocation of the address, should only be performable by
+//! authorized users, the function should also require auth.
+//!
 //! ### Examples
+//!
+//! The examples below show a contract deploying other contracts with
+//! [Deployer::with_current_contract]: from a Wasm hash, with constructor
+//! arguments, from an executable reference, and deriving the address before
+//! deploying.
+//!
+//! The examples use fixed salts for simplicity. With a fixed salt the first
+//! call fixes the code at that address and can only be called once. If the
+//! salt is an input, the caller chooses the address. If the salt is dynamic
+//! and chosen by the contract, the contract determines the address. If the
+//! Wasm hash is an input, the caller also chooses the code deployed.
 //!
 //! #### Deploy a contract without constructor (or 0-argument constructor)
 //!
@@ -24,6 +40,11 @@
 //! #[contractimpl]
 //! impl Contract {
 //!     pub fn deploy(env: Env, wasm_hash: BytesN<32>) {
+//!         // WARNING: In this example the salt is fixed, so this deployment
+//!         // targets a single address and deployment can only occur once.
+//!         // Deployment consumes the address permanently, and the caller
+//!         // chooses the Wasm. If only authorized users should deploy and
+//!         // allocate the address, require auth here.
 //!         let salt = [0u8; 32];
 //!         let deployer = env.deployer().with_current_contract(salt);
 //!         let contract_address = deployer.deploy_contract(ContractExecutable::Wasm(wasm_hash), ());
@@ -60,6 +81,11 @@
 //! #[contractimpl]
 //! impl Contract {
 //!     pub fn deploy_with_constructor(env: Env, wasm_hash: BytesN<32>) {
+//!         // WARNING: In this example the salt is fixed, so this deployment
+//!         // targets a single address and deployment can only occur once.
+//!         // Deployment consumes the address permanently, and the caller
+//!         // chooses the Wasm. If only authorized users should deploy and
+//!         // allocate the address, require auth here.
 //!         let salt = [1u8; 32];
 //!         let deployer = env.deployer().with_current_contract(salt);
 //!         let contract_address = deployer.deploy_contract(
@@ -117,6 +143,11 @@
 //!
 //!     /// Deploy a contract using the executable reference entry keyed by `name`.
 //!     pub fn deploy(env: Env, name: String) -> Address {
+//!         // WARNING: In this example the salt is fixed, so this deployment
+//!         // targets a single address and deployment can only occur once.
+//!         // Deployment consumes the address permanently, and the caller
+//!         // chooses the executable reference. If only authorized users
+//!         // should deploy and allocate the address, require auth here.
 //!         let salt = [0u8; 32];
 //!         let deployer = env.deployer().with_current_contract(salt);
 //!         deployer.deploy_contract(
