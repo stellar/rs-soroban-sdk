@@ -490,7 +490,11 @@ pub use soroban_sdk_macros::contract;
 /// - **Macro invocations inside the impl block are not expanded by
 ///   `#[contractimpl]`.** Functions that a macro invocation in the block
 ///   generates may become ordinary Rust methods, and may not be exported as
-///   callable contract functions.
+///   callable contract functions. For this reason macro invocations in the
+///   block are a compile error. Write contract functions directly in the block,
+///   or move the macro invocation to an impl block without `#[contractimpl]`.
+///   A macro that generates the whole `#[contractimpl]` impl block, attribute
+///   included, is supported.
 ///
 /// ### Examples
 ///
