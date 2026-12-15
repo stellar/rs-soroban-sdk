@@ -330,8 +330,7 @@ impl Address {
     /// which kind of 'built-in' executable this is (StellarAsset or Account).
     ///
     /// The returned hash is the code the address executes at the time of the
-    /// call, and it can change at any time. A contract can replace its own
-    /// executable with
+    /// call, and it can change. A contract can replace its own executable with
     /// [Deployer::update_current_contract](crate::deploy::Deployer::update_current_contract).
     /// A contract that uses an executable reference
     /// ([ContractExecutable::ExternalRef](crate::ContractExecutable::ExternalRef))
