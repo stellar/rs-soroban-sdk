@@ -215,6 +215,11 @@ impl TryFrom<Address> for AccountId {
     }
 }
 
+/// The executable of an address, as returned by [Address::executable].
+///
+/// For a Wasm contract, `Wasm` holds the hash of the Wasm the contract
+/// currently runs. The contract's code may be set directly, or come from an
+/// executable reference. Either way the hash can change later.
 #[contracttype(crate_path = "crate")]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Executable {
@@ -323,6 +328,16 @@ impl Address {
     /// For Wasm contracts, this also returns the hash of the contract code,
     /// resolving any executable reference if needed. Otherwise, this just returns
     /// which kind of 'built-in' executable this is (StellarAsset or Account).
+    ///
+    /// The returned hash is the code the address executes at the time of the
+    /// call, and it can change at any time. A contract can replace its own
+    /// executable with
+    /// [Deployer::update_current_contract](crate::deploy::Deployer::update_current_contract).
+    /// A contract that uses an executable reference
+    /// ([ContractExecutable::ExternalRef](crate::ContractExecutable::ExternalRef))
+    /// runs whatever Wasm the reference entry points to. The owner of that
+    /// entry can repoint it with
+    /// [ExecutableRefs::set](crate::executable_refs::ExecutableRefs::set).
     pub fn executable(&self) -> Option<Executable> {
         let executable_val: Val =
             Env::get_address_executable(&self.env, self.obj).unwrap_infallible();
