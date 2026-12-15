@@ -38,6 +38,7 @@ mod contract_udt_option;
 mod contract_udt_raw_identifier;
 mod contract_udt_struct;
 mod contract_udt_struct_aliased_import;
+mod contract_udt_struct_empty;
 mod contract_udt_struct_tuple;
 mod contract_udt_tuple_fields;
 mod contractimpl_trait_call_resolution;
