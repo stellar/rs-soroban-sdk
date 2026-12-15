@@ -528,10 +528,15 @@ pub fn contracttype(metadata: TokenStream, input: TokenStream) -> TokenStream {
     let export_error = export_arg_error(&args.export);
     let derived = match &input.data {
         Data::Struct(s) => match s.fields {
+            Fields::Named(_) | Fields::Unnamed(_) if s.fields.is_empty() => Error::new(
+                ident.span(),
+                "structs with no fields are not supported as contract types, contract types must have at least one field",
+            )
+            .to_compile_error(),
             Fields::Named(_) => derive_type_struct(&args.crate_path, vis, ident, attrs, s),
             Fields::Unnamed(_) => derive_type_struct_tuple(&args.crate_path, vis, ident, attrs, s),
             Fields::Unit => Error::new(
-                s.fields.span(),
+                ident.span(),
                 "unit structs are not supported as contract types",
             )
             .to_compile_error(),

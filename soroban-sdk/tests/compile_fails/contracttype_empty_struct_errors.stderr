@@ -1,0 +1,17 @@
+error: structs with no fields are not supported as contract types, contract types must have at least one field
+ --> tests/compile_fails/contracttype_empty_struct_errors.rs:7:12
+  |
+7 | pub struct EmptyNamed {}
+  |            ^^^^^^^^^^
+
+error: structs with no fields are not supported as contract types, contract types must have at least one field
+  --> tests/compile_fails/contracttype_empty_struct_errors.rs:10:12
+   |
+10 | pub struct EmptyTuple();
+   |            ^^^^^^^^^^
+
+error: unit structs are not supported as contract types
+  --> tests/compile_fails/contracttype_empty_struct_errors.rs:13:12
+   |
+13 | pub struct EmptyUnit;
+   |            ^^^^^^^^^
