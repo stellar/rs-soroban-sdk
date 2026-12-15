@@ -215,11 +215,6 @@ impl TryFrom<Address> for AccountId {
     }
 }
 
-/// The executable of an address, as returned by [Address::executable].
-///
-/// For a Wasm contract, `Wasm` holds the hash of the Wasm the contract
-/// currently runs. The contract's code may be set directly, or come from an
-/// executable reference. Either way the hash can change later.
 #[contracttype(crate_path = "crate")]
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub enum Executable {
