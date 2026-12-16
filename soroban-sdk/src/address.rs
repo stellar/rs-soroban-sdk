@@ -335,7 +335,7 @@ impl Address {
     ///
     /// The hash can be relied on for a contract that this contract calls next:
     /// that call executes the returned hash, as long as no other call happens
-    /// between the check and the call. A replacement the called contract makes
+    /// between the check and the call. An upgrade the called contract makes
     /// during the call takes effect only after the call.
     ///
     /// The hash can't be relied on for a contract above this contract in the
