@@ -330,7 +330,7 @@ impl Address {
     /// A contract that uses an executable reference
     /// ([ContractExecutable::ExternalRef](crate::ContractExecutable::ExternalRef))
     /// runs whatever Wasm the reference entry points to. The owner of that
-    /// entry can repoint it with
+    /// entry can change it with
     /// [ExecutableRefs::set](crate::executable_refs::ExecutableRefs::set).
     ///
     /// The hash can be relied on for a contract that this contract calls next:
