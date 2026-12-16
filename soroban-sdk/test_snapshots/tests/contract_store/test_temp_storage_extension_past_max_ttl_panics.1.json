@@ -11,8 +11,8 @@
   ],
   "ledger": {
     "protocol_version": 30,
-    "sequence_number": 1,
-    "timestamp": 1,
+    "sequence_number": 2,
+    "timestamp": 1000000000,
     "network_id": "0000000000000000000000000000000000000000000000000000000000000000",
     "base_reserve": 0,
     "min_persistent_entry_ttl": 4096,
@@ -44,7 +44,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 50
+        "live_until": 51
       },
       {
         "entry": {
@@ -67,7 +67,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4096
+        "live_until": 4097
       },
       {
         "entry": {
@@ -81,7 +81,7 @@
           },
           "ext": "v0"
         },
-        "live_until": 4096
+        "live_until": 4097
       }
     ]
   },
