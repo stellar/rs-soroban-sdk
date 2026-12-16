@@ -324,14 +324,24 @@ impl Address {
     /// resolving any executable reference if needed. Otherwise, this just returns
     /// which kind of 'built-in' executable this is (StellarAsset or Account).
     ///
-    /// The returned hash is the code the address executes at the time of the
-    /// call, and it can change. A contract can replace its own executable with
+    /// The returned hash is the address's executable at the time of the call,
+    /// and it can change. A contract can replace its own executable with
     /// [Deployer::update_current_contract](crate::deploy::Deployer::update_current_contract).
     /// A contract that uses an executable reference
     /// ([ContractExecutable::ExternalRef](crate::ContractExecutable::ExternalRef))
     /// runs whatever Wasm the reference entry points to. The owner of that
     /// entry can repoint it with
     /// [ExecutableRefs::set](crate::executable_refs::ExecutableRefs::set).
+    ///
+    /// The hash can be relied on for a contract that this contract calls next:
+    /// that call executes the returned hash, as long as no other call happens
+    /// between the check and the call. A replacement the called contract makes
+    /// during the call takes effect only after the call.
+    ///
+    /// The hash can't be relied on for a contract above this contract in the
+    /// call stack, such as the contract that called it. That contract can
+    /// replace its executable right before making the call, so the returned
+    /// hash may not be the code it is executing.
     pub fn executable(&self) -> Option<Executable> {
         let executable_val: Val =
             Env::get_address_executable(&self.env, self.obj).unwrap_infallible();
