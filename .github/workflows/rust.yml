@@ -66,7 +66,7 @@ jobs:
           ]'
         fi
         echo "sys=$(<<< $sys jq -c)" >> $GITHUB_OUTPUT
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - id: version-major
       run: echo "version-major=$(make version-major)" >> $GITHUB_OUTPUT
 
@@ -88,7 +88,7 @@ jobs:
     continue-on-error: ${{ matrix.checks == 'advisories' }}
     steps:
     - uses: actions/checkout@v7
-    - uses: EmbarkStudios/cargo-deny-action@3c6349835b2b7b196a839186cb8b78e02f7b5f25 # v2.1.1
+    - uses: EmbarkStudios/cargo-deny-action@bb119f768ea239e765aeaef5769558d4f21213aa # v2.1.5
       with:
         command: check ${{ matrix.checks }}
 
@@ -143,7 +143,7 @@ jobs:
       if: matrix.rust == 'msrv'
       run: echo RUSTFLAGS='-Dwarnings' >> $GITHUB_ENV
     - run: echo CARGO_BUILD_TARGET='${{ matrix.sys.target }}' >> $GITHUB_ENV
-    - uses: stellar/binaries@v88
+    - uses: stellar/binaries@v89
       with:
         name: cargo-hack
         version: 0.6.44
@@ -205,7 +205,7 @@ jobs:
       if: matrix.rust == 'msrv'
       run: echo RUSTFLAGS='-Dwarnings' >> $GITHUB_ENV
     - run: echo CARGO_BUILD_TARGET='${{ matrix.sys.target }}' >> $GITHUB_ENV
-    - uses: stellar/binaries@v88
+    - uses: stellar/binaries@v89
       with:
         name: cargo-hack
         version: 0.6.44
@@ -236,7 +236,7 @@ jobs:
     - uses: actions/checkout@v7
     - uses: stellar/actions/rust-cache@main
     - run: rustup install nightly
-    - uses: stellar/binaries@v88
+    - uses: stellar/binaries@v89
       with:
         name: cargo-fuzz
         version: 0.13.1
@@ -254,10 +254,10 @@ jobs:
   fuzz-corpus:
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v3
+    - uses: actions/checkout@v7
     - uses: stellar/actions/rust-cache@main
     - run: rustup install nightly
-    - uses: stellar/binaries@v45
+    - uses: stellar/binaries@v89
       with:
         name: cargo-fuzz
         version: 0.13.1
@@ -306,11 +306,11 @@ jobs:
         rustup install $msrv
         rustup target add --toolchain $msrv wasm32v1-none
         rustup component add rustfmt
-    - uses: stellar/binaries@v88
+    - uses: stellar/binaries@v89
       with:
         name: cargo-hack
         version: 0.6.44
-    - uses: stellar/binaries@v88
+    - uses: stellar/binaries@v89
       with:
         name: cargo-expand
         version: 1.0.122
@@ -322,10 +322,10 @@ jobs:
     needs: build
     runs-on: ubuntu-latest
     steps:
-    - uses: actions/checkout@v5
+    - uses: actions/checkout@v7
     - uses: stellar/actions/rust-cache@main
     - name: Restore test wasms from one of the msrv builds
-      uses: actions/download-artifact@v5
+      uses: actions/download-artifact@v8
       with:
         name: test-wasms-msrv-x86_64-unknown-linux-gnu
         path: target/wasm32v1-none/release/
