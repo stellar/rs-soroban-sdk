@@ -1850,6 +1850,11 @@ impl Env {
     /// Used to write or read contract data, or take other actions in tests for
     /// setting up tests or asserting on internal state.
     ///
+    /// Instance storage writes are held in the frame and saved when the frame
+    /// ends. A nested `as_contract` for the same contract does not see the
+    /// outer frame's instance writes, and an instance write in the nested
+    /// frame discards them. Persistent and temporary storage are not affected.
+    ///
     /// ### Examples
     /// ```
     /// use soroban_sdk::{contract, contractimpl, Env, Symbol};
