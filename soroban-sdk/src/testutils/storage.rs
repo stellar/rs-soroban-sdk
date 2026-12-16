@@ -31,6 +31,9 @@ pub trait Temporary {
 /// Test utilities for [`Instance`][crate::storage::Instance].
 pub trait Instance {
     /// Returns all data stored in Instance storage for the contract.
+    ///
+    /// Writes made in the current frame, for example earlier in the same
+    /// `as_contract` closure, are not included until that frame ends.
     fn all(&self) -> Map<Val, Val>;
 
     /// Gets the TTL for the current contract's instance entry.
