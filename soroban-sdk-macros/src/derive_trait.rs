@@ -2,7 +2,7 @@ use crate::default_crate_path;
 use darling::{ast::NestedMeta, Error, FromMeta};
 use proc_macro2::TokenStream as TokenStream2;
 use quote::{format_ident, quote};
-use syn::{ext::IdentExt as _, parse2, ItemTrait, Path};
+use syn::{ext::IdentExt as _, parse2, spanned::Spanned, ItemTrait, Path, TraitItem};
 
 // See soroban-sdk/docs/contracttrait.md for documentation on how this works.
 
@@ -50,7 +50,24 @@ fn derive_or_err(metadata: TokenStream2, input: TokenStream2) -> Result<TokenStr
         .client_name
         .unwrap_or_else(|| format!("{}Client", input.ident.unraw()));
 
+    // Macro invocations in the trait are not expanded here, so whatever they
+    // generate is not seen. Error on each invocation.
+    let macro_item_errors = input.items.iter().filter_map(|i| match i {
+        TraitItem::Macro(m) => Some(
+            syn::Error::new(
+                m.mac.path.span(),
+                "macro invocations are not supported in `#[contracttrait]` traits because items they \
+                 generate are not seen by `#[contracttrait]`, so generated functions are not \
+                 exported by contracts implementing the trait; write the items directly in the \
+                 trait",
+            )
+            .into_compile_error(),
+        ),
+        _ => None,
+    });
+
     Ok(quote! {
+        #(#macro_item_errors)*
         pub struct #spec_ident;
         #[#path::contractspecfn(crate_path = #path, name = #spec_name, export = #spec_export)]
         #[#path::contractargs(name = #args_name)]
