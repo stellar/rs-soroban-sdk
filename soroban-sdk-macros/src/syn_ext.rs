@@ -310,14 +310,28 @@ fn unpack_result(typ: &Type) -> Option<(Type, Type)> {
 fn flatten_associated_items_in_impl_fns(imp: &mut ItemImpl) -> Result<(), Error> {
     // TODO: Flatten associated consts used in functions.
     // Flatten associated types used in functions.
-    let associated_types: HashMap<Ident, Type> = imp
-        .items
-        .iter()
-        .filter_map(|item| match item {
-            ImplItem::Type(i) => Some((i.ident.clone(), i.ty.clone())),
-            _ => None,
-        })
-        .collect();
+    let mut associated_types: HashMap<Ident, Type> = HashMap::new();
+    for item in imp.items.iter() {
+        if let ImplItem::Type(i) = item {
+            if associated_types
+                .insert(i.ident.clone(), i.ty.clone())
+                .is_some()
+            {
+                // Duplicate associated types, which can happen when they are
+                // mutually exclusively gated by cfg attributes, cannot be
+                // supported, because there's no way for the macro to know which
+                // one is active and which ones value should be flattened into
+                // the call sites.
+                return Err(Error::new(
+                    i.ident.span(),
+                    format!(
+                        "duplicate associated type `{}` is not supported, declare it once and use a cfg-gated type alias for its value instead",
+                        i.ident
+                    ),
+                ));
+            }
+        }
+    }
 
     // Resolve Self::* in function input types and return types, including
     // inside generic arguments like Vec<Self::Val>, Result<Self::Val, Error>, or &Self::Val.
