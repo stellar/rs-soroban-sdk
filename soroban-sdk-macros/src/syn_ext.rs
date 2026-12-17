@@ -314,7 +314,7 @@ fn flatten_associated_items_in_impl_fns(imp: &mut ItemImpl) -> Result<(), Error>
     for item in imp.items.iter() {
         if let ImplItem::Type(i) = item {
             if associated_types
-                .insert(i.ident.clone(), i.ty.clone())
+                .insert(i.ident.unraw(), i.ty.clone())
                 .is_some()
             {
                 // Duplicate associated types, which can happen when they are
@@ -326,7 +326,7 @@ fn flatten_associated_items_in_impl_fns(imp: &mut ItemImpl) -> Result<(), Error>
                     i.ident.span(),
                     format!(
                         "duplicate associated type `{}` is not supported, declare it once and use a cfg-gated type alias for its value instead",
-                        i.ident
+                        i.ident.unraw()
                     ),
                 ));
             }
@@ -371,7 +371,7 @@ fn resolve_self_types(
     }
 
     if let Some(ident) = self_type_ident(ty)? {
-        if let Some(resolved) = associated_types.get(ident).cloned() {
+        if let Some(resolved) = associated_types.get(&ident.unraw()).cloned() {
             *ty = resolved;
             return resolve_self_types(ty, associated_types, depth - 1);
         }
