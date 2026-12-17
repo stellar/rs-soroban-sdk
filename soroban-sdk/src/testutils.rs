@@ -302,6 +302,23 @@ pub(crate) fn default_ledger_info() -> LedgerInfo {
 }
 
 /// Test utilities for [`Ledger`][crate::ledger::Ledger].
+///
+/// An [`Env`] created with [`Env::default`] starts with a ledger sequence
+/// number of `2` and a timestamp of `1000000000`.
+///
+/// [`LedgerInfo::default()`] is not that starting ledger: it has a sequence
+/// number and timestamp of `0` and zeroed TTL settings. To change some ledger
+/// values, start from the current ledger with [`get`][Ledger::get] or
+/// [`with_mut`][Ledger::with_mut]:
+///
+/// ```
+/// use soroban_sdk::{testutils::Ledger as _, Env};
+///
+/// let env = Env::default();
+/// env.ledger().with_mut(|li| li.timestamp += 100);
+/// assert_eq!(env.ledger().sequence(), 2);
+/// assert_eq!(env.ledger().timestamp(), 1_000_000_100);
+/// ```
 pub trait Ledger {
     /// Set ledger info.
     fn set(&self, l: LedgerInfo);

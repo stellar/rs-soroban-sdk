@@ -37,10 +37,9 @@ Install rustup:
 curl --proto '=https' --tlsv1.2 -sSf https://sh.rustup.rs | sh
 ```
 
-Install rust stable:
+Install the rust version pinned in `rust-toolchain.toml`, with the `wasm32v1-none` target, from the repository root:
 ```
-rustup install stable
-rustup +stable target add wasm32v1-none
+rustup toolchain install
 ```
 
 Install rust nightly:
