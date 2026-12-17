@@ -43,6 +43,12 @@ impl Contract {
         v
     }
 
+    pub fn option_map_option(
+        v: Option<Map<Option<u32>, Option<u32>>>,
+    ) -> Option<Map<Option<u32>, Option<u32>>> {
+        v
+    }
+
     pub fn tuple_option(v: (u32, Option<u32>)) -> (u32, Option<u32>) {
         v
     }
@@ -52,6 +58,14 @@ impl Contract {
     }
 
     pub fn struct_option(v: Outer) -> Outer {
+        v
+    }
+
+    pub fn option_struct_option(v: Option<Inner>) -> Option<Inner> {
+        v
+    }
+
+    pub fn option_enum_option(v: Option<Choice>) -> Option<Choice> {
         v
     }
 
@@ -97,6 +111,16 @@ fn test_option_vec_option() {
 }
 
 #[test]
+fn test_option_map_option() {
+    let env = Env::default();
+    let contract_id = env.register(Contract, ());
+    let client = ContractClient::new(&env, &contract_id);
+    assert_eq!(client.option_map_option(&None), None);
+    let v = Some(map![&env, (None, Some(1)), (Some(2), None)]);
+    assert_eq!(client.option_map_option(&v), v);
+}
+
+#[test]
 fn test_tuple_option() {
     let env = Env::default();
     let contract_id = env.register(Contract, ());
@@ -125,6 +149,30 @@ fn test_struct_option() {
         inners: vec![&env, Inner { val: Some(6) }, Inner { val: None }],
     };
     assert_eq!(client.struct_option(&v), v);
+}
+
+#[test]
+fn test_option_struct_option() {
+    let env = Env::default();
+    let contract_id = env.register(Contract, ());
+    let client = ContractClient::new(&env, &contract_id);
+    assert_eq!(client.option_struct_option(&None), None);
+    let v = Some(Inner { val: None });
+    assert_eq!(client.option_struct_option(&v), v);
+    let v = Some(Inner { val: Some(7) });
+    assert_eq!(client.option_struct_option(&v), v);
+}
+
+#[test]
+fn test_option_enum_option() {
+    let env = Env::default();
+    let contract_id = env.register(Contract, ());
+    let client = ContractClient::new(&env, &contract_id);
+    assert_eq!(client.option_enum_option(&None), None);
+    let v = Some(Choice::A(None));
+    assert_eq!(client.option_enum_option(&v), v);
+    let v = Some(Choice::A(Some(8)));
+    assert_eq!(client.option_enum_option(&v), v);
 }
 
 #[test]
