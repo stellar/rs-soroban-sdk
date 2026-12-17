@@ -26,6 +26,7 @@ mod contract_invoke_panics;
 mod contract_meta;
 mod contract_option_result_unambiguous;
 mod contract_overlapping_type_fn_names;
+mod contract_raw_ident_builtin_attrs;
 mod contract_snapshot;
 mod contract_store;
 mod contract_timepoint;
