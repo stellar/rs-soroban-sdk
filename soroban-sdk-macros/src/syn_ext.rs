@@ -681,6 +681,26 @@ mod test_fns_parse {
             "unexpected error: {err}"
         );
     }
+
+    #[test]
+    fn test_reject_duplicate_cfg_gated_associated_type() {
+        let input = quote! {
+            impl Trait for MyContract {
+                #[cfg(feature = "a")]
+                type A = u32;
+                #[cfg(not(feature = "a"))]
+                type A = i64;
+                fn get(x: Self::A) {}
+            }
+        };
+        let Err(err) = parse_fns(input) else {
+            panic!("expected error");
+        };
+        assert!(
+            err.to_string().contains("duplicate associated type `A`"),
+            "unexpected error: {err}"
+        );
+    }
 }
 
 /// Whether the type is written with the given name as the last segment of its
