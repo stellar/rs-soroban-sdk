@@ -695,9 +695,15 @@ pub fn contractfile(metadata: TokenStream) -> TokenStream {
         .into();
     }
 
-    // Use include_bytes! with the absolute path so that Cargo tracks the file
-    // as a dependency.
-    quote! { include_bytes!(#file_abs_str) }.into()
+    // Embed the bytes that were verified. The include_bytes! is there so that
+    // Cargo tracks the file as a dependency. Its result is not used, because
+    // it uses the bytes that were verified against the sha256.
+    let wasm = syn::LitByteStr::new(&wasm, Span::call_site());
+    quote! {{
+        const _: &[u8] = include_bytes!(#file_abs_str);
+        #wasm
+    }}
+    .into()
 }
 
 #[derive(Debug, FromMeta)]
