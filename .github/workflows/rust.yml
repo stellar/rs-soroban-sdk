@@ -74,7 +74,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
     - uses: actions/checkout@v7
-    - run: rustup update
+    - run: rustup toolchain install
     - run: cargo fmt --all --check
 
   cargo-deny:
@@ -116,10 +116,10 @@ jobs:
         rustup component add --toolchain $msrv clippy rustfmt
         rustup target add --toolchain $msrv ${{ matrix.sys.target }}
         rustup target add --toolchain $msrv wasm32v1-none
-    - name: Install latest rust version
+    - name: Install latest rust version pinned in rust-toolchain.toml
       if: matrix.rust == 'latest'
       run: |
-        rustup update
+        rustup toolchain install
         rustup target add ${{ matrix.sys.target }}
         rustup target add wasm32v1-none
     - name: Install beta or nightly rust version
@@ -178,10 +178,10 @@ jobs:
         rustup component add --toolchain $msrv clippy rustfmt
         rustup target add --toolchain $msrv ${{ matrix.sys.target }}
         rustup target add --toolchain $msrv wasm32v1-none
-    - name: Install latest rust version
+    - name: Install latest rust version pinned in rust-toolchain.toml
       if: matrix.rust == 'latest'
       run: |
-        rustup update
+        rustup toolchain install
         rustup target add ${{ matrix.sys.target }}
         rustup target add wasm32v1-none
     - name: Install beta or nightly rust version
@@ -289,7 +289,7 @@ jobs:
     steps:
     - uses: actions/checkout@v7
     - uses: stellar/actions/rust-cache@main
-    - run: rustup update
+    - run: rustup toolchain install
     - run: |
         version="$(cargo metadata --format-version 1 --no-deps | jq -r '.packages[] | select(.name == "soroban-sdk") | .version | split("\\.";"")[0] | "v"+.')"
         git grep "${version}" -- soroban-sdk/src/_migrating.rs \
