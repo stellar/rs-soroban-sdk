@@ -141,7 +141,9 @@
 //!    reference, and the result doesn't show the indirection. The owner of the reference entry, a
 //!    third party, can change the contract's code at any time with [`ExecutableRefs::set`].
 //!    Contracts that allowlist a counterparty by Wasm hash should check the hash right before each
-//!    call to it instead of caching the decision.
+//!    call to it instead of caching the decision. This change comes with protocol 28, not with the
+//!    SDK version, so it applies to contracts built with any SDK version, including contracts
+//!    already deployed.
 //!
 //! [`Env::upload`]: crate::Env::upload
 //! [`Address::executable`]: crate::Address::executable

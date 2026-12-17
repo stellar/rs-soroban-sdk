@@ -1,9 +1,9 @@
 //! `Address::executable()` resolves executable references, whose owner can change a contract's code.
 //!
-//! In v28 a contract can run an executable reference ([`ContractExecutable::ExternalRef`]) instead
-//! of a fixed Wasm hash. The reference names an entry owned by a contract (see
-//! [`ExecutableRefs`]), and the contract runs whatever Wasm that entry points to. The change comes
-//! from [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md).
+//! In protocol 28 a contract can run an executable reference
+//! ([`ContractExecutable::ExternalRef`]) instead of a fixed Wasm hash. The reference names an entry
+//! owned by a contract (see [`ExecutableRefs`]), and the contract runs whatever Wasm that entry
+//! points to. The change comes from [CAP-85](https://github.com/stellar/stellar-protocol/blob/master/core/cap-0085.md).
 //!
 //! ## Changed Behaviour
 //!
@@ -12,9 +12,14 @@
 //! as for a contract deployed with that Wasm hash directly, and doesn't show that the hash came
 //! through a reference.
 //!
-//! Before v28 only the contract itself could change its code, with
+//! Before protocol 28 only the contract itself could change its code, with
 //! [`Deployer::update_current_contract`]. Now a third party, the owner of the reference entry, can
 //! change it at any time with [`ExecutableRefs::set`].
+//!
+//! Unlike most changes in the SDK, this one doesn't depend on the SDK version a contract is built
+//! with. Executable references come with protocol 28, so once the network runs protocol 28 every
+//! contract can call or be called by contracts that use them, including contracts already deployed
+//! and contracts built with an earlier SDK.
 //!
 //! ## Migrating
 //!
