@@ -715,6 +715,39 @@ mod test_fns_parse {
             "unexpected error: {err}"
         );
     }
+
+    #[test]
+    fn test_reject_duplicate_cfg_gated_associated_type_raw_ident() {
+        let input = quote! {
+            impl Trait for MyContract {
+                #[cfg(feature = "a")]
+                type A = u32;
+                #[cfg(not(feature = "a"))]
+                type r#A = i64;
+                fn get(x: Self::A) {}
+            }
+        };
+        let Err(err) = parse_fns(input) else {
+            panic!("expected error");
+        };
+        assert!(
+            err.to_string().contains("duplicate associated type `A`"),
+            "unexpected error: {err}"
+        );
+    }
+
+    #[test]
+    fn test_resolve_raw_ident_associated_type() {
+        let input = quote! {
+            impl MyContract {
+                type r#A = u32;
+                type B = u64;
+                pub fn get(x: Self::A, y: Self::r#B) {}
+            }
+        };
+        let (inputs, _) = parsed_fn_sig(input, 0);
+        assert_eq!(inputs, vec!["x : u32", "y : u64"]);
+    }
 }
 
 /// Whether the type is written with the given name as the last segment of its
