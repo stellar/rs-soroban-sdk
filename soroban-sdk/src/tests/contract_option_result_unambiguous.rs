@@ -13,6 +13,19 @@ pub enum Choice {
     B(Vec<Option<u32>>),
 }
 
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Inner {
+    pub val: Option<u32>,
+}
+
+#[contracttype]
+#[derive(Clone, Debug, Eq, PartialEq)]
+pub struct Outer {
+    pub inner: Inner,
+    pub inners: Vec<Inner>,
+}
+
 #[contract]
 pub struct Contract;
 
@@ -35,6 +48,10 @@ impl Contract {
     }
 
     pub fn enum_option(v: Choice) -> Choice {
+        v
+    }
+
+    pub fn struct_option(v: Outer) -> Outer {
         v
     }
 
@@ -96,6 +113,18 @@ fn test_enum_option() {
     assert_eq!(client.enum_option(&Choice::A(None)), Choice::A(None));
     let v = Choice::B(vec![&env, None, Some(5)]);
     assert_eq!(client.enum_option(&v), v);
+}
+
+#[test]
+fn test_struct_option() {
+    let env = Env::default();
+    let contract_id = env.register(Contract, ());
+    let client = ContractClient::new(&env, &contract_id);
+    let v = Outer {
+        inner: Inner { val: None },
+        inners: vec![&env, Inner { val: Some(6) }, Inner { val: None }],
+    };
+    assert_eq!(client.struct_option(&v), v);
 }
 
 #[test]
