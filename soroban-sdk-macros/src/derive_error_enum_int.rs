@@ -22,43 +22,43 @@ pub fn derive_type_error_enum_int(
     let mut errors = Vec::<Error>::new();
 
     let variants = &data.variants;
-    let (spec_cases, try_froms, into_errors, into_invoke_errors): (Vec<_>, Vec<_>, Vec<_>, Vec<_>) = variants
-        .iter()
-        .map(|v| {
-            let ident = &v.ident;
-            let name = &ident.unraw().to_string();
-            let discriminant: u32 = if let syn::Expr::Lit(ExprLit {
-                lit: Lit::Int(ref lit_int),
-                ..
-            }) = v.discriminant.as_ref().unwrap().1
-            {
-                lit_int.base10_parse().unwrap_or_else(|_| {
-                    errors.push(Error::new(
+    let (spec_cases, try_froms, into_errors, into_invoke_errors): (Vec<_>, Vec<_>, Vec<_>, Vec<_>) =
+        variants
+            .iter()
+            .map(|v| {
+                let ident = &v.ident;
+                let name = &ident.unraw().to_string();
+                let discriminant: u32 = if let syn::Expr::Lit(ExprLit {
+                    lit: Lit::Int(ref lit_int),
+                    ..
+                }) = v.discriminant.as_ref().unwrap().1
+                {
+                    lit_int.base10_parse().unwrap_or_else(|_| {
+                        errors.push(Error::new(
                         lit_int.span(),
                         "unsupported discriminant value on enum variant, must be parseable as u32",
                     ));
+                        0
+                    })
+                } else {
+                    errors.push(Error::new(
+                        v.discriminant.as_ref().unwrap().1.span(),
+                        "unsupported discriminant value on enum variant",
+                    ));
                     0
-                })
-            } else {
-                errors.push(Error::new(
-                    v.discriminant.as_ref().unwrap().1.span(),
-                    "unsupported discriminant value on enum variant",
-                ));
-                0
-            };
-            let spec_case = ScSpecUdtErrorEnumCaseV0 {
-                doc: docs_from_attrs(&v.attrs),
-                name: name.try_into().unwrap_or_else(|_| StringM::default()),
-                value: discriminant,
-            };
-            let try_from = quote! { #discriminant => Self::#ident };
-            let into_error =
-                quote! { #enum_ident::#ident => #discriminant };
-            let into_invoke_error =
-                quote! { #enum_ident::#ident => #path::InvokeError::Contract(#discriminant) };
-            (spec_case, try_from, into_error, into_invoke_error)
-        })
-        .multiunzip();
+                };
+                let spec_case = ScSpecUdtErrorEnumCaseV0 {
+                    doc: docs_from_attrs(&v.attrs),
+                    name: name.try_into().unwrap_or_else(|_| StringM::default()),
+                    value: discriminant,
+                };
+                let try_from = quote! { #discriminant => Self::#ident };
+                let into_error = quote! { #enum_ident::#ident => #discriminant };
+                let into_invoke_error =
+                    quote! { #enum_ident::#ident => #path::InvokeError::Contract(#discriminant) };
+                (spec_case, try_from, into_error, into_invoke_error)
+            })
+            .multiunzip();
 
     // If errors have occurred, render them instead.
     if !errors.is_empty() {
