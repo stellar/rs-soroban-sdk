@@ -218,6 +218,12 @@ jobs:
         pattern: wasm-latest-*
         path: wasm
 
+    - name: Install rust version pinned in rust-toolchain.toml
+      run: rustup toolchain install
+
+    - name: Shake specs, as stellar contract build does after building
+      run: find wasm -name '*.wasm' -exec cargo run --quiet --package soroban-spec --features cli -- shake {} +
+
     - name: Report WASM sizes
       run: |
         for dir in wasm/wasm-latest-*; do mv "$dir" "wasm/${dir#wasm/wasm-latest-}"; done
