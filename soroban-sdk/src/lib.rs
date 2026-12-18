@@ -1204,6 +1204,18 @@ pub use env::{ConversionError, Env};
 /// Raw value of the Soroban smart contract platform that types can be converted
 /// to and from for storing, or passing between contracts.
 ///
+/// ### `Option<Val>` and `Result<Val, E>`
+///
+/// An [`Option`] is encoded as Void when it is `None`, and as its inner value
+/// when it is `Some`. A `Some` holding a Void `Val` is encoded the same as
+/// `None`, and is decoded as `None`.
+///
+/// A [`Result`] is encoded as an [`Error`] when it is `Err`, and as its inner
+/// value when it is `Ok`. An `Ok` holding an Error `Val` is encoded the same as
+/// an `Err`, and is decoded as an `Err`.
+///
+/// Contracts using `Option<Val>` or `Result<Val, E>` should check the inner
+/// `Val`, such as with [`Val::is_void`], if the difference matters.
 pub use env::Val;
 
 /// Used to do conversions between values in the Soroban environment.
