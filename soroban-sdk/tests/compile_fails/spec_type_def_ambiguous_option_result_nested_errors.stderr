@@ -71,96 +71,71 @@ note: erroneous constant encountered
    = note: this note originates in the attribute macro `contracttype` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 note: erroneous constant encountered
- --> src/spec_type_def.rs
-  |
-  |                 value_types: VecM::try_from_slice_or_panic(&[$($t::SPEC_TYPE_DEF),+]),
-  |                                                                ^^^^^^^^^^^^^^^^^
-...
-  | impl_spec_type_def_for_tuple!(T0, T1);
-  | ------------------------------------- in this macro invocation
-  |
-  = note: this note originates in the macro `impl_spec_type_def_for_tuple` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:23:14
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:25:14
    |
-23 |     pub val: (u32, Option<Option<u32>>),
-   |              ^^^^^^^^^^^^^^^^^^^^^^^^^^
-
-note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:21:1
-   |
-21 | #[contracttype]
-   | ^^^^^^^^^^^^^^^
-   |
-   = note: this note originates in the attribute macro `contracttype` (in Nightly builds, run with -Z macro-backtrace for more info)
-
-note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:30:14
-   |
-30 |     pub val: Option<Option<u32>>,
+25 |     pub val: Option<Option<u32>>,
    |              ^^^^^^
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:28:1
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:23:1
    |
-28 | #[contracttype]
+23 | #[contracttype]
    | ^^^^^^^^^^^^^^^
    |
    = note: this note originates in the attribute macro `contracttype` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:41:7
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:36:7
    |
-41 |     A(Option<()>),
+36 |     A(Option<()>),
    |       ^^^^^^
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:42:7
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:37:7
    |
-42 |     B(Vec<Option<Option<u32>>>),
+37 |     B(Vec<Option<Option<u32>>>),
    |       ^^^
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:39:1
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:34:1
    |
-39 | #[contracttype]
+34 | #[contracttype]
    | ^^^^^^^^^^^^^^^
    |
    = note: this note originates in the attribute macro `contracttype` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:47:14
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:42:14
    |
-47 |     pub val: Vec<Option<()>>,
+42 |     pub val: Vec<Option<()>>,
    |              ^^^
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:45:1
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:40:1
    |
-45 | #[contractevent]
+40 | #[contractevent]
    | ^^^^^^^^^^^^^^^^
    |
    = note: this note originates in the attribute macro `contractevent` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:55:38
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:50:38
    |
-55 |     pub fn arg_in_vec(_env: Env, _a: Vec<Option<()>>) {}
+50 |     pub fn arg_in_vec(_env: Env, _a: Vec<Option<()>>) {}
    |                                      ^^^
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:53:1
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:48:1
    |
-53 | #[contractimpl]
+48 | #[contractimpl]
    | ^^^^^^^^^^^^^^^
    |
    = note: this note originates in the attribute macro `soroban_sdk::contractspecfn` (in Nightly builds, run with -Z macro-backtrace for more info)
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:53:1
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:48:1
    |
-53 | #[contractimpl]
+48 | #[contractimpl]
    | ^^^^^^^^^^^^^^^
    |
    = note: this note originates in the attribute macro `contractimpl` (in Nightly builds, run with -Z macro-backtrace for more info)
@@ -172,9 +147,9 @@ error[E0080]: evaluation panicked: Option cannot contain a type that can be Void
   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::option::Option<std::result::Result<(), soroban_sdk::Error>> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:57:45
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:52:45
    |
-57 |     pub fn arg_option_result(_env: Env, _a: Option<Result<(), Error>>) {}
+52 |     pub fn arg_option_result(_env: Env, _a: Option<Result<(), Error>>) {}
    |                                             ^^^^^^
 
 error[E0080]: evaluation panicked: Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err
@@ -184,9 +159,9 @@ error[E0080]: evaluation panicked: Result cannot contain an Ok type that can be 
   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::result::Result<soroban_sdk::Error, soroban_sdk::Error> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:59:37
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:54:37
    |
-59 |     pub fn ret_in_map(_env: Env) -> Map<u32, Result<Error, Error>> {
+54 |     pub fn ret_in_map(_env: Env) -> Map<u32, Result<Error, Error>> {
    |                                     ^^^
 
 error[E0080]: evaluation panicked: Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err
@@ -196,9 +171,9 @@ error[E0080]: evaluation panicked: Result cannot contain an Ok type that can be 
   |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::result::Result<std::option::Option<soroban_sdk::Error>, soroban_sdk::Error> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:63:44
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:58:44
    |
-63 |     pub fn ret_result_option(_env: Env) -> Result<Option<Error>, Error> {
+58 |     pub fn ret_result_option(_env: Env) -> Result<Option<Error>, Error> {
    |                                            ^^^^^^
 
 note: erroneous constant encountered
@@ -208,7 +183,7 @@ note: erroneous constant encountered
   |                          ^^^^^^^^^^^^^^^^
 
 note: erroneous constant encountered
-  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:67:47
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_nested_errors.rs:62:47
    |
-67 |     pub fn ret_in_vec_in_result(_env: Env) -> Result<Vec<Result<Error, Error>>, Error> {
+62 |     pub fn ret_in_vec_in_result(_env: Env) -> Result<Vec<Result<Error, Error>>, Error> {
    |                                               ^^^^^^

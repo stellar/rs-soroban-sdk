@@ -18,11 +18,6 @@ pub struct InMapVal {
     pub val: Map<u32, Option<Option<u32>>>,
 }
 
-#[contracttype]
-pub struct InTuple {
-    pub val: (u32, Option<Option<u32>>),
-}
-
 // A type holding one that is rejected is not itself rejected, as the error is
 // on the inner type.
 #[contracttype]
