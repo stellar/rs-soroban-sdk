@@ -1039,6 +1039,7 @@ impl MyEnumVariants {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for MyEnumVariants {
     type Error = soroban_sdk::ConversionError;
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -1050,7 +1051,10 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for MyEnumVaria
         if len == 0 || len > 2 {
             return Err(soroban_sdk::ConversionError);
         }
-        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        let mut vals = [
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+        ];
         env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
         let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
@@ -1084,12 +1088,16 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for MyEnumVaria
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, MyEnumVariants> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &MyEnumVariants,
     ) -> Result<Self, soroban_sdk::ConversionError> {
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
-        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        let mut vals = [
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+        ];
         let len: usize = match val {
             MyEnumVariants::VarA => {
                 vals[0] = soroban_sdk::Symbol::try_from_val(env, &"VarA")?.to_val();

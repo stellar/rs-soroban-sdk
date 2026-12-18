@@ -204,8 +204,12 @@ pub fn derive_type_enum(
     };
 
     // Length of the longest Vec a variant converts to: its name and its fields.
-    let max_len =
-        Literal::usize_unsuffixed(1 + variant_field_types.iter().map(Vec::len).max().unwrap_or(0));
+    let max_len = 1 + variant_field_types.iter().map(Vec::len).max().unwrap_or(0);
+    // Written out element by element, as a repeat expression compiles to a loop.
+    let vals_init: Vec<_> = (0..max_len)
+        .map(|_| quote!(#path::Val::VOID.to_val()))
+        .collect();
+    let max_len = Literal::usize_unsuffixed(max_len);
 
     // Output.
     let mut output = quote! {
@@ -216,6 +220,7 @@ pub fn derive_type_enum(
         #[automatically_derived]
         impl #path::TryFromVal<#path::Env, #path::Val> for #enum_ident {
             type Error = #path::ConversionError;
+            #[inline]
             fn try_from_val(env: &#path::Env, val: &#path::Val) -> Result<Self, #path::ConversionError> {
                 use #path::{EnvBase,TryIntoVal,TryFromVal};
                 const CASES: &'static [&'static str] = &[#(#case_name_str_lits),*];
@@ -224,7 +229,7 @@ pub fn derive_type_enum(
                 if len == 0 || len > #max_len {
                     return Err(#path::ConversionError);
                 }
-                let mut vals = [#path::Val::VOID.to_val(); #max_len];
+                let mut vals = [#(#vals_init),*];
                 env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
                 let discriminant: #path::Symbol = vals[0].try_into_val(env).map_err(|_|#path::ConversionError)?;
                 Ok(match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize {
@@ -237,9 +242,10 @@ pub fn derive_type_enum(
         #[automatically_derived]
         impl #path::TryFromVal<#path::Env, #enum_ident> for #path::Val {
             type Error = #path::ConversionError;
+            #[inline]
             fn try_from_val(env: &#path::Env, val: &#enum_ident) -> Result<Self, #path::ConversionError> {
                 use #path::{EnvBase,TryIntoVal,TryFromVal};
-                let mut vals = [#path::Val::VOID.to_val(); #max_len];
+                let mut vals = [#(#vals_init),*];
                 let len: usize = match val {
                     #(#try_intos,)*
                 };
