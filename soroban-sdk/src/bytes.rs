@@ -1204,7 +1204,7 @@ impl<const N: usize> BytesN<N> {
     }
 
     /// Create a BytesN from the slice.
-    #[inline(always)]
+    #[inline]
     pub fn from_array(env: &Env, items: &[u8; N]) -> BytesN<N> {
         BytesN(Bytes::from_slice(env, items))
     }
@@ -1288,7 +1288,7 @@ impl<const N: usize> BytesN<N> {
     }
 
     /// Copy the bytes in [BytesN] into an array.
-    #[inline(always)]
+    #[inline]
     pub fn to_array(&self) -> [u8; N] {
         let mut array = [0u8; N];
         self.copy_into_slice(&mut array);

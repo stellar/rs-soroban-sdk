@@ -368,7 +368,7 @@ where
     }
 
     /// Create a Vec from the array of items.
-    #[inline(always)]
+    #[inline]
     pub fn from_array<const N: usize>(env: &Env, items: [T; N]) -> Vec<T> {
         let mut tmp: [Val; N] = [Val::VOID.to_val(); N];
         for (dst, src) in tmp.iter_mut().zip(items.iter()) {
