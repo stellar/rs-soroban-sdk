@@ -214,6 +214,43 @@ fn test_no_topics_no_data() {
 }
 
 #[test]
+fn test_topic_attr_as_raw_ident() {
+    let env = Env::default();
+
+    #[contract]
+    pub struct Contract;
+    let id = env.register(Contract, ());
+
+    #[contractevent]
+    pub struct MyEvent {
+        #[r#topic]
+        name: Symbol,
+        value: Symbol,
+    }
+
+    env.as_contract(&id, || {
+        MyEvent {
+            name: symbol_short!("hi"),
+            value: symbol_short!("hello"),
+        }
+        .publish(&env);
+    });
+
+    // Assert that the 'name' field is included in the topic list, not the data.
+    assert_eq!(
+        env.events().all(),
+        vec![
+            &env,
+            (
+                id,
+                (symbol_short!("my_event"), symbol_short!("hi")).into_val(&env),
+                map![&env, (symbol_short!("value"), symbol_short!("hello"))].into_val(&env),
+            ),
+        ]
+    );
+}
+
+#[test]
 fn test_unit_struct() {
     let env = Env::default();
 

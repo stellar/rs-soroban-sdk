@@ -80,14 +80,22 @@
 //!    [`ContractExecutable::Wasm`].
 //!
 //!    ```
-//!    use soroban_sdk::{contract, contractimpl, BytesN, ContractExecutable, Env};
+//!    use soroban_sdk::{
+//!        contract, contractimpl, symbol_short, Address, BytesN, ContractExecutable, Env,
+//!    };
 //!
 //!    #[contract]
 //!    pub struct Contract;
 //!
 //!    #[contractimpl]
 //!    impl Contract {
+//!        pub fn __constructor(env: Env, admin: Address) {
+//!            env.storage().instance().set(&symbol_short!("admin"), &admin);
+//!        }
+//!
 //!        pub fn upgrade(env: Env, wasm_hash: BytesN<32>) {
+//!            let admin: Address = env.storage().instance().get(&symbol_short!("admin")).unwrap();
+//!            admin.require_auth();
 //!            // 👇 👀 Replaces update_current_contract_wasm, and takes any executable.
 //!            env.deployer()
 //!                .update_current_contract(ContractExecutable::Wasm(wasm_hash));
@@ -99,13 +107,15 @@
 //!    # }
 //!    # #[cfg(feature = "testutils")]
 //!    # fn main() {
+//!        # use soroban_sdk::testutils::Address as _;
 //!        let env = Env::default();
-//!        let contract_address = env.register(Contract, ());
+//!        let admin = Address::generate(&env);
+//!        let contract_address = env.register(Contract, (&admin,));
 //!        let contract = ContractClient::new(&env, &contract_address);
 //!        // Upload the contract code before using it as the executable.
 //!        const WASM: &[u8] = include_bytes!("../doctest_fixtures/contract.wasm");
 //!        let wasm_hash = env.deployer().upload_contract_wasm(WASM);
-//!        contract.upgrade(&wasm_hash);
+//!        contract.mock_all_auths().upgrade(&wasm_hash);
 //!    }
 //!    # #[cfg(not(feature = "testutils"))]
 //!    # fn main() { }
@@ -125,7 +135,20 @@
 //!    references. Custom accounts built with an earlier SDK cannot unpack the new variant and will
 //!    panic when attempting to unpack when the executable is an external ref.
 //!
+//! 7. [`Address::executable` resolves executable references, whose owner can change a contract's
+//!    code][v28_executable_refs]. For a contract using a [`ContractExecutable::ExternalRef`],
+//!    [`Address::executable`] returns `Executable::Wasm(hash)` with the hash resolved through the
+//!    reference, and the result doesn't show the indirection. The owner of the reference entry, a
+//!    third party, can change the contract's code at any time with [`ExecutableRefs::set`].
+//!    Contracts that allowlist a counterparty by Wasm hash should check the hash right before each
+//!    call to it instead of caching the decision. This change comes with protocol 28, not with the
+//!    SDK version, so it applies to contracts built with any SDK version, including contracts
+//!    already deployed.
+//!
 //! [`Env::upload`]: crate::Env::upload
+//! [`Address::executable`]: crate::Address::executable
+//! [`ExecutableRefs::set`]: crate::executable_refs::ExecutableRefs::set
+//! [v28_executable_refs]: v28_executable_refs
 //! [v28_contracttype_unpacking]: v28_contracttype_unpacking
 //! [v28_contractevent_packing]: v28_contractevent_packing
 //! [v28_check_auth_executable]: v28_check_auth_executable
@@ -489,6 +512,7 @@ pub mod v27_export;
 pub mod v28_check_auth_executable;
 pub mod v28_contractevent_packing;
 pub mod v28_contracttype_unpacking;
+pub mod v28_executable_refs;
 pub mod v28_native_contract_code;
 pub mod v28_spec_shaking;
 pub mod v30_cli_version;

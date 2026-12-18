@@ -74,6 +74,16 @@ impl<'w> Register for &'w [u8] {
     }
 }
 
+/// A snapshot of the state of a test [`Env`].
+///
+/// Contains the [`Env`]'s ledger info and state, the authorizations and events
+/// that have occurred, and what is needed so that an [`Env`] loaded from it
+/// does not generate addresses and other IDs that overlap with those already
+/// generated.
+///
+/// Create one with [`Env::to_snapshot`] and load one with
+/// [`Env::from_snapshot`] to save and later restore the state of a test. For
+/// ledger info and state only, see [`LedgerSnapshot`].
 #[derive(Default, Debug, Clone, PartialEq, Eq, serde::Serialize, serde::Deserialize)]
 #[serde(rename_all = "snake_case")]
 pub struct Snapshot {

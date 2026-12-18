@@ -4,28 +4,32 @@ use syn::{
     FieldsUnnamed, Result,
 };
 
+/// Returns true if the attribute's path is the single ident `name`, written
+/// either plainly or as a raw identifier (e.g. `#[cfg]` or `#[r#cfg]`), both of
+/// which rustc treats as the same attribute.
+pub fn is_attr(attr: &Attribute, name: &str) -> bool {
+    attr.path().get_ident().is_some_and(|i| i.unraw() == name)
+}
+
 /// Returns true if the attribute is a doc attribute.
 pub fn is_attr_doc(attr: &Attribute) -> bool {
-    attr.path().is_ident("doc")
+    is_attr(attr, "doc")
 }
 
 /// Returns true if the attribute is an attribute that should be preserved and
 /// passed through to code generated for the item the attribute is on.
 pub fn pass_through_attr_to_gen_code(attr: &Attribute) -> bool {
-    is_attr_doc(attr)
-        || attr.path().is_ident("cfg")
-        || attr.path().is_ident("allow")
-        || attr.path().is_ident("deny")
+    is_attr_doc(attr) || is_attr_cfg(attr) || is_attr(attr, "allow") || is_attr(attr, "deny")
 }
 
 /// Returns true if the attribute is a cfg attribute.
 pub fn is_attr_cfg(attr: &Attribute) -> bool {
-    attr.path().is_ident("cfg")
+    is_attr(attr, "cfg")
 }
 
 /// Returns true if the attribute is a cfg_attr attribute.
 pub fn is_attr_cfg_attr(attr: &Attribute) -> bool {
-    attr.path().is_ident("cfg_attr")
+    is_attr(attr, "cfg_attr")
 }
 
 /// Combines an error spanned on each item with the given message into a single
@@ -72,7 +76,24 @@ mod test {
     use quote::{quote, ToTokens};
     use syn::DeriveInput;
 
-    use super::remove_attributes_from_item;
+    use super::{is_attr, remove_attributes_from_item};
+    use syn::{parse_quote, Attribute};
+
+    #[test]
+    fn test_is_attr_matches_plain_and_raw() {
+        let plain: Attribute = parse_quote!(#[cfg(any())]);
+        let raw: Attribute = parse_quote!(#[r#cfg(any())]);
+        assert!(is_attr(&plain, "cfg"));
+        assert!(is_attr(&raw, "cfg"));
+    }
+
+    #[test]
+    fn test_is_attr_rejects_other_names_and_paths() {
+        let other: Attribute = parse_quote!(#[cfg_attr(any(), allow(dead_code))]);
+        let path: Attribute = parse_quote!(#[a::cfg]);
+        assert!(!is_attr(&other, "cfg"));
+        assert!(!is_attr(&path, "cfg"));
+    }
 
     #[test]
     fn test_remove_attributes_from_item_struct_named() {

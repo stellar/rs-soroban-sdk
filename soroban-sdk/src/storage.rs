@@ -103,7 +103,11 @@ impl Storage {
     /// values.
     ///
     /// This should be used for data that needs to only exist for a limited
-    /// period of time, such as oracle data, claimable balances, offer, etc.
+    /// period of time, such as oracle data, etc.
+    ///
+    /// Temporary storage should not be used for data that represents value,
+    /// such as balances, because the data is permanently lost when the entry
+    /// expires. Use Persistent storage for such data.
     pub fn temporary(&self) -> Temporary {
         debug_assert_in_contract!(self.env);
 
@@ -755,6 +759,7 @@ mod testutils {
 
     fn all(env: &Env, d: xdr::ContractDataDurability) -> Map<Val, Val> {
         let storage = env.host().get_stored_entries().unwrap();
+        let address: xdr::ScAddress = env.current_contract_address().try_into().unwrap();
         let mut map = Map::<Val, Val>::new(env);
         for entry in storage {
             let (_, Some((v, _))) = entry else {
@@ -763,6 +768,7 @@ mod testutils {
             let xdr::LedgerEntry {
                 data:
                     xdr::LedgerEntryData::ContractData(xdr::ContractDataEntry {
+                        ref contract,
                         ref key,
                         ref val,
                         durability,
@@ -773,7 +779,7 @@ mod testutils {
             else {
                 continue;
             };
-            if d != durability {
+            if d != durability || contract != &address {
                 continue;
             }
             let Ok(key) = Val::try_from_val(env, key) else {

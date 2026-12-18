@@ -48,7 +48,7 @@ use spec::check_udt_ident;
 use std::{fmt::Write, fs};
 use syn::{
     ext::IdentExt as _, parse_macro_input, parse_str, spanned::Spanned, Data, DeriveInput, Error,
-    Expr, Fields, ItemImpl, ItemStruct, LitStr, Path, PathArguments, Type,
+    Expr, Fields, ImplItem, ItemImpl, ItemStruct, LitStr, Path, PathArguments, Type,
 };
 use syn_ext::HasFnsItem;
 
@@ -335,6 +335,26 @@ pub fn contractimpl(metadata: TokenStream, input: TokenStream) -> TokenStream {
     }
     .unwrap_or_else(|| "Client".to_string());
 
+    // Macro invocations in the impl are not expanded here, so whatever they
+    // generate is not seen. Error on each invocation.
+    let macro_item_errors: TokenStream2 = imp
+        .items
+        .iter()
+        .filter_map(|i| match i {
+            ImplItem::Macro(m) => Some(
+                Error::new(
+                    m.mac.path.span(),
+                    "macro invocations are not supported in `#[contractimpl]` impl blocks because items \
+                     they generate are not seen by `#[contractimpl]`, so generated functions are \
+                     not exported; write the items directly, or move the macro to an `impl` block \
+                     without `#[contractimpl]`",
+                )
+                .into_compile_error(),
+            ),
+            _ => None,
+        })
+        .collect();
+
     let pub_methods: Vec<_> = syn_ext::impl_pub_methods(&imp);
     let pub_methods_fns: Vec<syn_ext::Fn> = pub_methods.iter().map(Into::into).collect();
     let derived = derive_pub_fns(
@@ -353,6 +373,7 @@ pub fn contractimpl(metadata: TokenStream, input: TokenStream) -> TokenStream {
                 #[#crate_path::contractspecfn(crate_path = #crate_path_str, name = #ty_str)]
                 #imp
                 #derived_ok
+                #macro_item_errors
             };
 
             // See soroban-sdk/docs/contracttrait.md for documentation on how
@@ -387,6 +408,7 @@ pub fn contractimpl(metadata: TokenStream, input: TokenStream) -> TokenStream {
         Err(derived_err) => quote! {
             #imp
             #derived_err
+            #macro_item_errors
         }
         .into(),
     }
@@ -528,10 +550,15 @@ pub fn contracttype(metadata: TokenStream, input: TokenStream) -> TokenStream {
     let export_error = export_arg_error(&args.export);
     let derived = match &input.data {
         Data::Struct(s) => match s.fields {
+            Fields::Named(_) | Fields::Unnamed(_) if s.fields.is_empty() => Error::new(
+                ident.span(),
+                "structs with no fields are not supported as contract types, contract types must have at least one field",
+            )
+            .to_compile_error(),
             Fields::Named(_) => derive_type_struct(&args.crate_path, vis, ident, attrs, s),
             Fields::Unnamed(_) => derive_type_struct_tuple(&args.crate_path, vis, ident, attrs, s),
             Fields::Unit => Error::new(
-                s.fields.span(),
+                ident.span(),
                 "unit structs are not supported as contract types",
             )
             .to_compile_error(),
@@ -668,9 +695,15 @@ pub fn contractfile(metadata: TokenStream) -> TokenStream {
         .into();
     }
 
-    // Use include_bytes! with the absolute path so that Cargo tracks the file
-    // as a dependency.
-    quote! { include_bytes!(#file_abs_str) }.into()
+    // Embed the bytes that were verified. The include_bytes! is there so that
+    // Cargo tracks the file as a dependency. Its result is not used, because
+    // it uses the bytes that were verified against the sha256.
+    let wasm = syn::LitByteStr::new(&wasm, Span::call_site());
+    quote! {{
+        const _: &[u8] = include_bytes!(#file_abs_str);
+        #wasm
+    }}
+    .into()
 }
 
 #[derive(Debug, FromMeta)]

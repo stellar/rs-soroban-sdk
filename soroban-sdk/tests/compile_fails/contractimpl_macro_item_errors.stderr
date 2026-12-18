@@ -1,0 +1,11 @@
+error: macro invocations are not supported in `#[contracttrait]` traits because items they generate are not seen by `#[contracttrait]`, so generated functions are not exported by contracts implementing the trait; write the items directly in the trait
+  --> tests/compile_fails/contractimpl_macro_item_errors.rs:16:5
+   |
+16 |     generate_fn!(from_trait_macro);
+   |     ^^^^^^^^^^^
+
+error: macro invocations are not supported in `#[contractimpl]` impl blocks because items they generate are not seen by `#[contractimpl]`, so generated functions are not exported; write the items directly, or move the macro to an `impl` block without `#[contractimpl]`
+  --> tests/compile_fails/contractimpl_macro_item_errors.rs:24:5
+   |
+24 |     generate_fn!(pub from_impl_macro);
+   |     ^^^^^^^^^^^
