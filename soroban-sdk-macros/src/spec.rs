@@ -105,7 +105,9 @@ pub fn const_view_type_def(path: &Path, rust: &Type) -> TokenStream2 {
     // because their lifetimes may be declared by a function signature, and the
     // spec entry is not rendered within the function's scope.
     let ty = unref(rust);
-    quote!(<#ty as #path::SpecTypeDef>::SPEC_TYPE_DEF)
+    // Spanned to the type so that an error evaluating its spec type points at
+    // the type.
+    quote_spanned!(ty.span()=> <#ty as #path::SpecTypeDef>::SPEC_TYPE_DEF)
 }
 
 /// The Rust type behind any number of references.

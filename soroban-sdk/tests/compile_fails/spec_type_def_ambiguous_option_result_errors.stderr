@@ -1,0 +1,71 @@
+error[E0080]: evaluation panicked: Option cannot contain a type that can be Void, such as () or Option, because Some of it would be indistinguishable from None
+ --> src/spec_type_def.rs
+  |
+  | ...   None::<()>.expect("Option cannot contain a type that can be Void, such as () or Option, because Some of it would be indistinguishable from None");
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::option::Option<std::option::Option<u32>> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
+
+note: erroneous constant encountered
+ --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:7:14
+  |
+7 |     pub val: Option<Option<u32>>,
+  |              ^^^^^^
+
+note: erroneous constant encountered
+ --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:5:1
+  |
+5 | #[contracttype]
+  | ^^^^^^^^^^^^^^^
+  |
+  = note: this note originates in the attribute macro `contracttype` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0080]: evaluation panicked: Option cannot contain a type that can be Void, such as () or Option, because Some of it would be indistinguishable from None
+ --> src/spec_type_def.rs
+  |
+  | ...   None::<()>.expect("Option cannot contain a type that can be Void, such as () or Option, because Some of it would be indistinguishable from None");
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::option::Option<()> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
+
+note: erroneous constant encountered
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:15:39
+   |
+15 |     pub fn option_unit(_env: Env, _a: Option<()>) {}
+   |                                       ^^^^^^
+
+note: erroneous constant encountered
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:13:1
+   |
+13 | #[contractimpl]
+   | ^^^^^^^^^^^^^^^
+   |
+   = note: this note originates in the attribute macro `soroban_sdk::contractspecfn` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+note: erroneous constant encountered
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:13:1
+   |
+13 | #[contractimpl]
+   | ^^^^^^^^^^^^^^^
+   |
+   = note: this note originates in the attribute macro `contractimpl` (in Nightly builds, run with -Z macro-backtrace for more info)
+
+error[E0080]: evaluation panicked: Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err
+ --> src/spec_type_def.rs
+  |
+  | ...   None::<()>.expect("Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err");
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::result::Result<std::result::Result<u32, soroban_sdk::Error>, soroban_sdk::Error> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
+
+note: erroneous constant encountered
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:21:40
+   |
+21 |     pub fn result_result(_env: Env) -> Result<Result<u32, Error>, Error> {
+   |                                        ^^^^^^
+
+error[E0080]: evaluation panicked: Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err
+ --> src/spec_type_def.rs
+  |
+  | ...   None::<()>.expect("Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err");
+  |       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^ evaluation of `<std::result::Result<soroban_sdk::Error, soroban_sdk::Error> as soroban_sdk::SpecTypeDef>::SPEC_TYPE_DEF` failed here
+
+note: erroneous constant encountered
+  --> tests/compile_fails/spec_type_def_ambiguous_option_result_errors.rs:25:39
+   |
+25 |     pub fn result_error(_env: Env) -> Result<Error, Error> {
+   |                                       ^^^^^^
