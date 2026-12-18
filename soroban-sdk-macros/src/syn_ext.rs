@@ -310,14 +310,28 @@ fn unpack_result(typ: &Type) -> Option<(Type, Type)> {
 fn flatten_associated_items_in_impl_fns(imp: &mut ItemImpl) -> Result<(), Error> {
     // TODO: Flatten associated consts used in functions.
     // Flatten associated types used in functions.
-    let associated_types: HashMap<Ident, Type> = imp
-        .items
-        .iter()
-        .filter_map(|item| match item {
-            ImplItem::Type(i) => Some((i.ident.clone(), i.ty.clone())),
-            _ => None,
-        })
-        .collect();
+    let mut associated_types: HashMap<Ident, Type> = HashMap::new();
+    for item in imp.items.iter() {
+        if let ImplItem::Type(i) = item {
+            if associated_types
+                .insert(i.ident.unraw(), i.ty.clone())
+                .is_some()
+            {
+                // Duplicate associated types, which can happen when they are
+                // mutually exclusively gated by cfg attributes, cannot be
+                // supported, because there's no way for the macro to know which
+                // one is active and which ones value should be flattened into
+                // the call sites.
+                return Err(Error::new(
+                    i.ident.span(),
+                    format!(
+                        "duplicate associated type `{}` is not supported, declare it once and use a cfg-gated type alias for its value instead",
+                        i.ident.unraw()
+                    ),
+                ));
+            }
+        }
+    }
 
     // Resolve Self::* in function input types and return types, including
     // inside generic arguments like Vec<Self::Val>, Result<Self::Val, Error>, or &Self::Val.
@@ -357,7 +371,7 @@ fn resolve_self_types(
     }
 
     if let Some(ident) = self_type_ident(ty)? {
-        if let Some(resolved) = associated_types.get(ident).cloned() {
+        if let Some(resolved) = associated_types.get(&ident.unraw()).cloned() {
             *ty = resolved;
             return resolve_self_types(ty, associated_types, depth - 1);
         }
@@ -680,6 +694,59 @@ mod test_fns_parse {
             err.to_string().contains("depth limit exceeded"),
             "unexpected error: {err}"
         );
+    }
+
+    #[test]
+    fn test_reject_duplicate_cfg_gated_associated_type() {
+        let input = quote! {
+            impl Trait for MyContract {
+                #[cfg(feature = "a")]
+                type A = u32;
+                #[cfg(not(feature = "a"))]
+                type A = i64;
+                fn get(x: Self::A) {}
+            }
+        };
+        let Err(err) = parse_fns(input) else {
+            panic!("expected error");
+        };
+        assert!(
+            err.to_string().contains("duplicate associated type `A`"),
+            "unexpected error: {err}"
+        );
+    }
+
+    #[test]
+    fn test_reject_duplicate_cfg_gated_associated_type_raw_ident() {
+        let input = quote! {
+            impl Trait for MyContract {
+                #[cfg(feature = "a")]
+                type A = u32;
+                #[cfg(not(feature = "a"))]
+                type r#A = i64;
+                fn get(x: Self::A) {}
+            }
+        };
+        let Err(err) = parse_fns(input) else {
+            panic!("expected error");
+        };
+        assert!(
+            err.to_string().contains("duplicate associated type `A`"),
+            "unexpected error: {err}"
+        );
+    }
+
+    #[test]
+    fn test_resolve_raw_ident_associated_type() {
+        let input = quote! {
+            impl MyContract {
+                type r#A = u32;
+                type B = u64;
+                pub fn get(x: Self::A, y: Self::r#B) {}
+            }
+        };
+        let (inputs, _) = parsed_fn_sig(input, 0);
+        assert_eq!(inputs, vec!["x : u32", "y : u64"]);
     }
 }
 
