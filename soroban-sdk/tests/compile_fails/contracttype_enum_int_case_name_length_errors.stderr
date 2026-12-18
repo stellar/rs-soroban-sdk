@@ -1,0 +1,5 @@
+error: enum variant name is too long: 61, max is 60
+ --> tests/compile_fails/contracttype_enum_int_case_name_length_errors.rs:9:5
+  |
+9 |     BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB = 2,
+  |     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
