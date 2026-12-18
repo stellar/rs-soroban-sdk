@@ -321,7 +321,6 @@ impl UdtEnum {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -329,50 +328,41 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum {
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
         const CASES: &'static [&'static str] = &["UdtA", "UdtB", "UdtC", "UdtD"];
         let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-        let mut iter = vec.try_iter();
-        let discriminant: soroban_sdk::Symbol = iter
-            .next()
-            .ok_or(soroban_sdk::ConversionError)??
+        let len = vec.len() as usize;
+        if len == 0 || len > 2 {
+            return Err(soroban_sdk::ConversionError);
+        }
+        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+        let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
             .map_err(|_| soroban_sdk::ConversionError)?;
         Ok(
             match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize
             {
                 0 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::UdtA
                 }
                 1 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::UdtB(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::UdtB(vals[1].try_into_val(env)?)
                 }
                 2 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::UdtC(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::UdtC(vals[1].try_into_val(env)?)
                 }
                 3 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::UdtD(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::UdtD(vals[1].try_into_val(env)?)
                 }
                 _ => Err(soroban_sdk::ConversionError {})?,
             },
@@ -382,40 +372,34 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &UdtEnum,
     ) -> Result<Self, soroban_sdk::ConversionError> {
-        use soroban_sdk::{TryFromVal, TryIntoVal};
-        match val {
+        use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        let len: usize = match val {
             UdtEnum::UdtA => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"UdtA")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"UdtA")?.to_val();
+                1
             }
             UdtEnum::UdtB(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"UdtB")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"UdtB")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
             UdtEnum::UdtC(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"UdtC")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"UdtC")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
             UdtEnum::UdtD(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"UdtD")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"UdtD")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
-        }
+        };
+        Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
     }
 }
 #[automatically_derived]
@@ -1227,7 +1211,6 @@ impl RecursiveEnum {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveEnum {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -1235,30 +1218,29 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveEn
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
         const CASES: &'static [&'static str] = &["NotRecursive", "Recursive"];
         let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-        let mut iter = vec.try_iter();
-        let discriminant: soroban_sdk::Symbol = iter
-            .next()
-            .ok_or(soroban_sdk::ConversionError)??
+        let len = vec.len() as usize;
+        if len == 0 || len > 2 {
+            return Err(soroban_sdk::ConversionError);
+        }
+        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+        let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
             .map_err(|_| soroban_sdk::ConversionError)?;
         Ok(
             match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize
             {
                 0 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::NotRecursive
                 }
                 1 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::Recursive(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::Recursive(vals[1].try_into_val(env)?)
                 }
                 _ => Err(soroban_sdk::ConversionError {})?,
             },
@@ -1268,26 +1250,24 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveEn
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &RecursiveEnum,
     ) -> Result<Self, soroban_sdk::ConversionError> {
-        use soroban_sdk::{TryFromVal, TryIntoVal};
-        match val {
+        use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        let len: usize = match val {
             RecursiveEnum::NotRecursive => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"NotRecursive")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"NotRecursive")?.to_val();
+                1
             }
             RecursiveEnum::Recursive(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Recursive")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Recursive")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
-        }
+        };
+        Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
     }
 }
 #[automatically_derived]

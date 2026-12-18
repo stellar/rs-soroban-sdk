@@ -121,7 +121,6 @@ impl DataKey {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for DataKey {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -129,44 +128,35 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for DataKey {
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
         const CASES: &'static [&'static str] = &["Persistent", "Temp", "Instance"];
         let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-        let mut iter = vec.try_iter();
-        let discriminant: soroban_sdk::Symbol = iter
-            .next()
-            .ok_or(soroban_sdk::ConversionError)??
+        let len = vec.len() as usize;
+        if len == 0 || len > 2 {
+            return Err(soroban_sdk::ConversionError);
+        }
+        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+        let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
             .map_err(|_| soroban_sdk::ConversionError)?;
         Ok(
             match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize
             {
                 0 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::Persistent(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::Persistent(vals[1].try_into_val(env)?)
                 }
                 1 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::Temp(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::Temp(vals[1].try_into_val(env)?)
                 }
                 2 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::Instance(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::Instance(vals[1].try_into_val(env)?)
                 }
                 _ => Err(soroban_sdk::ConversionError {})?,
             },
@@ -176,35 +166,30 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for DataKey {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, DataKey> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &DataKey,
     ) -> Result<Self, soroban_sdk::ConversionError> {
-        use soroban_sdk::{TryFromVal, TryIntoVal};
-        match val {
+        use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+        let mut vals = [soroban_sdk::Val::VOID.to_val(); 2];
+        let len: usize = match val {
             DataKey::Persistent(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Persistent")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Persistent")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
             DataKey::Temp(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Temp")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Temp")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
             DataKey::Instance(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Instance")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Instance")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
-        }
+        };
+        Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
     }
 }
 #[automatically_derived]

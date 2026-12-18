@@ -203,6 +203,10 @@ pub fn derive_type_enum(
         }
     };
 
+    // Length of the longest Vec a variant converts to: its name and its fields.
+    let max_len =
+        Literal::usize_unsuffixed(1 + variant_field_types.iter().map(Vec::len).max().unwrap_or(0));
+
     // Output.
     let mut output = quote! {
         #spec_type_def
@@ -212,13 +216,17 @@ pub fn derive_type_enum(
         #[automatically_derived]
         impl #path::TryFromVal<#path::Env, #path::Val> for #enum_ident {
             type Error = #path::ConversionError;
-            #[inline(always)]
             fn try_from_val(env: &#path::Env, val: &#path::Val) -> Result<Self, #path::ConversionError> {
                 use #path::{EnvBase,TryIntoVal,TryFromVal};
                 const CASES: &'static [&'static str] = &[#(#case_name_str_lits),*];
                 let vec: #path::Vec<#path::Val> = val.try_into_val(env)?;
-                let mut iter = vec.try_iter();
-                let discriminant: #path::Symbol = iter.next().ok_or(#path::ConversionError)??.try_into_val(env).map_err(|_|#path::ConversionError)?;
+                let len = vec.len() as usize;
+                if len == 0 || len > #max_len {
+                    return Err(#path::ConversionError);
+                }
+                let mut vals = [#path::Val::VOID.to_val(); #max_len];
+                env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+                let discriminant: #path::Symbol = vals[0].try_into_val(env).map_err(|_|#path::ConversionError)?;
                 Ok(match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize {
                     #(#try_froms,)*
                     _ => Err(#path::ConversionError{})?,
@@ -229,12 +237,13 @@ pub fn derive_type_enum(
         #[automatically_derived]
         impl #path::TryFromVal<#path::Env, #enum_ident> for #path::Val {
             type Error = #path::ConversionError;
-            #[inline(always)]
             fn try_from_val(env: &#path::Env, val: &#enum_ident) -> Result<Self, #path::ConversionError> {
-                use #path::{TryIntoVal,TryFromVal};
-                match val {
+                use #path::{EnvBase,TryIntoVal,TryFromVal};
+                let mut vals = [#path::Val::VOID.to_val(); #max_len];
+                let len: usize = match val {
                     #(#try_intos,)*
-                }
+                };
+                Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
             }
         }
 
@@ -363,7 +372,7 @@ fn map_empty_variant(
     };
     let try_from = quote! {
         #case_num_lit => {
-            if iter.len() > 0 {
+            if len != 1 {
                 return Err(#path::ConversionError);
             }
             Self::#case_ident
@@ -371,8 +380,8 @@ fn map_empty_variant(
     };
     let try_into = quote! {
         #enum_ident::#case_ident => {
-            let tup: (#path::Val,) = (#path::Symbol::try_from_val(env, &#case_name_str_lit)?.to_val(),);
-            tup.try_into_val(env).map_err(Into::into)
+            vals[0] = #path::Symbol::try_from_val(env, &#case_name_str_lit)?.to_val();
+            1
         }
     };
     let try_from_xdr = quote! {
@@ -421,15 +430,17 @@ fn map_tuple_variant(
         let field_convs = fields
             .iter()
             .enumerate()
-            .map(|(_i, _f)| {
+            .map(|(i, _f)| {
+                let index = Literal::usize_unsuffixed(i + 1);
                 quote! {
-                    iter.next().ok_or(#path::ConversionError)??.try_into_val(env)?
+                    vals[#index].try_into_val(env)?
                 }
             })
             .collect::<Vec<_>>();
+        let len = Literal::usize_unsuffixed(num_fields + 1);
         quote! {
             #case_num_lit => {
-                if iter.len() > #num_fields {
+                if len != #len {
                     return Err(#path::ConversionError);
                 }
                 Self::#case_ident( #(#field_convs,)* )
@@ -442,20 +453,20 @@ fn map_tuple_variant(
             .enumerate()
             .map(|(i, _f)| {
                 let binding_name = format_ident!("value{i}");
+                let index = Literal::usize_unsuffixed(i + 1);
                 let field_conv = quote! {
-                    #binding_name.try_into_val(env)?
+                    vals[#index] = #binding_name.try_into_val(env)?;
                 };
-                let tup_elem_type = quote! {
-                    #path::Val
-                };
-                (binding_name, field_conv, tup_elem_type)
+                (binding_name, field_conv)
             })
             .multiunzip();
-        let (binding_names, field_convs, tup_elem_types): (Vec<_>, Vec<_>, Vec<_>) = fragments;
+        let (binding_names, field_convs): (Vec<_>, Vec<_>) = fragments;
+        let len = Literal::usize_unsuffixed(num_fields + 1);
         quote! {
             #enum_ident::#case_ident(#(ref #binding_names,)* ) => {
-                let tup: (#path::Val, #(#tup_elem_types,)* ) = (#path::Symbol::try_from_val(env, &#case_name_str_lit)?.to_val(), #(#field_convs,)* );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = #path::Symbol::try_from_val(env, &#case_name_str_lit)?.to_val();
+                #(#field_convs)*
+                #len
             }
         }
     };
