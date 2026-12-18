@@ -1027,6 +1027,7 @@ where
 {
     type Item = Result<T, T::Error>;
 
+    #[inline(always)]
     fn next(&mut self) -> Option<Self::Item> {
         if self.start < self.end {
             let val = self.vec.try_get_unchecked(self.start);
@@ -1050,6 +1051,7 @@ impl<T> DoubleEndedIterator for VecTryIter<T>
 where
     T: IntoVal<Env, Val> + TryFromVal<Env, Val>,
 {
+    #[inline(always)]
     fn next_back(&mut self) -> Option<Self::Item> {
         if self.start < self.end {
             let val = self.vec.try_get_unchecked(self.end - 1);
