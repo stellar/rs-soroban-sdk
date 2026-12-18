@@ -9,6 +9,11 @@ pub struct InVec {
 }
 
 #[contracttype]
+pub struct InVecOptionOption {
+    pub val: Vec<Option<Option<u32>>>,
+}
+
+#[contracttype]
 pub struct InMapKey {
     pub val: Map<Option<Option<u32>>, u32>,
 }
@@ -34,7 +39,8 @@ pub struct Outer {
 #[contracttype]
 pub enum InEnum {
     A(Option<()>),
-    B(Vec<Option<Option<u32>>>),
+    B(Option<Option<u32>>),
+    C(Vec<Option<Option<u32>>>),
 }
 
 #[contractevent]
