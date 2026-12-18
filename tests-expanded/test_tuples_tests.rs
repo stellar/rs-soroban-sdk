@@ -615,7 +615,10 @@ mod test {
     use crate::{Contract, ContractClient};
     use soroban_sdk::Env;
     mod wasm {
-        pub const WASM: &[u8] = b"\x00asm\x01\x00\x00\x00\x01\x1f\x05`\x01~\x01~`\x02~~\x01~`\x03~~~\x01~`\x03~\x7f\x7f\x00`\x02\x7f\x7f\x01~\x02\x19\x04\x01i\x012\x00\x00\x01i\x011\x00\x00\x01v\x01g\x00\x01\x01v\x01h\x00\x02\x03\x06\x05\x00\x03\x04\x00\x00\x05\x03\x01\x00\x10\x06!\x04\x7f\x01A\x80\x80\xc0\x00\x0b\x7f\x00A\x80\x80\xc0\x00\x0b\x7f\x00A\x80\x80\xc0\x00\x0b\x7f\x00A\x80\x80\xc0\x00\x0b\x07E\x07\x06memory\x02\x00\x06tuple1\x00\x04\x06tuple2\x00\x07\x07void_fn\x00\x08\x01_\x03\x01\n__data_end\x03\x02\x0b__heap_base\x03\x03\n\xc8\x03\x05x\x01\x01\x7f#\x80\x80\x80\x80\x00A\x10k\"\x01$\x80\x80\x80\x80\x00\x02@\x02@ \x00B\xff\x01\x83B\xcb\x00R\r\x00 \x01B\x027\x03\x08 \x00 \x01A\x08jA\x01\x10\x85\x80\x80\x80\x00 \x01)\x03\x08\"\x00B\xff\x01\x83B\x04Q\r\x01\x0b\x00\x0b \x01 \x00B\x84\x80\x80\x80p\x837\x03\x08 \x01A\x08jA\x01\x10\x86\x80\x80\x80\x00!\x00 \x01A\x10j$\x80\x80\x80\x80\x00 \x00\x0b\x1d\x00 \x00 \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\x00\x1a\x0b\x1a\x00 \x00\xadB \x86B\x04\x84 \x01\xadB \x86B\x04\x84\x10\x82\x80\x80\x80\x00\x0b\xff\x01\x02\x02\x7f\x01~#\x80\x80\x80\x80\x00A\x10k\"\x01$\x80\x80\x80\x80\x00\x02@\x02@\x02@ \x00B\xff\x01\x83B\xcb\x00R\r\x00A\x00!\x02\x02@\x03@ \x02A\x10F\r\x01 \x01 \x02jB\x027\x03\x00 \x02A\x08j!\x02\x0c\x00\x0b\x0b \x00 \x01A\x02\x10\x85\x80\x80\x80\x00 \x01)\x03\x00\"\x03B\xff\x01\x83B\x04R\r\x00 \x01)\x03\x08\"\x00\xa7A\xff\x01q\"\x02A\xc1\x00F\r\x01 \x02A\x07G\r\x00 \x00B\x08\x87!\x00\x0c\x02\x0b\x00\x0b \x00\x10\x80\x80\x80\x80\x00!\x00\x0b\x02@\x02@ \x00B\x80\x80\x80\x80\x80\x80\x80\xc0\x00|B\xff\xff\xff\xff\xff\xff\xff\xff\x00V\r\x00 \x00B\x08\x86B\x07\x84!\x00\x0c\x01\x0b \x00\x10\x81\x80\x80\x80\x00!\x00\x0b \x01 \x007\x03\x08 \x01 \x03B\x84\x80\x80\x80p\x837\x03\x00 \x01A\x02\x10\x86\x80\x80\x80\x00!\x00 \x01A\x10j$\x80\x80\x80\x80\x00 \x00\x0b\x13\x00\x02@ \x00B\xff\x01\x83B\x02Q\r\x00\x00\x0bB\x02\x0b\x0b\t\x01\x00A\x80\x80\xc0\x00\x0b\x00\x00\x83\x1e\x0econtractspecv0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06tuple1\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x03arg\x00\x00\x00\x03\xed\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x01\x00\x00\x03\xed\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06tuple2\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x03arg\x00\x00\x00\x03\xed\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00\x01\x00\x00\x03\xed\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07void_fn\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x08void_arg\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00_Contract executable used for creating a new contract and used in\n`CreateContractHostFnContext`.\x00\x00\x00\x00\x00\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00xExecutable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00_Executable reference via a persistent storage entry owned by this contract or another contract.\x00\x00\x00\x00\x0bExternalRef\x00\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x01\x00\x00\x00\xc0Executable referenced via a persistent storage entry owned by a contract,\neither this contract or another contract.\n\nThe persistent storage entry owned by the `owner` has the `tag` as its key.\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x05owner\x00\x00\x00\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x03tag\x00\x00\x00\x00\x10\x00\x00\x00\x02\x00\x00\x00\xe3Context of a single authorized call performed by an address.\n\nCustom account contracts that implement `__check_auth` special function\nreceive a list of `Context` values corresponding to all the calls that\nneed to be authorized.\x00\x00\x00\x00\x00\x00\x00\x00\x1c::soroban_sdk::auth::Context\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x14Contract invocation.\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x01\x00\x00\x00=Contract that has a constructor with no arguments is created.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00DContract that has a constructor with 1 or more arguments is created.\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00\xbdAuthorization context of a single contract call.\n\nThis struct corresponds to a `require_auth_for_args` call for an address\nfrom `contract` function with `fn_name` name and `args` arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x04args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08contract\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x07fn_name\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x008Value of contract node in InvokerContractAuthEntry tree.\x00\x00\x00\x00\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x07context\x00\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x00\x00\x00\x00\x0fsub_invocations\x00\x00\x00\x03\xea\x00\x00\x07\xd0\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x02\x00\x00\x01/A node in the tree of authorizations performed on behalf of the current\ncontract as invoker of the contracts deeper in the call stack.\n\nThis is used as an argument of `authorize_as_current_contract` host function.\n\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\ncurrent contract.\x00\x00\x00\x00\x00\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x12Invoke a contract.\x00\x00\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x01\x00\x00\x005Create a contract passing 0 arguments to constructor.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00=Create a contract passing 0 or more arguments to constructor.\x00\x00\x00\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00vAuthorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\x00\x00\x00\x00\x00\x00\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00\xd6Authorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\nThis is the same as `CreateContractHostFnContext`, but also has\ncontract constructor arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x10constructor_args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\"::soroban_sdk::address::Executable\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0cStellarAsset\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07Account\x00\x00\x1e\x11contractenvmetav0\x00\x00\x00\x00\x00\x00\x00\x1e\x00\x00\x00\x00\x00G\x0econtractmetav0\x00\x00\x00\x00\x00\x00\x00\x05rsver\x00\x00\x00\x00\x00\x00\x061.91.0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08rssdkver\x00\x00\x00\x0630.0.1\x00\x00";
+        pub const WASM: &[u8] = {
+            const _: &[u8] = b"\x00asm\x01\x00\x00\x00\x01\x1f\x05`\x01~\x01~`\x02~~\x01~`\x03~~~\x01~`\x03~\x7f\x7f\x00`\x02\x7f\x7f\x01~\x02\x19\x04\x01i\x012\x00\x00\x01i\x011\x00\x00\x01v\x01g\x00\x01\x01v\x01h\x00\x02\x03\x06\x05\x00\x03\x04\x00\x00\x05\x03\x01\x00\x10\x06!\x04\x7f\x01A\x80\x80\xc0\x00\x0b\x7f\x00A\x80\x80\xc0\x00\x0b\x7f\x00A\x80\x80\xc0\x00\x0b\x7f\x00A\x80\x80\xc0\x00\x0b\x07E\x07\x06memory\x02\x00\x06tuple1\x00\x04\x06tuple2\x00\x07\x07void_fn\x00\x08\x01_\x03\x01\n__data_end\x03\x02\x0b__heap_base\x03\x03\n\xc8\x03\x05x\x01\x01\x7f#\x80\x80\x80\x80\x00A\x10k\"\x01$\x80\x80\x80\x80\x00\x02@\x02@ \x00B\xff\x01\x83B\xcb\x00R\r\x00 \x01B\x027\x03\x08 \x00 \x01A\x08jA\x01\x10\x85\x80\x80\x80\x00 \x01)\x03\x08\"\x00B\xff\x01\x83B\x04Q\r\x01\x0b\x00\x0b \x01 \x00B\x84\x80\x80\x80p\x837\x03\x08 \x01A\x08jA\x01\x10\x86\x80\x80\x80\x00!\x00 \x01A\x10j$\x80\x80\x80\x80\x00 \x00\x0b\x1d\x00 \x00 \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\x00\x1a\x0b\x1a\x00 \x00\xadB \x86B\x04\x84 \x01\xadB \x86B\x04\x84\x10\x82\x80\x80\x80\x00\x0b\xff\x01\x02\x02\x7f\x01~#\x80\x80\x80\x80\x00A\x10k\"\x01$\x80\x80\x80\x80\x00\x02@\x02@\x02@ \x00B\xff\x01\x83B\xcb\x00R\r\x00A\x00!\x02\x02@\x03@ \x02A\x10F\r\x01 \x01 \x02jB\x027\x03\x00 \x02A\x08j!\x02\x0c\x00\x0b\x0b \x00 \x01A\x02\x10\x85\x80\x80\x80\x00 \x01)\x03\x00\"\x03B\xff\x01\x83B\x04R\r\x00 \x01)\x03\x08\"\x00\xa7A\xff\x01q\"\x02A\xc1\x00F\r\x01 \x02A\x07G\r\x00 \x00B\x08\x87!\x00\x0c\x02\x0b\x00\x0b \x00\x10\x80\x80\x80\x80\x00!\x00\x0b\x02@\x02@ \x00B\x80\x80\x80\x80\x80\x80\x80\xc0\x00|B\xff\xff\xff\xff\xff\xff\xff\xff\x00V\r\x00 \x00B\x08\x86B\x07\x84!\x00\x0c\x01\x0b \x00\x10\x81\x80\x80\x80\x00!\x00\x0b \x01 \x007\x03\x08 \x01 \x03B\x84\x80\x80\x80p\x837\x03\x00 \x01A\x02\x10\x86\x80\x80\x80\x00!\x00 \x01A\x10j$\x80\x80\x80\x80\x00 \x00\x0b\x13\x00\x02@ \x00B\xff\x01\x83B\x02Q\r\x00\x00\x0bB\x02\x0b\x0b\t\x01\x00A\x80\x80\xc0\x00\x0b\x00\x00\x83\x1e\x0econtractspecv0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06tuple1\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x03arg\x00\x00\x00\x03\xed\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x01\x00\x00\x03\xed\x00\x00\x00\x01\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x06tuple2\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x03arg\x00\x00\x00\x03\xed\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00\x01\x00\x00\x03\xed\x00\x00\x00\x02\x00\x00\x00\x04\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07void_fn\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x08void_arg\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00\x02\x00\x00\x00\x02\x00\x00\x00_Contract executable used for creating a new contract and used in\n`CreateContractHostFnContext`.\x00\x00\x00\x00\x00\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00xExecutable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00_Executable reference via a persistent storage entry owned by this contract or another contract.\x00\x00\x00\x00\x0bExternalRef\x00\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x01\x00\x00\x00\xc0Executable referenced via a persistent storage entry owned by a contract,\neither this contract or another contract.\n\nThe persistent storage entry owned by the `owner` has the `tag` as its key.\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x05owner\x00\x00\x00\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x03tag\x00\x00\x00\x00\x10\x00\x00\x00\x02\x00\x00\x00\xe3Context of a single authorized call performed by an address.\n\nCustom account contracts that implement `__check_auth` special function\nreceive a list of `Context` values corresponding to all the calls that\nneed to be authorized.\x00\x00\x00\x00\x00\x00\x00\x00\x1c::soroban_sdk::auth::Context\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x14Contract invocation.\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x01\x00\x00\x00=Contract that has a constructor with no arguments is created.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00DContract that has a constructor with 1 or more arguments is created.\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00\xbdAuthorization context of a single contract call.\n\nThis struct corresponds to a `require_auth_for_args` call for an address\nfrom `contract` function with `fn_name` name and `args` arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x04args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08contract\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x07fn_name\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x008Value of contract node in InvokerContractAuthEntry tree.\x00\x00\x00\x00\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x07context\x00\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x00\x00\x00\x00\x0fsub_invocations\x00\x00\x00\x03\xea\x00\x00\x07\xd0\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x02\x00\x00\x01/A node in the tree of authorizations performed on behalf of the current\ncontract as invoker of the contracts deeper in the call stack.\n\nThis is used as an argument of `authorize_as_current_contract` host function.\n\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\ncurrent contract.\x00\x00\x00\x00\x00\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x12Invoke a contract.\x00\x00\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x01\x00\x00\x005Create a contract passing 0 arguments to constructor.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00=Create a contract passing 0 or more arguments to constructor.\x00\x00\x00\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00vAuthorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\x00\x00\x00\x00\x00\x00\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00\xd6Authorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\nThis is the same as `CreateContractHostFnContext`, but also has\ncontract constructor arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x10constructor_args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\"::soroban_sdk::address::Executable\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0cStellarAsset\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07Account\x00\x00\x1e\x11contractenvmetav0\x00\x00\x00\x00\x00\x00\x00\x1e\x00\x00\x00\x00\x00G\x0econtractmetav0\x00\x00\x00\x00\x00\x00\x00\x05rsver\x00\x00\x00\x00\x00\x00\x061.91.0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08rssdkver\x00\x00\x00\x0630.1.0\x00\x00";
+            b"\0asm\x01\0\0\0\x01\x1f\x05`\x01~\x01~`\x02~~\x01~`\x03~~~\x01~`\x03~\x7f\x7f\0`\x02\x7f\x7f\x01~\x02\x19\x04\x01i\x012\0\0\x01i\x011\0\0\x01v\x01g\0\x01\x01v\x01h\0\x02\x03\x06\x05\0\x03\x04\0\0\x05\x03\x01\0\x10\x06!\x04\x7f\x01A\x80\x80\xc0\0\x0b\x7f\0A\x80\x80\xc0\0\x0b\x7f\0A\x80\x80\xc0\0\x0b\x7f\0A\x80\x80\xc0\0\x0b\x07E\x07\x06memory\x02\0\x06tuple1\0\x04\x06tuple2\0\x07\x07void_fn\0\x08\x01_\x03\x01\n__data_end\x03\x02\x0b__heap_base\x03\x03\n\xc8\x03\x05x\x01\x01\x7f#\x80\x80\x80\x80\0A\x10k\"\x01$\x80\x80\x80\x80\0\x02@\x02@ \0B\xff\x01\x83B\xcb\0R\r\0 \x01B\x027\x03\x08 \0 \x01A\x08jA\x01\x10\x85\x80\x80\x80\0 \x01)\x03\x08\"\0B\xff\x01\x83B\x04Q\r\x01\x0b\0\x0b \x01 \0B\x84\x80\x80\x80p\x837\x03\x08 \x01A\x08jA\x01\x10\x86\x80\x80\x80\0!\0 \x01A\x10j$\x80\x80\x80\x80\0 \0\x0b\x1d\0 \0 \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\0\x1a\x0b\x1a\0 \0\xadB \x86B\x04\x84 \x01\xadB \x86B\x04\x84\x10\x82\x80\x80\x80\0\x0b\xff\x01\x02\x02\x7f\x01~#\x80\x80\x80\x80\0A\x10k\"\x01$\x80\x80\x80\x80\0\x02@\x02@\x02@ \0B\xff\x01\x83B\xcb\0R\r\0A\0!\x02\x02@\x03@ \x02A\x10F\r\x01 \x01 \x02jB\x027\x03\0 \x02A\x08j!\x02\x0c\0\x0b\x0b \0 \x01A\x02\x10\x85\x80\x80\x80\0 \x01)\x03\0\"\x03B\xff\x01\x83B\x04R\r\0 \x01)\x03\x08\"\0\xa7A\xff\x01q\"\x02A\xc1\0F\r\x01 \x02A\x07G\r\0 \0B\x08\x87!\0\x0c\x02\x0b\0\x0b \0\x10\x80\x80\x80\x80\0!\0\x0b\x02@\x02@ \0B\x80\x80\x80\x80\x80\x80\x80\xc0\0|B\xff\xff\xff\xff\xff\xff\xff\xff\0V\r\0 \0B\x08\x86B\x07\x84!\0\x0c\x01\x0b \0\x10\x81\x80\x80\x80\0!\0\x0b \x01 \07\x03\x08 \x01 \x03B\x84\x80\x80\x80p\x837\x03\0 \x01A\x02\x10\x86\x80\x80\x80\0!\0 \x01A\x10j$\x80\x80\x80\x80\0 \0\x0b\x13\0\x02@ \0B\xff\x01\x83B\x02Q\r\0\0\x0bB\x02\x0b\x0b\t\x01\0A\x80\x80\xc0\0\x0b\0\0\x83\x1e\x0econtractspecv0\0\0\0\0\0\0\0\0\0\0\0\x06tuple1\0\0\0\0\0\x01\0\0\0\0\0\0\0\x03arg\0\0\0\x03\xed\0\0\0\x01\0\0\0\x04\0\0\0\x01\0\0\x03\xed\0\0\0\x01\0\0\0\x04\0\0\0\0\0\0\0\0\0\0\0\x06tuple2\0\0\0\0\0\x01\0\0\0\0\0\0\0\x03arg\0\0\0\x03\xed\0\0\0\x02\0\0\0\x04\0\0\0\x07\0\0\0\x01\0\0\x03\xed\0\0\0\x02\0\0\0\x04\0\0\0\x07\0\0\0\0\0\0\0\0\0\0\0\x07void_fn\0\0\0\0\x01\0\0\0\0\0\0\0\x08void_arg\0\0\0\x02\0\0\0\x01\0\0\0\x02\0\0\0\x02\0\0\0_Contract executable used for creating a new contract and used in\n`CreateContractHostFnContext`.\0\0\0\0\0\0\0\0!::soroban_sdk::ContractExecutable\0\0\0\0\0\0\x02\0\0\0\x01\0\0\0xExecutable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.\0\0\0\x04Wasm\0\0\0\x01\0\0\x03\xee\0\0\0 \0\0\0\x01\0\0\0_Executable reference via a persistent storage entry owned by this contract or another contract.\0\0\0\0\x0bExternalRef\0\0\0\0\x01\0\0\x07\xd0\0\0\0$::soroban_sdk::ContractExecutableRef\0\0\0\x01\0\0\0\xc0Executable referenced via a persistent storage entry owned by a contract,\neither this contract or another contract.\n\nThe persistent storage entry owned by the `owner` has the `tag` as its key.\0\0\0\0\0\0\0$::soroban_sdk::ContractExecutableRef\0\0\0\x02\0\0\0\0\0\0\0\x05owner\0\0\0\0\0\0\x13\0\0\0\0\0\0\0\x03tag\0\0\0\0\x10\0\0\0\x02\0\0\0\xe3Context of a single authorized call performed by an address.\n\nCustom account contracts that implement `__check_auth` special function\nreceive a list of `Context` values corresponding to all the calls that\nneed to be authorized.\0\0\0\0\0\0\0\0\x1c::soroban_sdk::auth::Context\0\0\0\x03\0\0\0\x01\0\0\0\x14Contract invocation.\0\0\0\x08Contract\0\0\0\x01\0\0\x07\xd0\0\0\0$::soroban_sdk::auth::ContractContext\0\0\0\x01\0\0\0=Contract that has a constructor with no arguments is created.\0\0\0\0\0\0\x14CreateContractHostFn\0\0\0\x01\0\0\x07\xd0\0\0\00::soroban_sdk::auth::CreateContractHostFnContext\0\0\0\x01\0\0\0DContract that has a constructor with 1 or more arguments is created.\0\0\0\x1cCreateContractWithCtorHostFn\0\0\0\x01\0\0\x07\xd0\0\0\0?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\0\0\0\0\x01\0\0\0\xbdAuthorization context of a single contract call.\n\nThis struct corresponds to a `require_auth_for_args` call for an address\nfrom `contract` function with `fn_name` name and `args` arguments.\0\0\0\0\0\0\0\0\0\0$::soroban_sdk::auth::ContractContext\0\0\0\x03\0\0\0\0\0\0\0\x04args\0\0\x03\xea\0\0\0\0\0\0\0\0\0\0\0\x08contract\0\0\0\x13\0\0\0\0\0\0\0\x07fn_name\0\0\0\0\x11\0\0\0\x01\0\0\08Value of contract node in InvokerContractAuthEntry tree.\0\0\0\0\0\0\0*::soroban_sdk::auth::SubContractInvocation\0\0\0\0\0\x02\0\0\0\0\0\0\0\x07context\0\0\0\x07\xd0\0\0\0$::soroban_sdk::auth::ContractContext\0\0\0\0\0\0\0\x0fsub_invocations\0\0\0\x03\xea\0\0\x07\xd0\0\0\0-::soroban_sdk::auth::InvokerContractAuthEntry\0\0\0\0\0\0\x02\0\0\x01/A node in the tree of authorizations performed on behalf of the current\ncontract as invoker of the contracts deeper in the call stack.\n\nThis is used as an argument of `authorize_as_current_contract` host function.\n\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\ncurrent contract.\0\0\0\0\0\0\0\0-::soroban_sdk::auth::InvokerContractAuthEntry\0\0\0\0\0\0\x03\0\0\0\x01\0\0\0\x12Invoke a contract.\0\0\0\0\0\x08Contract\0\0\0\x01\0\0\x07\xd0\0\0\0*::soroban_sdk::auth::SubContractInvocation\0\0\0\0\0\x01\0\0\05Create a contract passing 0 arguments to constructor.\0\0\0\0\0\0\x14CreateContractHostFn\0\0\0\x01\0\0\x07\xd0\0\0\00::soroban_sdk::auth::CreateContractHostFnContext\0\0\0\x01\0\0\0=Create a contract passing 0 or more arguments to constructor.\0\0\0\0\0\0\x1cCreateContractWithCtorHostFn\0\0\0\x01\0\0\x07\xd0\0\0\0?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\0\0\0\0\x01\0\0\0vAuthorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\0\0\0\0\0\0\0\0\00::soroban_sdk::auth::CreateContractHostFnContext\0\0\0\x02\0\0\0\0\0\0\0\nexecutable\0\0\0\0\x07\xd0\0\0\0!::soroban_sdk::ContractExecutable\0\0\0\0\0\0\0\0\0\0\x04salt\0\0\x03\xee\0\0\0 \0\0\0\x01\0\0\0\xd6Authorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\nThis is the same as `CreateContractHostFnContext`, but also has\ncontract constructor arguments.\0\0\0\0\0\0\0\0\0?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\0\0\0\0\x03\0\0\0\0\0\0\0\x10constructor_args\0\0\x03\xea\0\0\0\0\0\0\0\0\0\0\0\nexecutable\0\0\0\0\x07\xd0\0\0\0!::soroban_sdk::ContractExecutable\0\0\0\0\0\0\0\0\0\0\x04salt\0\0\x03\xee\0\0\0 \0\0\0\x02\0\0\0\0\0\0\0\0\0\0\0\"::soroban_sdk::address::Executable\0\0\0\0\0\x03\0\0\0\x01\0\0\0\0\0\0\0\x04Wasm\0\0\0\x01\0\0\x03\xee\0\0\0 \0\0\0\0\0\0\0\0\0\0\0\x0cStellarAsset\0\0\0\0\0\0\0\0\0\0\0\x07Account\0\0\x1e\x11contractenvmetav0\0\0\0\0\0\0\0\x1e\0\0\0\0\0G\x0econtractmetav0\0\0\0\0\0\0\0\x05rsver\0\0\0\0\0\0\x061.91.0\0\0\0\0\0\0\0\0\0\x08rssdkver\0\0\0\x0630.1.0\0\0"
+        };
         pub trait Contract {
             fn tuple1(env: soroban_sdk::Env, arg: (u32,)) -> (u32,);
             fn tuple2(env: soroban_sdk::Env, arg: (u32, i64)) -> (u32, i64);
@@ -1027,6 +1030,7 @@ mod test {
                 const { ContractExecutableRef::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractExecutableRef {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -1049,6 +1053,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractExecutableRef> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -1069,6 +1074,7 @@ mod test {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &ContractExecutableRef> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -1082,6 +1088,7 @@ mod test {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for ContractExecutableRef {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1141,6 +1148,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for ContractExecutableRef {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1155,6 +1163,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutableRef> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1187,6 +1196,7 @@ mod test {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutableRef> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1194,6 +1204,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutableRef> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1201,6 +1212,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutableRef> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1395,9 +1407,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for ContractExecutableRef {
                 type Prototype = ArbitraryContractExecutableRef;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContractExecutableRef>
                 for ContractExecutableRef
             {
@@ -1591,6 +1605,7 @@ mod test {
                 const { ContractContext::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractContext {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -1616,6 +1631,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -1639,6 +1655,7 @@ mod test {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &ContractContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -1651,6 +1668,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for ContractContext {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1727,6 +1745,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for ContractContext {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1741,6 +1760,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1784,6 +1804,7 @@ mod test {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1791,6 +1812,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -1798,6 +1820,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2028,9 +2051,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for ContractContext {
                 type Prototype = ArbitraryContractContext;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContractContext> for ContractContext {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -2200,6 +2225,7 @@ mod test {
                 const { SubContractInvocation::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for SubContractInvocation {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -2222,6 +2248,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, SubContractInvocation> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -2244,6 +2271,7 @@ mod test {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &SubContractInvocation> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -2257,6 +2285,7 @@ mod test {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for SubContractInvocation {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2316,6 +2345,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for SubContractInvocation {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2330,6 +2360,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&SubContractInvocation> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2362,6 +2393,7 @@ mod test {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<SubContractInvocation> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2369,6 +2401,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&SubContractInvocation> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2376,6 +2409,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<SubContractInvocation> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2579,9 +2613,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for SubContractInvocation {
                 type Prototype = ArbitrarySubContractInvocation;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitrarySubContractInvocation>
                 for SubContractInvocation
             {
@@ -2748,6 +2784,7 @@ mod test {
                 const { CreateContractHostFnContext::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for CreateContractHostFnContext {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -2770,6 +2807,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, CreateContractHostFnContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -2790,6 +2828,7 @@ mod test {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &CreateContractHostFnContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -2803,6 +2842,7 @@ mod test {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap>
             for CreateContractHostFnContext
         {
@@ -2864,6 +2904,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal>
             for CreateContractHostFnContext
         {
@@ -2880,6 +2921,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2914,6 +2956,7 @@ mod test {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2921,6 +2964,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -2930,6 +2974,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -3133,9 +3178,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for CreateContractHostFnContext {
                 type Prototype = ArbitraryCreateContractHostFnContext;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryCreateContractHostFnContext>
                 for CreateContractHostFnContext
             {
@@ -3343,6 +3390,7 @@ mod test {
                 const { CreateContractWithConstructorHostFnContext::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val>
             for CreateContractWithConstructorHostFnContext
         {
@@ -3370,6 +3418,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, CreateContractWithConstructorHostFnContext>
             for soroban_sdk::Val
         {
@@ -3395,6 +3444,7 @@ mod test {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &CreateContractWithConstructorHostFnContext>
             for soroban_sdk::Val
         {
@@ -3410,6 +3460,7 @@ mod test {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap>
             for CreateContractWithConstructorHostFnContext
         {
@@ -3488,6 +3539,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal>
             for CreateContractWithConstructorHostFnContext
         {
@@ -3504,6 +3556,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -3549,6 +3602,7 @@ mod test {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -3558,6 +3612,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -3567,6 +3622,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -3813,11 +3869,13 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary
                 for CreateContractWithConstructorHostFnContext
             {
                 type Prototype = ArbitraryCreateContractWithConstructorHostFnContext;
             }
+            #[automatically_derived]
             impl
                 soroban_sdk::TryFromVal<
                     soroban_sdk::Env,
@@ -4033,6 +4091,7 @@ mod test {
                 const { ContractExecutable::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractExecutable {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -4078,6 +4137,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractExecutable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -4104,6 +4164,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &ContractExecutable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -4116,6 +4177,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for ContractExecutable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4167,6 +4229,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for ContractExecutable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4181,6 +4244,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4210,6 +4274,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4217,6 +4282,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4224,6 +4290,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4503,9 +4570,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for ContractExecutable {
                 type Prototype = ArbitraryContractExecutable;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContractExecutable> for ContractExecutable {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -4753,6 +4822,7 @@ mod test {
                 const { Context::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for Context {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -4812,6 +4882,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, Context> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -4850,6 +4921,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &Context> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -4860,6 +4932,7 @@ mod test {
                 <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, Context>>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for Context {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4925,6 +4998,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for Context {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4939,6 +5013,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Context> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4978,6 +5053,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<Context> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4985,6 +5061,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Context> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -4992,6 +5069,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<Context> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5310,9 +5388,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for Context {
                 type Prototype = ArbitraryContext;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContext> for Context {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -5575,6 +5655,7 @@ mod test {
                 const { InvokerContractAuthEntry::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for InvokerContractAuthEntry {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5634,6 +5715,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, InvokerContractAuthEntry> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5672,6 +5754,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &InvokerContractAuthEntry> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5685,6 +5768,7 @@ mod test {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec>
             for InvokerContractAuthEntry
         {
@@ -5752,6 +5836,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal>
             for InvokerContractAuthEntry
         {
@@ -5768,6 +5853,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&InvokerContractAuthEntry> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5807,6 +5893,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<InvokerContractAuthEntry> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5814,6 +5901,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&InvokerContractAuthEntry> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5821,6 +5909,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<InvokerContractAuthEntry> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6169,9 +6258,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for InvokerContractAuthEntry {
                 type Prototype = ArbitraryInvokerContractAuthEntry;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryInvokerContractAuthEntry>
                 for InvokerContractAuthEntry
             {
@@ -6381,6 +6472,7 @@ mod test {
                 const { Executable::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for Executable {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -6428,6 +6520,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, Executable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -6457,6 +6550,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &Executable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -6469,6 +6563,7 @@ mod test {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for Executable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6518,6 +6613,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for Executable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6532,6 +6628,7 @@ mod test {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Executable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6573,6 +6670,7 @@ mod test {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<Executable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6580,6 +6678,7 @@ mod test {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Executable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6587,6 +6686,7 @@ mod test {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<Executable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6839,9 +6939,11 @@ mod test {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for Executable {
                 type Prototype = ArbitraryExecutable;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryExecutable> for Executable {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(

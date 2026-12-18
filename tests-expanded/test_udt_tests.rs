@@ -114,6 +114,7 @@ impl UdtEnum2 {
         const { UdtEnum2::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum2 {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -130,6 +131,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum2 {
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum2> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -143,6 +145,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum2> for soroban_sdk::Val {
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtEnum2> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -153,6 +156,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtEnum2> for soroban_sdk::Val {
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum2>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtEnum2 {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -171,6 +175,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtE
         }
     }
 }
+#[automatically_derived]
 impl TryInto<soroban_sdk::xdr::ScVal> for &UdtEnum2 {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -181,6 +186,7 @@ impl TryInto<soroban_sdk::xdr::ScVal> for &UdtEnum2 {
         })
     }
 }
+#[automatically_derived]
 impl TryInto<soroban_sdk::xdr::ScVal> for UdtEnum2 {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -372,9 +378,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtEnum2 {
         type Prototype = ArbitraryUdtEnum2;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtEnum2> for UdtEnum2 {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -548,6 +556,7 @@ impl UdtEnum {
         const { UdtEnum::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -608,6 +617,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum {
         )
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -646,6 +656,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum> for soroban_sdk::Val {
         }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -656,6 +667,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtEnum> for soroban_sdk::Val {
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for UdtEnum {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -727,6 +739,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for UdtE
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtEnum {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -741,6 +754,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtE
         }
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtEnum> for soroban_sdk::xdr::ScVec {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -791,6 +805,7 @@ impl TryFrom<&UdtEnum> for soroban_sdk::xdr::ScVec {
         })
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtEnum> for soroban_sdk::xdr::ScVec {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -798,6 +813,7 @@ impl TryFrom<UdtEnum> for soroban_sdk::xdr::ScVec {
         (&val).try_into()
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtEnum> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -805,6 +821,7 @@ impl TryFrom<&UdtEnum> for soroban_sdk::xdr::ScVal {
         Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtEnum> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1087,9 +1104,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtEnum {
         type Prototype = ArbitraryUdtEnum;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtEnum> for UdtEnum {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -1213,6 +1232,7 @@ impl UdtTuple {
         const { UdtTuple::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtTuple {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -1231,6 +1251,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtTuple {
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtTuple> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -1249,6 +1270,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtTuple> for soroban_sdk::Val {
             .into())
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtTuple> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -1259,6 +1281,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtTuple> for soroban_sdk::Val {
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtTuple>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for UdtTuple {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1290,6 +1313,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for UdtT
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtTuple {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1304,6 +1328,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtT
         }
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtTuple> for soroban_sdk::xdr::ScVec {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1323,6 +1348,7 @@ impl TryFrom<&UdtTuple> for soroban_sdk::xdr::ScVec {
         ))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtTuple> for soroban_sdk::xdr::ScVec {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1330,6 +1356,7 @@ impl TryFrom<UdtTuple> for soroban_sdk::xdr::ScVec {
         (&val).try_into()
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtTuple> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1337,6 +1364,7 @@ impl TryFrom<&UdtTuple> for soroban_sdk::xdr::ScVal {
         Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtTuple> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1525,9 +1553,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtTuple {
         type Prototype = ArbitraryUdtTuple;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtTuple> for UdtTuple {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -1662,6 +1692,7 @@ impl UdtStruct {
         const { UdtStruct::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtStruct {
     type Error = soroban_sdk::ConversionError;
     fn try_from_val(
@@ -1687,6 +1718,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtStruct {
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtStruct> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     fn try_from_val(
@@ -1706,6 +1738,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtStruct> for soroban_sdk::Val {
             .into())
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtStruct> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -1716,6 +1749,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtStruct> for soroban_sdk::Val 
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtStruct>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for UdtStruct {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1789,6 +1823,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for UdtS
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtStruct {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1803,6 +1838,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtS
         }
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtStruct> for soroban_sdk::xdr::ScMap {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1843,6 +1879,7 @@ impl TryFrom<&UdtStruct> for soroban_sdk::xdr::ScMap {
         ])))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtStruct> for soroban_sdk::xdr::ScMap {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1850,6 +1887,7 @@ impl TryFrom<UdtStruct> for soroban_sdk::xdr::ScMap {
         (&val).try_into()
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtStruct> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -1857,6 +1895,7 @@ impl TryFrom<&UdtStruct> for soroban_sdk::xdr::ScVal {
         Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtStruct> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2067,9 +2106,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtStruct {
         type Prototype = ArbitraryUdtStruct;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtStruct> for UdtStruct {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -2197,6 +2238,7 @@ impl UdtRecursive {
         const { UdtRecursive::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtRecursive {
     type Error = soroban_sdk::ConversionError;
     fn try_from_val(
@@ -2219,6 +2261,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtRecursiv
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtRecursive> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     fn try_from_val(
@@ -2237,6 +2280,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtRecursive> for soroban_sdk::Va
             .into())
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtRecursive> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -2247,6 +2291,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtRecursive> for soroban_sdk::V
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtRecursive>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for UdtRecursive {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2304,6 +2349,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for UdtR
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtRecursive {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2318,6 +2364,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtR
         }
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtRecursive> for soroban_sdk::xdr::ScMap {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2348,6 +2395,7 @@ impl TryFrom<&UdtRecursive> for soroban_sdk::xdr::ScMap {
         ])))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtRecursive> for soroban_sdk::xdr::ScMap {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2355,6 +2403,7 @@ impl TryFrom<UdtRecursive> for soroban_sdk::xdr::ScMap {
         (&val).try_into()
     }
 }
+#[automatically_derived]
 impl TryFrom<&UdtRecursive> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2362,6 +2411,7 @@ impl TryFrom<&UdtRecursive> for soroban_sdk::xdr::ScVal {
         Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
     }
 }
+#[automatically_derived]
 impl TryFrom<UdtRecursive> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2554,9 +2604,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtRecursive {
         type Prototype = ArbitraryUdtRecursive;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtRecursive> for UdtRecursive {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -2683,6 +2735,7 @@ impl RecursiveToEnum {
         const { RecursiveToEnum::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveToEnum {
     type Error = soroban_sdk::ConversionError;
     fn try_from_val(
@@ -2705,6 +2758,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveTo
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveToEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     fn try_from_val(
@@ -2723,6 +2777,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveToEnum> for soroban_sdk:
             .into())
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &RecursiveToEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -2733,6 +2788,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &RecursiveToEnum> for soroban_sdk
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveToEnum>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for RecursiveToEnum {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2790,6 +2846,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for Recu
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for RecursiveToEnum {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2804,6 +2861,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for Recu
         }
     }
 }
+#[automatically_derived]
 impl TryFrom<&RecursiveToEnum> for soroban_sdk::xdr::ScMap {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2834,6 +2892,7 @@ impl TryFrom<&RecursiveToEnum> for soroban_sdk::xdr::ScMap {
         ])))
     }
 }
+#[automatically_derived]
 impl TryFrom<RecursiveToEnum> for soroban_sdk::xdr::ScMap {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2841,6 +2900,7 @@ impl TryFrom<RecursiveToEnum> for soroban_sdk::xdr::ScMap {
         (&val).try_into()
     }
 }
+#[automatically_derived]
 impl TryFrom<&RecursiveToEnum> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -2848,6 +2908,7 @@ impl TryFrom<&RecursiveToEnum> for soroban_sdk::xdr::ScVal {
         Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
     }
 }
+#[automatically_derived]
 impl TryFrom<RecursiveToEnum> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3047,9 +3108,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for RecursiveToEnum {
         type Prototype = ArbitraryRecursiveToEnum;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryRecursiveToEnum> for RecursiveToEnum {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -3192,6 +3255,7 @@ impl RecursiveEnum {
         const { RecursiveEnum::__SPEC_XDR_ENTRY.const_to_xdr() }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveEnum {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -3232,6 +3296,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveEn
         )
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -3256,6 +3321,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveEnum> for soroban_sdk::V
         }
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, &RecursiveEnum> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
     #[inline(always)]
@@ -3266,6 +3332,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, &RecursiveEnum> for soroban_sdk::
         <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveEnum>>::try_from_val(env, *val)
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for RecursiveEnum {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3309,6 +3376,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for Recu
         })
     }
 }
+#[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for RecursiveEnum {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3323,6 +3391,7 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for Recu
         }
     }
 }
+#[automatically_derived]
 impl TryFrom<&RecursiveEnum> for soroban_sdk::xdr::ScVec {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3353,6 +3422,7 @@ impl TryFrom<&RecursiveEnum> for soroban_sdk::xdr::ScVec {
         })
     }
 }
+#[automatically_derived]
 impl TryFrom<RecursiveEnum> for soroban_sdk::xdr::ScVec {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3360,6 +3430,7 @@ impl TryFrom<RecursiveEnum> for soroban_sdk::xdr::ScVec {
         (&val).try_into()
     }
 }
+#[automatically_derived]
 impl TryFrom<&RecursiveEnum> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3367,6 +3438,7 @@ impl TryFrom<&RecursiveEnum> for soroban_sdk::xdr::ScVal {
         Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
     }
 }
+#[automatically_derived]
 impl TryFrom<RecursiveEnum> for soroban_sdk::xdr::ScVal {
     type Error = soroban_sdk::xdr::Error;
     #[inline(always)]
@@ -3600,9 +3672,11 @@ const _: () = {
             }
         }
     };
+    #[automatically_derived]
     impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for RecursiveEnum {
         type Prototype = ArbitraryRecursiveEnum;
     }
+    #[automatically_derived]
     impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryRecursiveEnum> for RecursiveEnum {
         type Error = soroban_sdk::ConversionError;
         fn try_from_val(
@@ -4611,7 +4685,10 @@ mod test {
 mod test_with_wasm {
     use soroban_sdk::{symbol_short, vec, Env, Map};
     mod contract {
-        pub const WASM: &[u8] = b"\x00asm\x01\x00\x00\x00\x01N\r`\x01~\x01~`\x03~~~\x01~`\x02~~\x01~`\x04~~~~\x01~`\x02\x7f~\x00`\x02\x7f\x7f\x00`\x03~\x7f\x7f\x01~`\x02\x7f\x7f\x01\x7f`\x05~\x7f\x7f\x7f\x7f\x00`\x00\x00`\x01\x7f\x01~`\x03\x7f\x7f\x7f\x00`\x02\x7f\x7f\x01~\x02O\r\x01v\x013\x00\x00\x01v\x01h\x00\x01\x01i\x012\x00\x00\x01v\x011\x00\x02\x01i\x011\x00\x00\x01v\x018\x00\x00\x01m\x014\x00\x02\x01m\x011\x00\x02\x01v\x01g\x00\x02\x01b\x01j\x00\x02\x01m\x019\x00\x01\x01b\x01m\x00\x01\x01m\x01c\x00\x03\x03\x12\x11\x04\x05\x06\x07\x08\x04\x04\x04\x05\x02\t\x00\n\x02\x0b\x0c\t\x05\x03\x01\x00\x11\x06!\x04\x7f\x01A\x80\x80\xc0\x00\x0b\x7f\x00A\x84\x81\xc0\x00\x0b\x7f\x00A\x84\x81\xc0\x00\x0b\x7f\x00A\x90\x81\xc0\x00\x0b\x07L\x07\x06memory\x02\x00\x03add\x00\x16\trecursive\x00\x18\x0erecursive_enum\x00\x1a\x01_\x03\x01\n__data_end\x03\x02\x0b__heap_base\x03\x03\n\xaa\x1a\x11\xb6\x06\x04\x01\x7f\x01~\x02\x7f\x01~#\x80\x80\x80\x80\x00A\xc0\x00k\"\x02$\x80\x80\x80\x80\x00\x02@\x02@ \x01B\xff\x01\x83B\xcb\x00Q\r\x00 \x00A\x04:\x00\x00\x0c\x01\x0b \x01\x10\x80\x80\x80\x80\x00!\x03 \x02A\x006\x02\x10 \x02 \x017\x03\x08 \x02 \x03B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00\x02@\x02@\x02@\x02@ \x02)\x03\x18\"\x01B\x02Q\r\x00 \x01\xa7A\x01q\r\x00\x02@ \x02)\x03 \"\x01\xa7A\xff\x01q\"\x04A\xca\x00F\r\x00 \x04A\x0eG\r\x01\x0b\x02@\x02@\x02@\x02@ \x01A\x90\x80\xc0\x80\x00A\x04\x10\x8f\x80\x80\x80\x00B \x88\xa7\x0e\x04\x00\x01\x02\x03\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00\r\x04A\x00!\x05\x0c\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x03 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x03 \x02)\x03 !\x01A\x00!\x04\x02@\x03@ \x04A\x18F\r\x01 \x02A\x18j \x04jB\x027\x03\x00 \x04A\x08j!\x04\x0c\x00\x0b\x0b \x01B\xff\x01\x83B\xcc\x00R\r\x03 \x01A\xb4\x80\xc0\x80\x00A\x03 \x02A\x18jA\x03\x10\x91\x80\x80\x80\x00 \x02A0j \x02)\x03\x18\x10\x92\x80\x80\x80\x00 \x02(\x020\r\x03 \x02)\x038!\x03 \x02A0j \x02)\x03 \x10\x92\x80\x80\x80\x00 \x02(\x020\r\x03 \x02)\x03(\"\x06B\xff\x01\x83B\xcb\x00R\r\x03 \x02)\x038!\x01A\x01!\x05\x0c\x04\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x02 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x01B\x02Q\r\x02 \x01\xa7A\x01q\r\x02 \x02)\x03 \"\x01B\xff\x01\x83B\x04R\r\x02A\nA\x0fA\t \x01B \x88\xa7\"\x04A\x0fF\x1b \x04A\nF\x1b\"\x04A\tF\r\x02A\x02!\x05\x0c\x04\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x01 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x01B\x02Q\r\x01 \x01\xa7A\x01q\r\x01 \x02)\x03 \"\x01B\xff\x01\x83B\xcb\x00R\r\x01A\x00!\x04\x02@\x03@ \x04A\x10F\r\x01 \x02A0j \x04jB\x027\x03\x00 \x04A\x08j!\x04\x0c\x00\x0b\x0b \x01 \x02A0j\xadB \x86B\x04\x84B\x84\x80\x80\x80 \x10\x81\x80\x80\x80\x00\x1a \x02A\x18j \x02)\x030\x10\x92\x80\x80\x80\x00 \x02(\x02\x18A\x01F\r\x01 \x02)\x038\"\x01B\xff\x01\x83B\xcb\x00R\r\x01 \x02)\x03 !\x03A\x03!\x05\x0c\x02\x0b \x00A\x04:\x00\x00\x0c\x03\x0b \x00A\x04:\x00\x00\x0c\x02\x0b\x0b \x00 \x067\x03\x18 \x00 \x017\x03\x10 \x00 \x037\x03\x08 \x00 \x04:\x00\x01 \x00 \x05:\x00\x00\x0b \x02A\xc0\x00j$\x80\x80\x80\x80\x00\x0bJ\x02\x01~\x01\x7fB\x02!\x02\x02@ \x01(\x02\x08\"\x03 \x01(\x02\x0cO\r\x00 \x00 \x01)\x03\x00 \x03\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\x007\x03\x08 \x01 \x03A\x01j6\x02\x08B\x00!\x02\x0b \x00 \x027\x03\x00\x0b\x1c\x00 \x00 \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x8b\x80\x80\x80\x00\x0b\x19\x00\x02@ \x01 \x00I\r\x00 \x01 \x00k\x0f\x0b\x10\x97\x80\x80\x80\x00\x00\x0b1\x00\x02@ \x02 \x04F\r\x00\x00\x0b \x00 \x01\xadB \x86B\x04\x84 \x03\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x8c\x80\x80\x80\x00\x1a\x0b]\x02\x01\x7f\x01~\x02@\x02@ \x01\xa7A\xff\x01q\"\x02A\xc1\x00F\r\x00\x02@ \x02A\x07F\r\x00B\x01!\x03B\x83\x90\x80\x80\x80\x01!\x01\x0c\x02\x0b \x01B\x08\x87!\x01B\x00!\x03\x0c\x01\x0bB\x00!\x03 \x01\x10\x82\x80\x80\x80\x00!\x01\x0b \x00 \x037\x03\x00 \x00 \x017\x03\x08\x0b\xb5\x01\x02\x02\x7f\x02~#\x80\x80\x80\x80\x00A\x10k\"\x02$\x80\x80\x80\x80\x00A\x00!\x03\x02@\x03@ \x03A\x10F\r\x01 \x02 \x03jB\x027\x03\x00 \x03A\x08j!\x03\x0c\x00\x0b\x0bB\x01!\x04\x02@ \x01B\xff\x01\x83B\xcc\x00R\r\x00 \x01A\xcc\x80\xc0\x80\x00A\x02 \x02A\x02\x10\x91\x80\x80\x80\x00\x02@ \x02)\x03\x00\"\x01\xa7A\xff\x01q\"\x03A\xca\x00F\r\x00 \x03A\x0eG\r\x01\x0b \x02)\x03\x08\"\x05B\xff\x01\x83B\xcb\x00R\r\x00 \x00 \x057\x03\x10 \x00 \x017\x03\x08B\x00!\x04\x0b \x00 \x047\x03\x00 \x02A\x10j$\x80\x80\x80\x80\x00\x0b\xb5\x01\x02\x02\x7f\x02~#\x80\x80\x80\x80\x00A\x10k\"\x02$\x80\x80\x80\x80\x00A\x00!\x03\x02@\x03@ \x03A\x10F\r\x01 \x02 \x03jB\x027\x03\x00 \x03A\x08j!\x03\x0c\x00\x0b\x0bB\x01!\x04\x02@ \x01B\xff\x01\x83B\xcc\x00R\r\x00 \x01A\xcc\x80\xc0\x80\x00A\x02 \x02A\x02\x10\x91\x80\x80\x80\x00\x02@ \x02)\x03\x00\"\x01\xa7A\xff\x01q\"\x03A\xca\x00F\r\x00 \x03A\x0eG\r\x01\x0b \x02)\x03\x08\"\x05B\xff\x01\x83B\xcc\x00R\r\x00 \x00 \x057\x03\x10 \x00 \x017\x03\x08B\x00!\x04\x0b \x00 \x047\x03\x00 \x02A\x10j$\x80\x80\x80\x80\x00\x0bx\x03\x01\x7f\x01~\x01\x7f#\x80\x80\x80\x80\x00A\x10k\"\x02$\x80\x80\x80\x80\x00B\x02!\x03\x02@ \x01(\x02\x08\"\x04 \x01(\x02\x0cO\r\x00 \x02 \x01)\x03\x00 \x04\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\x00\x10\x92\x80\x80\x80\x00 \x02)\x03\x00!\x03 \x00 \x02)\x03\x087\x03\x08 \x01 \x04A\x01j6\x02\x08\x0b \x00 \x037\x03\x00 \x02A\x10j$\x80\x80\x80\x80\x00\x0b\xb7\x04\x04\x02\x7f\x02~\x01\x7f\x05~#\x80\x80\x80\x80\x00A0k\"\x02$\x80\x80\x80\x80\x00 \x02 \x00\x10\x8d\x80\x80\x80\x00\x02@\x02@\x02@ \x02-\x00\x00\"\x03A\x04F\r\x00 \x02)\x03\x10!\x00 \x02)\x03\x08!\x04 \x021\x00\x01!\x05 \x02 \x01\x10\x8d\x80\x80\x80\x00 \x02-\x00\x00\"\x06A\x04F\r\x00 \x02)\x03\x10!\x07 \x02)\x03\x08!\x08 \x021\x00\x01!\tB\x00!\nB\x00!\x0b\x02@\x02@\x02@\x02@ \x03\x0e\x04\x05\x02\x01\x00\x05\x0b \x00\x10\x80\x80\x80\x80\x00!\x01 \x02A\x006\x02( \x02 \x007\x03  \x02 \x01B \x88>\x02,B\x00!\x00\x03@ \x02 \x02A j\x10\x95\x80\x80\x80\x00 \x02)\x03\x00\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x06 \x02)\x03\x08\"\x01B\x00S \x00 \x01|\"\x01 \x00SG\r\x06 \x01!\x00\x0c\x00\x0b\x0b \x05!\x0b\x0c\x03\x0b \x00B\x00S \x04 \x00|\"\x0b \x04SsE\r\x02\x0c\x03\x0b \x00B\x00S \x04 \x00|\"\x0b \x04SsE\r\x01\x0c\x02\x0b\x00\x0b\x02@\x02@\x02@\x02@\x02@ \x06\x0e\x04\x04\x02\x01\x00\x04\x0b \x07\x10\x80\x80\x80\x80\x00!\x00 \x02A\x006\x02( \x02 \x077\x03  \x02 \x00B \x88>\x02,B\x00!\x00\x03@ \x02 \x02A j\x10\x95\x80\x80\x80\x00 \x02)\x03\x00\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x05 \x02)\x03\x08\"\x01B\x00S \x00 \x01|\"\x01 \x00SG\r\x05 \x01!\x00\x0c\x00\x0b\x0b \t!\n\x0c\x02\x0b \x07B\x00S \x08 \x07|\"\n \x08Ss\r\x02\x0c\x01\x0b \x00B\x00S \x08 \x00|\"\n \x08Ss\r\x01\x0b \nB\x00S \x0b \n|\"\x00 \x0bSs\r\x00\x02@\x02@ \x00B\x80\x80\x80\x80\x80\x80\x80\xc0\x00|B\xff\xff\xff\xff\xff\xff\xff\xff\x00V\r\x00 \x00B\x08\x86B\x07\x84!\x00\x0c\x01\x0b \x00\x10\x84\x80\x80\x80\x00!\x00\x0b \x02A0j$\x80\x80\x80\x80\x00 \x00\x0f\x0b\x10\x97\x80\x80\x80\x00\x00\x0b\t\x00\x10\x9d\x80\x80\x80\x00\x00\x0b\x9f\x01\x02\x01\x7f\x01~#\x80\x80\x80\x80\x00A k\"\x01$\x80\x80\x80\x80\x00 \x01A\x08j \x00\x10\x93\x80\x80\x80\x00\x02@ \x01(\x02\x08A\x01F\r\x00B\x02!\x00\x02@ \x01)\x03\x18\"\x02\x10\x80\x80\x80\x80\x00B\x80\x80\x80\x80\x10T\r\x00 \x01A\x08j \x02\x10\x85\x80\x80\x80\x00\x10\x93\x80\x80\x80\x00 \x01(\x02\x08A\x01F\r\x01 \x01)\x03\x10!\x00 \x01 \x01)\x03\x187\x03\x10 \x01 \x007\x03\x08 \x01A\x08j\x10\x99\x80\x80\x80\x00!\x00\x0b \x01A j$\x80\x80\x80\x80\x00 \x00\x0f\x0b\x00\x0b$\x00A\xcc\x80\xc0\x80\x00\xadB \x86B\x04\x84 \x00\xadB \x86B\x04\x84B\x84\x80\x80\x80 \x10\x8a\x80\x80\x80\x00\x0b\xf6\x05\x03\x01\x7f\x01~\x01\x7f#\x80\x80\x80\x80\x00A\xc0\x00k\"\x02$\x80\x80\x80\x80\x00\x02@ \x00B\xff\x01\x83B\xcb\x00R\r\x00 \x00\x10\x80\x80\x80\x80\x00!\x03 \x02A\x006\x02\x10 \x02 \x007\x03\x08 \x02 \x03B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x00B\x02Q\r\x00 \x00\xa7A\x01q\r\x00\x02@ \x02)\x03 \"\x00\xa7A\xff\x01q\"\x04A\xca\x00F\r\x00 \x04A\x0eG\r\x01\x0b\x02@\x02@\x02@\x02@\x02@\x02@ \x00A\xf4\x80\xc0\x80\x00A\x02\x10\x8f\x80\x80\x80\x00B \x88\xa7\x0e\x02\x01\x00\x06\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x05 \x02A0j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x030\"\x00B\x02Q\r\x05 \x00\xa7A\x01q\r\x05 \x02A\x18j \x02)\x038\x10\x94\x80\x80\x80\x00 \x02(\x02\x18A\x01F\r\x05 \x01B\xff\x01\x83B\x04R\r\x05 \x02)\x03(\"\x00 \x01B\x84\x80\x80\x80p\x83\"\x01\x10\x86\x80\x80\x80\x00B\x01R\r\x01 \x00 \x01\x10\x87\x80\x80\x80\x00\"\x00B\xff\x01\x83B\xcb\x00R\r\x05 \x00\x10\x80\x80\x80\x80\x00!\x01 \x02A\x006\x02\x10 \x02 \x007\x03\x08 \x02 \x01B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x00B\x02Q\r\x05 \x00\xa7A\x01q\r\x05\x02@ \x02)\x03 \"\x00\xa7A\xff\x01q\"\x04A\xca\x00F\r\x00 \x04A\x0eG\r\x06\x0b \x00A\xf4\x80\xc0\x80\x00A\x02\x10\x8f\x80\x80\x80\x00B \x88\xa7\x0e\x02\x03\x02\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00\r\x04 \x01B\xff\x01\x83B\x04R\r\x04\x0bB\x02!\x00\x0c\x02\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x02 \x02A0j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x030\"\x00B\x02Q\r\x02 \x00\xa7A\x01q\r\x02 \x02A\x18j \x02)\x038\x10\x94\x80\x80\x80\x00 \x02(\x02\x18A\x01F\r\x02 \x02)\x03(!\x00 \x02)\x03 !\x01 \x02A\x18jA\xe8\x80\xc0\x80\x00A\t\x10\x9b\x80\x80\x80\x00 \x02(\x02\x18\r\x02 \x02)\x03 !\x03 \x02 \x007\x03  \x02 \x017\x03\x18 \x02 \x02A\x18j\x10\x99\x80\x80\x80\x007\x03  \x02 \x037\x03\x18 \x02A\x18jA\x02\x10\x9c\x80\x80\x80\x00!\x00\x0c\x01\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00\r\x01 \x02A\x18jA\xdc\x80\xc0\x80\x00A\x0c\x10\x9b\x80\x80\x80\x00 \x02(\x02\x18\r\x01 \x02 \x02)\x03 7\x03\x18 \x02A\x18jA\x01\x10\x9c\x80\x80\x80\x00!\x00\x0b \x02A\xc0\x00j$\x80\x80\x80\x80\x00 \x00\x0f\x0b\x00\x0b\xd6\x01\x02\x01~\x03\x7f\x02@\x02@ \x02A\tK\r\x00B\x00!\x03A\x00!\x04\x03@\x02@ \x04A\tG\r\x00 \x03B\x08\x86B\x0e\x84!\x03\x0c\x03\x0bA\x01!\x05\x02@ \x01 \x04j-\x00\x00\"\x06A\xdf\x00F\r\x00\x02@\x02@ \x06APjA\xff\x01qA\nI\r\x00 \x06A\xbf\x7fjA\xff\x01qA\x1aI\r\x01 \x06A\x9f\x7fjA\xff\x01qA\x1aO\r\x04 \x06AEj!\x05\x0c\x02\x0b \x06ARj!\x05\x0c\x01\x0b \x06AKj!\x05\x0b \x03B\x06\x86 \x05\xadB\xff\x01\x83\x84!\x03 \x04A\x01j!\x04\x0c\x00\x0b\x0b \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x89\x80\x80\x80\x00!\x03\x0b \x00B\x007\x03\x00 \x00 \x037\x03\x08\x0b\x1a\x00 \x00\xadB \x86B\x04\x84 \x01\xadB \x86B\x04\x84\x10\x88\x80\x80\x80\x00\x0b\x03\x00\x00\x0b\x0b\x8e\x01\x01\x00A\x80\x80\xc0\x00\x0b\x84\x01UdtAUdtBUdtCUdtD\x00\x00\x10\x00\x04\x00\x00\x00\x04\x00\x10\x00\x04\x00\x00\x00\x08\x00\x10\x00\x04\x00\x00\x00\x0c\x00\x10\x00\x04\x00\x00\x00abc\x000\x00\x10\x00\x01\x00\x00\x001\x00\x10\x00\x01\x00\x00\x002\x00\x10\x00\x01\x00\x00\x000\x00\x10\x00\x01\x00\x00\x001\x00\x10\x00\x01\x00\x00\x00NotRecursiveRecursive\x00\x00\x00\\\x00\x10\x00\x0c\x00\x00\x00h\x00\x10\x00\t\x00\x00\x00\x00\xe3%\x0econtractspecv0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03add\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x13::test_udt::UdtEnum\x00\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x13::test_udt::UdtEnum\x00\x00\x00\x00\x01\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x13::test_udt::UdtEnum\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04UdtA\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04UdtB\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x15::test_udt::UdtStruct\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04UdtC\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x14::test_udt::UdtEnum2\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04UdtD\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x14::test_udt::UdtTuple\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14::test_udt::UdtEnum2\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01A\x00\x00\x00\x00\x00\x00\n\x00\x00\x00\x00\x00\x00\x00\x01B\x00\x00\x00\x00\x00\x00\x0f\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14::test_udt::UdtTuple\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x010\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x011\x00\x00\x00\x00\x00\x03\xea\x00\x00\x00\x07\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x15::test_udt::UdtStruct\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x01c\x00\x00\x00\x00\x00\x03\xea\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\trecursive\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x01\x00\x00\x03\xe8\x00\x00\x07\xd0\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x03\xea\x00\x00\x07\xd0\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0cNotRecursive\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\tRecursive\x00\x00\x00\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x1b::test_udt::RecursiveToEnum\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x1b::test_udt::RecursiveToEnum\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x03\xec\x00\x00\x00\x04\x00\x00\x07\xd0\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0erecursive_enum\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03key\x00\x00\x00\x00\x04\x00\x00\x00\x01\x00\x00\x03\xe9\x00\x00\x03\xe8\x00\x00\x07\xd0\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00_Contract executable used for creating a new contract and used in\n`CreateContractHostFnContext`.\x00\x00\x00\x00\x00\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00xExecutable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00_Executable reference via a persistent storage entry owned by this contract or another contract.\x00\x00\x00\x00\x0bExternalRef\x00\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x01\x00\x00\x00\xc0Executable referenced via a persistent storage entry owned by a contract,\neither this contract or another contract.\n\nThe persistent storage entry owned by the `owner` has the `tag` as its key.\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x05owner\x00\x00\x00\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x03tag\x00\x00\x00\x00\x10\x00\x00\x00\x02\x00\x00\x00\xe3Context of a single authorized call performed by an address.\n\nCustom account contracts that implement `__check_auth` special function\nreceive a list of `Context` values corresponding to all the calls that\nneed to be authorized.\x00\x00\x00\x00\x00\x00\x00\x00\x1c::soroban_sdk::auth::Context\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x14Contract invocation.\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x01\x00\x00\x00=Contract that has a constructor with no arguments is created.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00DContract that has a constructor with 1 or more arguments is created.\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00\xbdAuthorization context of a single contract call.\n\nThis struct corresponds to a `require_auth_for_args` call for an address\nfrom `contract` function with `fn_name` name and `args` arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x04args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08contract\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x07fn_name\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x008Value of contract node in InvokerContractAuthEntry tree.\x00\x00\x00\x00\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x07context\x00\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x00\x00\x00\x00\x0fsub_invocations\x00\x00\x00\x03\xea\x00\x00\x07\xd0\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x02\x00\x00\x01/A node in the tree of authorizations performed on behalf of the current\ncontract as invoker of the contracts deeper in the call stack.\n\nThis is used as an argument of `authorize_as_current_contract` host function.\n\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\ncurrent contract.\x00\x00\x00\x00\x00\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x12Invoke a contract.\x00\x00\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x01\x00\x00\x005Create a contract passing 0 arguments to constructor.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00=Create a contract passing 0 or more arguments to constructor.\x00\x00\x00\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00vAuthorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\x00\x00\x00\x00\x00\x00\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00\xd6Authorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\nThis is the same as `CreateContractHostFnContext`, but also has\ncontract constructor arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x10constructor_args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\"::soroban_sdk::address::Executable\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0cStellarAsset\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07Account\x00\x00\x1e\x11contractenvmetav0\x00\x00\x00\x00\x00\x00\x00\x1e\x00\x00\x00\x00\x00G\x0econtractmetav0\x00\x00\x00\x00\x00\x00\x00\x05rsver\x00\x00\x00\x00\x00\x00\x061.91.0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08rssdkver\x00\x00\x00\x0630.0.1\x00\x00";
+        pub const WASM: &[u8] = {
+            const _: &[u8] = b"\x00asm\x01\x00\x00\x00\x01N\r`\x01~\x01~`\x03~~~\x01~`\x02~~\x01~`\x04~~~~\x01~`\x02\x7f~\x00`\x02\x7f\x7f\x00`\x03~\x7f\x7f\x01~`\x02\x7f\x7f\x01\x7f`\x05~\x7f\x7f\x7f\x7f\x00`\x00\x00`\x01\x7f\x01~`\x03\x7f\x7f\x7f\x00`\x02\x7f\x7f\x01~\x02O\r\x01v\x013\x00\x00\x01v\x01h\x00\x01\x01i\x012\x00\x00\x01v\x011\x00\x02\x01i\x011\x00\x00\x01v\x018\x00\x00\x01m\x014\x00\x02\x01m\x011\x00\x02\x01v\x01g\x00\x02\x01b\x01j\x00\x02\x01m\x019\x00\x01\x01b\x01m\x00\x01\x01m\x01c\x00\x03\x03\x12\x11\x04\x05\x06\x07\x08\x04\x04\x04\x05\x02\t\x00\n\x02\x0b\x0c\t\x05\x03\x01\x00\x11\x06!\x04\x7f\x01A\x80\x80\xc0\x00\x0b\x7f\x00A\x84\x81\xc0\x00\x0b\x7f\x00A\x84\x81\xc0\x00\x0b\x7f\x00A\x90\x81\xc0\x00\x0b\x07L\x07\x06memory\x02\x00\x03add\x00\x16\trecursive\x00\x18\x0erecursive_enum\x00\x1a\x01_\x03\x01\n__data_end\x03\x02\x0b__heap_base\x03\x03\n\xaa\x1a\x11\xb6\x06\x04\x01\x7f\x01~\x02\x7f\x01~#\x80\x80\x80\x80\x00A\xc0\x00k\"\x02$\x80\x80\x80\x80\x00\x02@\x02@ \x01B\xff\x01\x83B\xcb\x00Q\r\x00 \x00A\x04:\x00\x00\x0c\x01\x0b \x01\x10\x80\x80\x80\x80\x00!\x03 \x02A\x006\x02\x10 \x02 \x017\x03\x08 \x02 \x03B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00\x02@\x02@\x02@\x02@ \x02)\x03\x18\"\x01B\x02Q\r\x00 \x01\xa7A\x01q\r\x00\x02@ \x02)\x03 \"\x01\xa7A\xff\x01q\"\x04A\xca\x00F\r\x00 \x04A\x0eG\r\x01\x0b\x02@\x02@\x02@\x02@ \x01A\x90\x80\xc0\x80\x00A\x04\x10\x8f\x80\x80\x80\x00B \x88\xa7\x0e\x04\x00\x01\x02\x03\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00\r\x04A\x00!\x05\x0c\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x03 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x03 \x02)\x03 !\x01A\x00!\x04\x02@\x03@ \x04A\x18F\r\x01 \x02A\x18j \x04jB\x027\x03\x00 \x04A\x08j!\x04\x0c\x00\x0b\x0b \x01B\xff\x01\x83B\xcc\x00R\r\x03 \x01A\xb4\x80\xc0\x80\x00A\x03 \x02A\x18jA\x03\x10\x91\x80\x80\x80\x00 \x02A0j \x02)\x03\x18\x10\x92\x80\x80\x80\x00 \x02(\x020\r\x03 \x02)\x038!\x03 \x02A0j \x02)\x03 \x10\x92\x80\x80\x80\x00 \x02(\x020\r\x03 \x02)\x03(\"\x06B\xff\x01\x83B\xcb\x00R\r\x03 \x02)\x038!\x01A\x01!\x05\x0c\x04\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x02 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x01B\x02Q\r\x02 \x01\xa7A\x01q\r\x02 \x02)\x03 \"\x01B\xff\x01\x83B\x04R\r\x02A\nA\x0fA\t \x01B \x88\xa7\"\x04A\x0fF\x1b \x04A\nF\x1b\"\x04A\tF\r\x02A\x02!\x05\x0c\x04\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x01 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x01B\x02Q\r\x01 \x01\xa7A\x01q\r\x01 \x02)\x03 \"\x01B\xff\x01\x83B\xcb\x00R\r\x01A\x00!\x04\x02@\x03@ \x04A\x10F\r\x01 \x02A0j \x04jB\x027\x03\x00 \x04A\x08j!\x04\x0c\x00\x0b\x0b \x01 \x02A0j\xadB \x86B\x04\x84B\x84\x80\x80\x80 \x10\x81\x80\x80\x80\x00\x1a \x02A\x18j \x02)\x030\x10\x92\x80\x80\x80\x00 \x02(\x02\x18A\x01F\r\x01 \x02)\x038\"\x01B\xff\x01\x83B\xcb\x00R\r\x01 \x02)\x03 !\x03A\x03!\x05\x0c\x02\x0b \x00A\x04:\x00\x00\x0c\x03\x0b \x00A\x04:\x00\x00\x0c\x02\x0b\x0b \x00 \x067\x03\x18 \x00 \x017\x03\x10 \x00 \x037\x03\x08 \x00 \x04:\x00\x01 \x00 \x05:\x00\x00\x0b \x02A\xc0\x00j$\x80\x80\x80\x80\x00\x0bJ\x02\x01~\x01\x7fB\x02!\x02\x02@ \x01(\x02\x08\"\x03 \x01(\x02\x0cO\r\x00 \x00 \x01)\x03\x00 \x03\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\x007\x03\x08 \x01 \x03A\x01j6\x02\x08B\x00!\x02\x0b \x00 \x027\x03\x00\x0b\x1c\x00 \x00 \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x8b\x80\x80\x80\x00\x0b\x19\x00\x02@ \x01 \x00I\r\x00 \x01 \x00k\x0f\x0b\x10\x97\x80\x80\x80\x00\x00\x0b1\x00\x02@ \x02 \x04F\r\x00\x00\x0b \x00 \x01\xadB \x86B\x04\x84 \x03\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x8c\x80\x80\x80\x00\x1a\x0b]\x02\x01\x7f\x01~\x02@\x02@ \x01\xa7A\xff\x01q\"\x02A\xc1\x00F\r\x00\x02@ \x02A\x07F\r\x00B\x01!\x03B\x83\x90\x80\x80\x80\x01!\x01\x0c\x02\x0b \x01B\x08\x87!\x01B\x00!\x03\x0c\x01\x0bB\x00!\x03 \x01\x10\x82\x80\x80\x80\x00!\x01\x0b \x00 \x037\x03\x00 \x00 \x017\x03\x08\x0b\xb5\x01\x02\x02\x7f\x02~#\x80\x80\x80\x80\x00A\x10k\"\x02$\x80\x80\x80\x80\x00A\x00!\x03\x02@\x03@ \x03A\x10F\r\x01 \x02 \x03jB\x027\x03\x00 \x03A\x08j!\x03\x0c\x00\x0b\x0bB\x01!\x04\x02@ \x01B\xff\x01\x83B\xcc\x00R\r\x00 \x01A\xcc\x80\xc0\x80\x00A\x02 \x02A\x02\x10\x91\x80\x80\x80\x00\x02@ \x02)\x03\x00\"\x01\xa7A\xff\x01q\"\x03A\xca\x00F\r\x00 \x03A\x0eG\r\x01\x0b \x02)\x03\x08\"\x05B\xff\x01\x83B\xcb\x00R\r\x00 \x00 \x057\x03\x10 \x00 \x017\x03\x08B\x00!\x04\x0b \x00 \x047\x03\x00 \x02A\x10j$\x80\x80\x80\x80\x00\x0b\xb5\x01\x02\x02\x7f\x02~#\x80\x80\x80\x80\x00A\x10k\"\x02$\x80\x80\x80\x80\x00A\x00!\x03\x02@\x03@ \x03A\x10F\r\x01 \x02 \x03jB\x027\x03\x00 \x03A\x08j!\x03\x0c\x00\x0b\x0bB\x01!\x04\x02@ \x01B\xff\x01\x83B\xcc\x00R\r\x00 \x01A\xcc\x80\xc0\x80\x00A\x02 \x02A\x02\x10\x91\x80\x80\x80\x00\x02@ \x02)\x03\x00\"\x01\xa7A\xff\x01q\"\x03A\xca\x00F\r\x00 \x03A\x0eG\r\x01\x0b \x02)\x03\x08\"\x05B\xff\x01\x83B\xcc\x00R\r\x00 \x00 \x057\x03\x10 \x00 \x017\x03\x08B\x00!\x04\x0b \x00 \x047\x03\x00 \x02A\x10j$\x80\x80\x80\x80\x00\x0bx\x03\x01\x7f\x01~\x01\x7f#\x80\x80\x80\x80\x00A\x10k\"\x02$\x80\x80\x80\x80\x00B\x02!\x03\x02@ \x01(\x02\x08\"\x04 \x01(\x02\x0cO\r\x00 \x02 \x01)\x03\x00 \x04\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\x00\x10\x92\x80\x80\x80\x00 \x02)\x03\x00!\x03 \x00 \x02)\x03\x087\x03\x08 \x01 \x04A\x01j6\x02\x08\x0b \x00 \x037\x03\x00 \x02A\x10j$\x80\x80\x80\x80\x00\x0b\xb7\x04\x04\x02\x7f\x02~\x01\x7f\x05~#\x80\x80\x80\x80\x00A0k\"\x02$\x80\x80\x80\x80\x00 \x02 \x00\x10\x8d\x80\x80\x80\x00\x02@\x02@\x02@ \x02-\x00\x00\"\x03A\x04F\r\x00 \x02)\x03\x10!\x00 \x02)\x03\x08!\x04 \x021\x00\x01!\x05 \x02 \x01\x10\x8d\x80\x80\x80\x00 \x02-\x00\x00\"\x06A\x04F\r\x00 \x02)\x03\x10!\x07 \x02)\x03\x08!\x08 \x021\x00\x01!\tB\x00!\nB\x00!\x0b\x02@\x02@\x02@\x02@ \x03\x0e\x04\x05\x02\x01\x00\x05\x0b \x00\x10\x80\x80\x80\x80\x00!\x01 \x02A\x006\x02( \x02 \x007\x03  \x02 \x01B \x88>\x02,B\x00!\x00\x03@ \x02 \x02A j\x10\x95\x80\x80\x80\x00 \x02)\x03\x00\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x06 \x02)\x03\x08\"\x01B\x00S \x00 \x01|\"\x01 \x00SG\r\x06 \x01!\x00\x0c\x00\x0b\x0b \x05!\x0b\x0c\x03\x0b \x00B\x00S \x04 \x00|\"\x0b \x04SsE\r\x02\x0c\x03\x0b \x00B\x00S \x04 \x00|\"\x0b \x04SsE\r\x01\x0c\x02\x0b\x00\x0b\x02@\x02@\x02@\x02@\x02@ \x06\x0e\x04\x04\x02\x01\x00\x04\x0b \x07\x10\x80\x80\x80\x80\x00!\x00 \x02A\x006\x02( \x02 \x077\x03  \x02 \x00B \x88>\x02,B\x00!\x00\x03@ \x02 \x02A j\x10\x95\x80\x80\x80\x00 \x02)\x03\x00\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x05 \x02)\x03\x08\"\x01B\x00S \x00 \x01|\"\x01 \x00SG\r\x05 \x01!\x00\x0c\x00\x0b\x0b \t!\n\x0c\x02\x0b \x07B\x00S \x08 \x07|\"\n \x08Ss\r\x02\x0c\x01\x0b \x00B\x00S \x08 \x00|\"\n \x08Ss\r\x01\x0b \nB\x00S \x0b \n|\"\x00 \x0bSs\r\x00\x02@\x02@ \x00B\x80\x80\x80\x80\x80\x80\x80\xc0\x00|B\xff\xff\xff\xff\xff\xff\xff\xff\x00V\r\x00 \x00B\x08\x86B\x07\x84!\x00\x0c\x01\x0b \x00\x10\x84\x80\x80\x80\x00!\x00\x0b \x02A0j$\x80\x80\x80\x80\x00 \x00\x0f\x0b\x10\x97\x80\x80\x80\x00\x00\x0b\t\x00\x10\x9d\x80\x80\x80\x00\x00\x0b\x9f\x01\x02\x01\x7f\x01~#\x80\x80\x80\x80\x00A k\"\x01$\x80\x80\x80\x80\x00 \x01A\x08j \x00\x10\x93\x80\x80\x80\x00\x02@ \x01(\x02\x08A\x01F\r\x00B\x02!\x00\x02@ \x01)\x03\x18\"\x02\x10\x80\x80\x80\x80\x00B\x80\x80\x80\x80\x10T\r\x00 \x01A\x08j \x02\x10\x85\x80\x80\x80\x00\x10\x93\x80\x80\x80\x00 \x01(\x02\x08A\x01F\r\x01 \x01)\x03\x10!\x00 \x01 \x01)\x03\x187\x03\x10 \x01 \x007\x03\x08 \x01A\x08j\x10\x99\x80\x80\x80\x00!\x00\x0b \x01A j$\x80\x80\x80\x80\x00 \x00\x0f\x0b\x00\x0b$\x00A\xcc\x80\xc0\x80\x00\xadB \x86B\x04\x84 \x00\xadB \x86B\x04\x84B\x84\x80\x80\x80 \x10\x8a\x80\x80\x80\x00\x0b\xf6\x05\x03\x01\x7f\x01~\x01\x7f#\x80\x80\x80\x80\x00A\xc0\x00k\"\x02$\x80\x80\x80\x80\x00\x02@ \x00B\xff\x01\x83B\xcb\x00R\r\x00 \x00\x10\x80\x80\x80\x80\x00!\x03 \x02A\x006\x02\x10 \x02 \x007\x03\x08 \x02 \x03B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x00B\x02Q\r\x00 \x00\xa7A\x01q\r\x00\x02@ \x02)\x03 \"\x00\xa7A\xff\x01q\"\x04A\xca\x00F\r\x00 \x04A\x0eG\r\x01\x0b\x02@\x02@\x02@\x02@\x02@\x02@ \x00A\xf4\x80\xc0\x80\x00A\x02\x10\x8f\x80\x80\x80\x00B \x88\xa7\x0e\x02\x01\x00\x06\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x05 \x02A0j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x030\"\x00B\x02Q\r\x05 \x00\xa7A\x01q\r\x05 \x02A\x18j \x02)\x038\x10\x94\x80\x80\x80\x00 \x02(\x02\x18A\x01F\r\x05 \x01B\xff\x01\x83B\x04R\r\x05 \x02)\x03(\"\x00 \x01B\x84\x80\x80\x80p\x83\"\x01\x10\x86\x80\x80\x80\x00B\x01R\r\x01 \x00 \x01\x10\x87\x80\x80\x80\x00\"\x00B\xff\x01\x83B\xcb\x00R\r\x05 \x00\x10\x80\x80\x80\x80\x00!\x01 \x02A\x006\x02\x10 \x02 \x007\x03\x08 \x02 \x01B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x03\x18\"\x00B\x02Q\r\x05 \x00\xa7A\x01q\r\x05\x02@ \x02)\x03 \"\x00\xa7A\xff\x01q\"\x04A\xca\x00F\r\x00 \x04A\x0eG\r\x06\x0b \x00A\xf4\x80\xc0\x80\x00A\x02\x10\x8f\x80\x80\x80\x00B \x88\xa7\x0e\x02\x03\x02\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00\r\x04 \x01B\xff\x01\x83B\x04R\r\x04\x0bB\x02!\x00\x0c\x02\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00A\x01K\r\x02 \x02A0j \x02A\x08j\x10\x8e\x80\x80\x80\x00 \x02)\x030\"\x00B\x02Q\r\x02 \x00\xa7A\x01q\r\x02 \x02A\x18j \x02)\x038\x10\x94\x80\x80\x80\x00 \x02(\x02\x18A\x01F\r\x02 \x02)\x03(!\x00 \x02)\x03 !\x01 \x02A\x18jA\xe8\x80\xc0\x80\x00A\t\x10\x9b\x80\x80\x80\x00 \x02(\x02\x18\r\x02 \x02)\x03 !\x03 \x02 \x007\x03  \x02 \x017\x03\x18 \x02 \x02A\x18j\x10\x99\x80\x80\x80\x007\x03  \x02 \x037\x03\x18 \x02A\x18jA\x02\x10\x9c\x80\x80\x80\x00!\x00\x0c\x01\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\x00\r\x01 \x02A\x18jA\xdc\x80\xc0\x80\x00A\x0c\x10\x9b\x80\x80\x80\x00 \x02(\x02\x18\r\x01 \x02 \x02)\x03 7\x03\x18 \x02A\x18jA\x01\x10\x9c\x80\x80\x80\x00!\x00\x0b \x02A\xc0\x00j$\x80\x80\x80\x80\x00 \x00\x0f\x0b\x00\x0b\xd6\x01\x02\x01~\x03\x7f\x02@\x02@ \x02A\tK\r\x00B\x00!\x03A\x00!\x04\x03@\x02@ \x04A\tG\r\x00 \x03B\x08\x86B\x0e\x84!\x03\x0c\x03\x0bA\x01!\x05\x02@ \x01 \x04j-\x00\x00\"\x06A\xdf\x00F\r\x00\x02@\x02@ \x06APjA\xff\x01qA\nI\r\x00 \x06A\xbf\x7fjA\xff\x01qA\x1aI\r\x01 \x06A\x9f\x7fjA\xff\x01qA\x1aO\r\x04 \x06AEj!\x05\x0c\x02\x0b \x06ARj!\x05\x0c\x01\x0b \x06AKj!\x05\x0b \x03B\x06\x86 \x05\xadB\xff\x01\x83\x84!\x03 \x04A\x01j!\x04\x0c\x00\x0b\x0b \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x89\x80\x80\x80\x00!\x03\x0b \x00B\x007\x03\x00 \x00 \x037\x03\x08\x0b\x1a\x00 \x00\xadB \x86B\x04\x84 \x01\xadB \x86B\x04\x84\x10\x88\x80\x80\x80\x00\x0b\x03\x00\x00\x0b\x0b\x8e\x01\x01\x00A\x80\x80\xc0\x00\x0b\x84\x01UdtAUdtBUdtCUdtD\x00\x00\x10\x00\x04\x00\x00\x00\x04\x00\x10\x00\x04\x00\x00\x00\x08\x00\x10\x00\x04\x00\x00\x00\x0c\x00\x10\x00\x04\x00\x00\x00abc\x000\x00\x10\x00\x01\x00\x00\x001\x00\x10\x00\x01\x00\x00\x002\x00\x10\x00\x01\x00\x00\x000\x00\x10\x00\x01\x00\x00\x001\x00\x10\x00\x01\x00\x00\x00NotRecursiveRecursive\x00\x00\x00\\\x00\x10\x00\x0c\x00\x00\x00h\x00\x10\x00\t\x00\x00\x00\x00\xe3%\x0econtractspecv0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03add\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x13::test_udt::UdtEnum\x00\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x13::test_udt::UdtEnum\x00\x00\x00\x00\x01\x00\x00\x00\x07\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x13::test_udt::UdtEnum\x00\x00\x00\x00\x04\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04UdtA\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04UdtB\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x15::test_udt::UdtStruct\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04UdtC\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x14::test_udt::UdtEnum2\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04UdtD\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x14::test_udt::UdtTuple\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14::test_udt::UdtEnum2\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01A\x00\x00\x00\x00\x00\x00\n\x00\x00\x00\x00\x00\x00\x00\x01B\x00\x00\x00\x00\x00\x00\x0f\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x14::test_udt::UdtTuple\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x010\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x011\x00\x00\x00\x00\x00\x03\xea\x00\x00\x00\x07\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x15::test_udt::UdtStruct\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x01c\x00\x00\x00\x00\x00\x03\xea\x00\x00\x00\x07\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\trecursive\x00\x00\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x01\x00\x00\x03\xe8\x00\x00\x07\xd0\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x03\xea\x00\x00\x07\xd0\x00\x00\x00\x18::test_udt::UdtRecursive\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0cNotRecursive\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\tRecursive\x00\x00\x00\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00\x1b::test_udt::RecursiveToEnum\x00\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x1b::test_udt::RecursiveToEnum\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x00\x11\x00\x00\x00\x00\x00\x00\x00\x01b\x00\x00\x00\x00\x00\x03\xec\x00\x00\x00\x04\x00\x00\x07\xd0\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0erecursive_enum\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x01a\x00\x00\x00\x00\x00\x07\xd0\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x03key\x00\x00\x00\x00\x04\x00\x00\x00\x01\x00\x00\x03\xe9\x00\x00\x03\xe8\x00\x00\x07\xd0\x00\x00\x00\x19::test_udt::RecursiveEnum\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x02\x00\x00\x00_Contract executable used for creating a new contract and used in\n`CreateContractHostFnContext`.\x00\x00\x00\x00\x00\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x02\x00\x00\x00\x01\x00\x00\x00xExecutable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00_Executable reference via a persistent storage entry owned by this contract or another contract.\x00\x00\x00\x00\x0bExternalRef\x00\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x01\x00\x00\x00\xc0Executable referenced via a persistent storage entry owned by a contract,\neither this contract or another contract.\n\nThe persistent storage entry owned by the `owner` has the `tag` as its key.\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::ContractExecutableRef\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x05owner\x00\x00\x00\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x03tag\x00\x00\x00\x00\x10\x00\x00\x00\x02\x00\x00\x00\xe3Context of a single authorized call performed by an address.\n\nCustom account contracts that implement `__check_auth` special function\nreceive a list of `Context` values corresponding to all the calls that\nneed to be authorized.\x00\x00\x00\x00\x00\x00\x00\x00\x1c::soroban_sdk::auth::Context\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x14Contract invocation.\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x01\x00\x00\x00=Contract that has a constructor with no arguments is created.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00DContract that has a constructor with 1 or more arguments is created.\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00\xbdAuthorization context of a single contract call.\n\nThis struct corresponds to a `require_auth_for_args` call for an address\nfrom `contract` function with `fn_name` name and `args` arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x04args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08contract\x00\x00\x00\x13\x00\x00\x00\x00\x00\x00\x00\x07fn_name\x00\x00\x00\x00\x11\x00\x00\x00\x01\x00\x00\x008Value of contract node in InvokerContractAuthEntry tree.\x00\x00\x00\x00\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x07context\x00\x00\x00\x07\xd0\x00\x00\x00$::soroban_sdk::auth::ContractContext\x00\x00\x00\x00\x00\x00\x00\x0fsub_invocations\x00\x00\x00\x03\xea\x00\x00\x07\xd0\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x02\x00\x00\x01/A node in the tree of authorizations performed on behalf of the current\ncontract as invoker of the contracts deeper in the call stack.\n\nThis is used as an argument of `authorize_as_current_contract` host function.\n\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\ncurrent contract.\x00\x00\x00\x00\x00\x00\x00\x00-::soroban_sdk::auth::InvokerContractAuthEntry\x00\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x12Invoke a contract.\x00\x00\x00\x00\x00\x08Contract\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00*::soroban_sdk::auth::SubContractInvocation\x00\x00\x00\x00\x00\x01\x00\x00\x005Create a contract passing 0 arguments to constructor.\x00\x00\x00\x00\x00\x00\x14CreateContractHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x01\x00\x00\x00=Create a contract passing 0 or more arguments to constructor.\x00\x00\x00\x00\x00\x00\x1cCreateContractWithCtorHostFn\x00\x00\x00\x01\x00\x00\x07\xd0\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x01\x00\x00\x00vAuthorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\x00\x00\x00\x00\x00\x00\x00\x00\x000::soroban_sdk::auth::CreateContractHostFnContext\x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x01\x00\x00\x00\xd6Authorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\nThis is the same as `CreateContractHostFnContext`, but also has\ncontract constructor arguments.\x00\x00\x00\x00\x00\x00\x00\x00\x00?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\x00\x00\x00\x00\x03\x00\x00\x00\x00\x00\x00\x00\x10constructor_args\x00\x00\x03\xea\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\nexecutable\x00\x00\x00\x00\x07\xd0\x00\x00\x00!::soroban_sdk::ContractExecutable\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x04salt\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x02\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\"::soroban_sdk::address::Executable\x00\x00\x00\x00\x00\x03\x00\x00\x00\x01\x00\x00\x00\x00\x00\x00\x00\x04Wasm\x00\x00\x00\x01\x00\x00\x03\xee\x00\x00\x00 \x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x0cStellarAsset\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x00\x07Account\x00\x00\x1e\x11contractenvmetav0\x00\x00\x00\x00\x00\x00\x00\x1e\x00\x00\x00\x00\x00G\x0econtractmetav0\x00\x00\x00\x00\x00\x00\x00\x05rsver\x00\x00\x00\x00\x00\x00\x061.91.0\x00\x00\x00\x00\x00\x00\x00\x00\x00\x08rssdkver\x00\x00\x00\x0630.1.0\x00\x00";
+            b"\0asm\x01\0\0\0\x01N\r`\x01~\x01~`\x03~~~\x01~`\x02~~\x01~`\x04~~~~\x01~`\x02\x7f~\0`\x02\x7f\x7f\0`\x03~\x7f\x7f\x01~`\x02\x7f\x7f\x01\x7f`\x05~\x7f\x7f\x7f\x7f\0`\0\0`\x01\x7f\x01~`\x03\x7f\x7f\x7f\0`\x02\x7f\x7f\x01~\x02O\r\x01v\x013\0\0\x01v\x01h\0\x01\x01i\x012\0\0\x01v\x011\0\x02\x01i\x011\0\0\x01v\x018\0\0\x01m\x014\0\x02\x01m\x011\0\x02\x01v\x01g\0\x02\x01b\x01j\0\x02\x01m\x019\0\x01\x01b\x01m\0\x01\x01m\x01c\0\x03\x03\x12\x11\x04\x05\x06\x07\x08\x04\x04\x04\x05\x02\t\0\n\x02\x0b\x0c\t\x05\x03\x01\0\x11\x06!\x04\x7f\x01A\x80\x80\xc0\0\x0b\x7f\0A\x84\x81\xc0\0\x0b\x7f\0A\x84\x81\xc0\0\x0b\x7f\0A\x90\x81\xc0\0\x0b\x07L\x07\x06memory\x02\0\x03add\0\x16\trecursive\0\x18\x0erecursive_enum\0\x1a\x01_\x03\x01\n__data_end\x03\x02\x0b__heap_base\x03\x03\n\xaa\x1a\x11\xb6\x06\x04\x01\x7f\x01~\x02\x7f\x01~#\x80\x80\x80\x80\0A\xc0\0k\"\x02$\x80\x80\x80\x80\0\x02@\x02@ \x01B\xff\x01\x83B\xcb\0Q\r\0 \0A\x04:\0\0\x0c\x01\x0b \x01\x10\x80\x80\x80\x80\0!\x03 \x02A\06\x02\x10 \x02 \x017\x03\x08 \x02 \x03B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\0\x02@\x02@\x02@\x02@ \x02)\x03\x18\"\x01B\x02Q\r\0 \x01\xa7A\x01q\r\0\x02@ \x02)\x03 \"\x01\xa7A\xff\x01q\"\x04A\xca\0F\r\0 \x04A\x0eG\r\x01\x0b\x02@\x02@\x02@\x02@ \x01A\x90\x80\xc0\x80\0A\x04\x10\x8f\x80\x80\x80\0B \x88\xa7\x0e\x04\0\x01\x02\x03\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0\r\x04A\0!\x05\x0c\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0A\x01K\r\x03 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x03\x18\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x03 \x02)\x03 !\x01A\0!\x04\x02@\x03@ \x04A\x18F\r\x01 \x02A\x18j \x04jB\x027\x03\0 \x04A\x08j!\x04\x0c\0\x0b\x0b \x01B\xff\x01\x83B\xcc\0R\r\x03 \x01A\xb4\x80\xc0\x80\0A\x03 \x02A\x18jA\x03\x10\x91\x80\x80\x80\0 \x02A0j \x02)\x03\x18\x10\x92\x80\x80\x80\0 \x02(\x020\r\x03 \x02)\x038!\x03 \x02A0j \x02)\x03 \x10\x92\x80\x80\x80\0 \x02(\x020\r\x03 \x02)\x03(\"\x06B\xff\x01\x83B\xcb\0R\r\x03 \x02)\x038!\x01A\x01!\x05\x0c\x04\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0A\x01K\r\x02 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x03\x18\"\x01B\x02Q\r\x02 \x01\xa7A\x01q\r\x02 \x02)\x03 \"\x01B\xff\x01\x83B\x04R\r\x02A\nA\x0fA\t \x01B \x88\xa7\"\x04A\x0fF\x1b \x04A\nF\x1b\"\x04A\tF\r\x02A\x02!\x05\x0c\x04\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0A\x01K\r\x01 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x03\x18\"\x01B\x02Q\r\x01 \x01\xa7A\x01q\r\x01 \x02)\x03 \"\x01B\xff\x01\x83B\xcb\0R\r\x01A\0!\x04\x02@\x03@ \x04A\x10F\r\x01 \x02A0j \x04jB\x027\x03\0 \x04A\x08j!\x04\x0c\0\x0b\x0b \x01 \x02A0j\xadB \x86B\x04\x84B\x84\x80\x80\x80 \x10\x81\x80\x80\x80\0\x1a \x02A\x18j \x02)\x030\x10\x92\x80\x80\x80\0 \x02(\x02\x18A\x01F\r\x01 \x02)\x038\"\x01B\xff\x01\x83B\xcb\0R\r\x01 \x02)\x03 !\x03A\x03!\x05\x0c\x02\x0b \0A\x04:\0\0\x0c\x03\x0b \0A\x04:\0\0\x0c\x02\x0b\x0b \0 \x067\x03\x18 \0 \x017\x03\x10 \0 \x037\x03\x08 \0 \x04:\0\x01 \0 \x05:\0\0\x0b \x02A\xc0\0j$\x80\x80\x80\x80\0\x0bJ\x02\x01~\x01\x7fB\x02!\x02\x02@ \x01(\x02\x08\"\x03 \x01(\x02\x0cO\r\0 \0 \x01)\x03\0 \x03\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\07\x03\x08 \x01 \x03A\x01j6\x02\x08B\0!\x02\x0b \0 \x027\x03\0\x0b\x1c\0 \0 \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x8b\x80\x80\x80\0\x0b\x19\0\x02@ \x01 \0I\r\0 \x01 \0k\x0f\x0b\x10\x97\x80\x80\x80\0\0\x0b1\0\x02@ \x02 \x04F\r\0\0\x0b \0 \x01\xadB \x86B\x04\x84 \x03\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x8c\x80\x80\x80\0\x1a\x0b]\x02\x01\x7f\x01~\x02@\x02@ \x01\xa7A\xff\x01q\"\x02A\xc1\0F\r\0\x02@ \x02A\x07F\r\0B\x01!\x03B\x83\x90\x80\x80\x80\x01!\x01\x0c\x02\x0b \x01B\x08\x87!\x01B\0!\x03\x0c\x01\x0bB\0!\x03 \x01\x10\x82\x80\x80\x80\0!\x01\x0b \0 \x037\x03\0 \0 \x017\x03\x08\x0b\xb5\x01\x02\x02\x7f\x02~#\x80\x80\x80\x80\0A\x10k\"\x02$\x80\x80\x80\x80\0A\0!\x03\x02@\x03@ \x03A\x10F\r\x01 \x02 \x03jB\x027\x03\0 \x03A\x08j!\x03\x0c\0\x0b\x0bB\x01!\x04\x02@ \x01B\xff\x01\x83B\xcc\0R\r\0 \x01A\xcc\x80\xc0\x80\0A\x02 \x02A\x02\x10\x91\x80\x80\x80\0\x02@ \x02)\x03\0\"\x01\xa7A\xff\x01q\"\x03A\xca\0F\r\0 \x03A\x0eG\r\x01\x0b \x02)\x03\x08\"\x05B\xff\x01\x83B\xcb\0R\r\0 \0 \x057\x03\x10 \0 \x017\x03\x08B\0!\x04\x0b \0 \x047\x03\0 \x02A\x10j$\x80\x80\x80\x80\0\x0b\xb5\x01\x02\x02\x7f\x02~#\x80\x80\x80\x80\0A\x10k\"\x02$\x80\x80\x80\x80\0A\0!\x03\x02@\x03@ \x03A\x10F\r\x01 \x02 \x03jB\x027\x03\0 \x03A\x08j!\x03\x0c\0\x0b\x0bB\x01!\x04\x02@ \x01B\xff\x01\x83B\xcc\0R\r\0 \x01A\xcc\x80\xc0\x80\0A\x02 \x02A\x02\x10\x91\x80\x80\x80\0\x02@ \x02)\x03\0\"\x01\xa7A\xff\x01q\"\x03A\xca\0F\r\0 \x03A\x0eG\r\x01\x0b \x02)\x03\x08\"\x05B\xff\x01\x83B\xcc\0R\r\0 \0 \x057\x03\x10 \0 \x017\x03\x08B\0!\x04\x0b \0 \x047\x03\0 \x02A\x10j$\x80\x80\x80\x80\0\x0bx\x03\x01\x7f\x01~\x01\x7f#\x80\x80\x80\x80\0A\x10k\"\x02$\x80\x80\x80\x80\0B\x02!\x03\x02@ \x01(\x02\x08\"\x04 \x01(\x02\x0cO\r\0 \x02 \x01)\x03\0 \x04\xadB \x86B\x04\x84\x10\x83\x80\x80\x80\0\x10\x92\x80\x80\x80\0 \x02)\x03\0!\x03 \0 \x02)\x03\x087\x03\x08 \x01 \x04A\x01j6\x02\x08\x0b \0 \x037\x03\0 \x02A\x10j$\x80\x80\x80\x80\0\x0b\xb7\x04\x04\x02\x7f\x02~\x01\x7f\x05~#\x80\x80\x80\x80\0A0k\"\x02$\x80\x80\x80\x80\0 \x02 \0\x10\x8d\x80\x80\x80\0\x02@\x02@\x02@ \x02-\0\0\"\x03A\x04F\r\0 \x02)\x03\x10!\0 \x02)\x03\x08!\x04 \x021\0\x01!\x05 \x02 \x01\x10\x8d\x80\x80\x80\0 \x02-\0\0\"\x06A\x04F\r\0 \x02)\x03\x10!\x07 \x02)\x03\x08!\x08 \x021\0\x01!\tB\0!\nB\0!\x0b\x02@\x02@\x02@\x02@ \x03\x0e\x04\x05\x02\x01\0\x05\x0b \0\x10\x80\x80\x80\x80\0!\x01 \x02A\06\x02( \x02 \07\x03  \x02 \x01B \x88>\x02,B\0!\0\x03@ \x02 \x02A j\x10\x95\x80\x80\x80\0 \x02)\x03\0\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x06 \x02)\x03\x08\"\x01B\0S \0 \x01|\"\x01 \0SG\r\x06 \x01!\0\x0c\0\x0b\x0b \x05!\x0b\x0c\x03\x0b \0B\0S \x04 \0|\"\x0b \x04SsE\r\x02\x0c\x03\x0b \0B\0S \x04 \0|\"\x0b \x04SsE\r\x01\x0c\x02\x0b\0\x0b\x02@\x02@\x02@\x02@\x02@ \x06\x0e\x04\x04\x02\x01\0\x04\x0b \x07\x10\x80\x80\x80\x80\0!\0 \x02A\06\x02( \x02 \x077\x03  \x02 \0B \x88>\x02,B\0!\0\x03@ \x02 \x02A j\x10\x95\x80\x80\x80\0 \x02)\x03\0\"\x01B\x02Q\r\x03 \x01\xa7A\x01q\r\x05 \x02)\x03\x08\"\x01B\0S \0 \x01|\"\x01 \0SG\r\x05 \x01!\0\x0c\0\x0b\x0b \t!\n\x0c\x02\x0b \x07B\0S \x08 \x07|\"\n \x08Ss\r\x02\x0c\x01\x0b \0B\0S \x08 \0|\"\n \x08Ss\r\x01\x0b \nB\0S \x0b \n|\"\0 \x0bSs\r\0\x02@\x02@ \0B\x80\x80\x80\x80\x80\x80\x80\xc0\0|B\xff\xff\xff\xff\xff\xff\xff\xff\0V\r\0 \0B\x08\x86B\x07\x84!\0\x0c\x01\x0b \0\x10\x84\x80\x80\x80\0!\0\x0b \x02A0j$\x80\x80\x80\x80\0 \0\x0f\x0b\x10\x97\x80\x80\x80\0\0\x0b\t\0\x10\x9d\x80\x80\x80\0\0\x0b\x9f\x01\x02\x01\x7f\x01~#\x80\x80\x80\x80\0A k\"\x01$\x80\x80\x80\x80\0 \x01A\x08j \0\x10\x93\x80\x80\x80\0\x02@ \x01(\x02\x08A\x01F\r\0B\x02!\0\x02@ \x01)\x03\x18\"\x02\x10\x80\x80\x80\x80\0B\x80\x80\x80\x80\x10T\r\0 \x01A\x08j \x02\x10\x85\x80\x80\x80\0\x10\x93\x80\x80\x80\0 \x01(\x02\x08A\x01F\r\x01 \x01)\x03\x10!\0 \x01 \x01)\x03\x187\x03\x10 \x01 \07\x03\x08 \x01A\x08j\x10\x99\x80\x80\x80\0!\0\x0b \x01A j$\x80\x80\x80\x80\0 \0\x0f\x0b\0\x0b$\0A\xcc\x80\xc0\x80\0\xadB \x86B\x04\x84 \0\xadB \x86B\x04\x84B\x84\x80\x80\x80 \x10\x8a\x80\x80\x80\0\x0b\xf6\x05\x03\x01\x7f\x01~\x01\x7f#\x80\x80\x80\x80\0A\xc0\0k\"\x02$\x80\x80\x80\x80\0\x02@ \0B\xff\x01\x83B\xcb\0R\r\0 \0\x10\x80\x80\x80\x80\0!\x03 \x02A\06\x02\x10 \x02 \07\x03\x08 \x02 \x03B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x03\x18\"\0B\x02Q\r\0 \0\xa7A\x01q\r\0\x02@ \x02)\x03 \"\0\xa7A\xff\x01q\"\x04A\xca\0F\r\0 \x04A\x0eG\r\x01\x0b\x02@\x02@\x02@\x02@\x02@\x02@ \0A\xf4\x80\xc0\x80\0A\x02\x10\x8f\x80\x80\x80\0B \x88\xa7\x0e\x02\x01\0\x06\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0A\x01K\r\x05 \x02A0j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x030\"\0B\x02Q\r\x05 \0\xa7A\x01q\r\x05 \x02A\x18j \x02)\x038\x10\x94\x80\x80\x80\0 \x02(\x02\x18A\x01F\r\x05 \x01B\xff\x01\x83B\x04R\r\x05 \x02)\x03(\"\0 \x01B\x84\x80\x80\x80p\x83\"\x01\x10\x86\x80\x80\x80\0B\x01R\r\x01 \0 \x01\x10\x87\x80\x80\x80\0\"\0B\xff\x01\x83B\xcb\0R\r\x05 \0\x10\x80\x80\x80\x80\0!\x01 \x02A\06\x02\x10 \x02 \07\x03\x08 \x02 \x01B \x88>\x02\x14 \x02A\x18j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x03\x18\"\0B\x02Q\r\x05 \0\xa7A\x01q\r\x05\x02@ \x02)\x03 \"\0\xa7A\xff\x01q\"\x04A\xca\0F\r\0 \x04A\x0eG\r\x06\x0b \0A\xf4\x80\xc0\x80\0A\x02\x10\x8f\x80\x80\x80\0B \x88\xa7\x0e\x02\x03\x02\x05\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0\r\x04 \x01B\xff\x01\x83B\x04R\r\x04\x0bB\x02!\0\x0c\x02\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0A\x01K\r\x02 \x02A0j \x02A\x08j\x10\x8e\x80\x80\x80\0 \x02)\x030\"\0B\x02Q\r\x02 \0\xa7A\x01q\r\x02 \x02A\x18j \x02)\x038\x10\x94\x80\x80\x80\0 \x02(\x02\x18A\x01F\r\x02 \x02)\x03(!\0 \x02)\x03 !\x01 \x02A\x18jA\xe8\x80\xc0\x80\0A\t\x10\x9b\x80\x80\x80\0 \x02(\x02\x18\r\x02 \x02)\x03 !\x03 \x02 \07\x03  \x02 \x017\x03\x18 \x02 \x02A\x18j\x10\x99\x80\x80\x80\07\x03  \x02 \x037\x03\x18 \x02A\x18jA\x02\x10\x9c\x80\x80\x80\0!\0\x0c\x01\x0b \x02(\x02\x10 \x02(\x02\x14\x10\x90\x80\x80\x80\0\r\x01 \x02A\x18jA\xdc\x80\xc0\x80\0A\x0c\x10\x9b\x80\x80\x80\0 \x02(\x02\x18\r\x01 \x02 \x02)\x03 7\x03\x18 \x02A\x18jA\x01\x10\x9c\x80\x80\x80\0!\0\x0b \x02A\xc0\0j$\x80\x80\x80\x80\0 \0\x0f\x0b\0\x0b\xd6\x01\x02\x01~\x03\x7f\x02@\x02@ \x02A\tK\r\0B\0!\x03A\0!\x04\x03@\x02@ \x04A\tG\r\0 \x03B\x08\x86B\x0e\x84!\x03\x0c\x03\x0bA\x01!\x05\x02@ \x01 \x04j-\0\0\"\x06A\xdf\0F\r\0\x02@\x02@ \x06APjA\xff\x01qA\nI\r\0 \x06A\xbf\x7fjA\xff\x01qA\x1aI\r\x01 \x06A\x9f\x7fjA\xff\x01qA\x1aO\r\x04 \x06AEj!\x05\x0c\x02\x0b \x06ARj!\x05\x0c\x01\x0b \x06AKj!\x05\x0b \x03B\x06\x86 \x05\xadB\xff\x01\x83\x84!\x03 \x04A\x01j!\x04\x0c\0\x0b\x0b \x01\xadB \x86B\x04\x84 \x02\xadB \x86B\x04\x84\x10\x89\x80\x80\x80\0!\x03\x0b \0B\07\x03\0 \0 \x037\x03\x08\x0b\x1a\0 \0\xadB \x86B\x04\x84 \x01\xadB \x86B\x04\x84\x10\x88\x80\x80\x80\0\x0b\x03\0\0\x0b\x0b\x8e\x01\x01\0A\x80\x80\xc0\0\x0b\x84\x01UdtAUdtBUdtCUdtD\0\0\x10\0\x04\0\0\0\x04\0\x10\0\x04\0\0\0\x08\0\x10\0\x04\0\0\0\x0c\0\x10\0\x04\0\0\0abc\00\0\x10\0\x01\0\0\01\0\x10\0\x01\0\0\02\0\x10\0\x01\0\0\00\0\x10\0\x01\0\0\01\0\x10\0\x01\0\0\0NotRecursiveRecursive\0\0\0\\\0\x10\0\x0c\0\0\0h\0\x10\0\t\0\0\0\0\xe3%\x0econtractspecv0\0\0\0\0\0\0\0\0\0\0\0\x03add\0\0\0\0\x02\0\0\0\0\0\0\0\x01a\0\0\0\0\0\x07\xd0\0\0\0\x13::test_udt::UdtEnum\0\0\0\0\0\0\0\0\x01b\0\0\0\0\0\x07\xd0\0\0\0\x13::test_udt::UdtEnum\0\0\0\0\x01\0\0\0\x07\0\0\0\x02\0\0\0\0\0\0\0\0\0\0\0\x13::test_udt::UdtEnum\0\0\0\0\x04\0\0\0\0\0\0\0\0\0\0\0\x04UdtA\0\0\0\x01\0\0\0\0\0\0\0\x04UdtB\0\0\0\x01\0\0\x07\xd0\0\0\0\x15::test_udt::UdtStruct\0\0\0\0\0\0\x01\0\0\0\0\0\0\0\x04UdtC\0\0\0\x01\0\0\x07\xd0\0\0\0\x14::test_udt::UdtEnum2\0\0\0\x01\0\0\0\0\0\0\0\x04UdtD\0\0\0\x01\0\0\x07\xd0\0\0\0\x14::test_udt::UdtTuple\0\0\0\x03\0\0\0\0\0\0\0\0\0\0\0\x14::test_udt::UdtEnum2\0\0\0\x02\0\0\0\0\0\0\0\x01A\0\0\0\0\0\0\n\0\0\0\0\0\0\0\x01B\0\0\0\0\0\0\x0f\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x14::test_udt::UdtTuple\0\0\0\x02\0\0\0\0\0\0\0\x010\0\0\0\0\0\0\x07\0\0\0\0\0\0\0\x011\0\0\0\0\0\x03\xea\0\0\0\x07\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x15::test_udt::UdtStruct\0\0\0\0\0\0\x03\0\0\0\0\0\0\0\x01a\0\0\0\0\0\0\x07\0\0\0\0\0\0\0\x01b\0\0\0\0\0\0\x07\0\0\0\0\0\0\0\x01c\0\0\0\0\0\x03\xea\0\0\0\x07\0\0\0\0\0\0\0\0\0\0\0\trecursive\0\0\0\0\0\0\x01\0\0\0\0\0\0\0\x01a\0\0\0\0\0\x07\xd0\0\0\0\x18::test_udt::UdtRecursive\0\0\0\x01\0\0\x03\xe8\0\0\x07\xd0\0\0\0\x18::test_udt::UdtRecursive\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x18::test_udt::UdtRecursive\0\0\0\x02\0\0\0\0\0\0\0\x01a\0\0\0\0\0\0\x11\0\0\0\0\0\0\0\x01b\0\0\0\0\0\x03\xea\0\0\x07\xd0\0\0\0\x18::test_udt::UdtRecursive\0\0\0\x02\0\0\0\0\0\0\0\0\0\0\0\x19::test_udt::RecursiveEnum\0\0\0\0\0\0\x02\0\0\0\0\0\0\0\0\0\0\0\x0cNotRecursive\0\0\0\x01\0\0\0\0\0\0\0\tRecursive\0\0\0\0\0\0\x01\0\0\x07\xd0\0\0\0\x1b::test_udt::RecursiveToEnum\0\0\0\0\x01\0\0\0\0\0\0\0\0\0\0\0\x1b::test_udt::RecursiveToEnum\0\0\0\0\x02\0\0\0\0\0\0\0\x01a\0\0\0\0\0\0\x11\0\0\0\0\0\0\0\x01b\0\0\0\0\0\x03\xec\0\0\0\x04\0\0\x07\xd0\0\0\0\x19::test_udt::RecursiveEnum\0\0\0\0\0\0\0\0\0\0\0\0\0\0\x0erecursive_enum\0\0\0\0\0\x02\0\0\0\0\0\0\0\x01a\0\0\0\0\0\x07\xd0\0\0\0\x19::test_udt::RecursiveEnum\0\0\0\0\0\0\0\0\0\0\x03key\0\0\0\0\x04\0\0\0\x01\0\0\x03\xe9\0\0\x03\xe8\0\0\x07\xd0\0\0\0\x19::test_udt::RecursiveEnum\0\0\0\0\0\0\x03\0\0\0\x02\0\0\0_Contract executable used for creating a new contract and used in\n`CreateContractHostFnContext`.\0\0\0\0\0\0\0\0!::soroban_sdk::ContractExecutable\0\0\0\0\0\0\x02\0\0\0\x01\0\0\0xExecutable specified by the contract instance as a specific Wasm contract code entry identified by its Wasm sha256 hash.\0\0\0\x04Wasm\0\0\0\x01\0\0\x03\xee\0\0\0 \0\0\0\x01\0\0\0_Executable reference via a persistent storage entry owned by this contract or another contract.\0\0\0\0\x0bExternalRef\0\0\0\0\x01\0\0\x07\xd0\0\0\0$::soroban_sdk::ContractExecutableRef\0\0\0\x01\0\0\0\xc0Executable referenced via a persistent storage entry owned by a contract,\neither this contract or another contract.\n\nThe persistent storage entry owned by the `owner` has the `tag` as its key.\0\0\0\0\0\0\0$::soroban_sdk::ContractExecutableRef\0\0\0\x02\0\0\0\0\0\0\0\x05owner\0\0\0\0\0\0\x13\0\0\0\0\0\0\0\x03tag\0\0\0\0\x10\0\0\0\x02\0\0\0\xe3Context of a single authorized call performed by an address.\n\nCustom account contracts that implement `__check_auth` special function\nreceive a list of `Context` values corresponding to all the calls that\nneed to be authorized.\0\0\0\0\0\0\0\0\x1c::soroban_sdk::auth::Context\0\0\0\x03\0\0\0\x01\0\0\0\x14Contract invocation.\0\0\0\x08Contract\0\0\0\x01\0\0\x07\xd0\0\0\0$::soroban_sdk::auth::ContractContext\0\0\0\x01\0\0\0=Contract that has a constructor with no arguments is created.\0\0\0\0\0\0\x14CreateContractHostFn\0\0\0\x01\0\0\x07\xd0\0\0\00::soroban_sdk::auth::CreateContractHostFnContext\0\0\0\x01\0\0\0DContract that has a constructor with 1 or more arguments is created.\0\0\0\x1cCreateContractWithCtorHostFn\0\0\0\x01\0\0\x07\xd0\0\0\0?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\0\0\0\0\x01\0\0\0\xbdAuthorization context of a single contract call.\n\nThis struct corresponds to a `require_auth_for_args` call for an address\nfrom `contract` function with `fn_name` name and `args` arguments.\0\0\0\0\0\0\0\0\0\0$::soroban_sdk::auth::ContractContext\0\0\0\x03\0\0\0\0\0\0\0\x04args\0\0\x03\xea\0\0\0\0\0\0\0\0\0\0\0\x08contract\0\0\0\x13\0\0\0\0\0\0\0\x07fn_name\0\0\0\0\x11\0\0\0\x01\0\0\08Value of contract node in InvokerContractAuthEntry tree.\0\0\0\0\0\0\0*::soroban_sdk::auth::SubContractInvocation\0\0\0\0\0\x02\0\0\0\0\0\0\0\x07context\0\0\0\x07\xd0\0\0\0$::soroban_sdk::auth::ContractContext\0\0\0\0\0\0\0\x0fsub_invocations\0\0\0\x03\xea\0\0\x07\xd0\0\0\0-::soroban_sdk::auth::InvokerContractAuthEntry\0\0\0\0\0\0\x02\0\0\x01/A node in the tree of authorizations performed on behalf of the current\ncontract as invoker of the contracts deeper in the call stack.\n\nThis is used as an argument of `authorize_as_current_contract` host function.\n\nThis tree corresponds `require_auth[_for_args]` calls on behalf of the\ncurrent contract.\0\0\0\0\0\0\0\0-::soroban_sdk::auth::InvokerContractAuthEntry\0\0\0\0\0\0\x03\0\0\0\x01\0\0\0\x12Invoke a contract.\0\0\0\0\0\x08Contract\0\0\0\x01\0\0\x07\xd0\0\0\0*::soroban_sdk::auth::SubContractInvocation\0\0\0\0\0\x01\0\0\05Create a contract passing 0 arguments to constructor.\0\0\0\0\0\0\x14CreateContractHostFn\0\0\0\x01\0\0\x07\xd0\0\0\00::soroban_sdk::auth::CreateContractHostFnContext\0\0\0\x01\0\0\0=Create a contract passing 0 or more arguments to constructor.\0\0\0\0\0\0\x1cCreateContractWithCtorHostFn\0\0\0\x01\0\0\x07\xd0\0\0\0?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\0\0\0\0\x01\0\0\0vAuthorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\0\0\0\0\0\0\0\0\00::soroban_sdk::auth::CreateContractHostFnContext\0\0\0\x02\0\0\0\0\0\0\0\nexecutable\0\0\0\0\x07\xd0\0\0\0!::soroban_sdk::ContractExecutable\0\0\0\0\0\0\0\0\0\0\x04salt\0\0\x03\xee\0\0\0 \0\0\0\x01\0\0\0\xd6Authorization context for `create_contract` host function that creates a\nnew contract on behalf of authorizer address.\nThis is the same as `CreateContractHostFnContext`, but also has\ncontract constructor arguments.\0\0\0\0\0\0\0\0\0?::soroban_sdk::auth::CreateContractWithConstructorHostFnContext\0\0\0\0\x03\0\0\0\0\0\0\0\x10constructor_args\0\0\x03\xea\0\0\0\0\0\0\0\0\0\0\0\nexecutable\0\0\0\0\x07\xd0\0\0\0!::soroban_sdk::ContractExecutable\0\0\0\0\0\0\0\0\0\0\x04salt\0\0\x03\xee\0\0\0 \0\0\0\x02\0\0\0\0\0\0\0\0\0\0\0\"::soroban_sdk::address::Executable\0\0\0\0\0\x03\0\0\0\x01\0\0\0\0\0\0\0\x04Wasm\0\0\0\x01\0\0\x03\xee\0\0\0 \0\0\0\0\0\0\0\0\0\0\0\x0cStellarAsset\0\0\0\0\0\0\0\0\0\0\0\x07Account\0\0\x1e\x11contractenvmetav0\0\0\0\0\0\0\0\x1e\0\0\0\0\0G\x0econtractmetav0\0\0\0\0\0\0\0\x05rsver\0\0\0\0\0\0\x061.91.0\0\0\0\0\0\0\0\0\0\x08rssdkver\0\0\0\x0630.1.0\0\0"
+        };
         pub trait Contract {
             fn add(env: soroban_sdk::Env, a: UdtEnum, b: UdtEnum) -> i64;
             fn recursive(env: soroban_sdk::Env, a: UdtRecursive) -> Option<UdtRecursive>;
@@ -5026,6 +5103,7 @@ mod test_with_wasm {
                 const { UdtTuple::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtTuple {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5044,6 +5122,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtTuple> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5062,6 +5141,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtTuple> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5072,6 +5152,7 @@ mod test_with_wasm {
                 <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtTuple>>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for UdtTuple {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5103,6 +5184,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtTuple {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5117,6 +5199,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtTuple> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5136,6 +5219,7 @@ mod test_with_wasm {
                 ))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtTuple> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5143,6 +5227,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtTuple> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5150,6 +5235,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtTuple> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5346,9 +5432,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtTuple {
                 type Prototype = ArbitraryUdtTuple;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtTuple> for UdtTuple {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -5535,6 +5623,7 @@ mod test_with_wasm {
                 const { UdtStruct::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtStruct {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -5560,6 +5649,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtStruct> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -5579,6 +5669,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtStruct> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -5589,6 +5680,7 @@ mod test_with_wasm {
                 <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtStruct>>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for UdtStruct {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5662,6 +5754,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtStruct {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5676,6 +5769,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtStruct> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5716,6 +5810,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtStruct> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5723,6 +5818,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtStruct> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5730,6 +5826,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtStruct> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -5952,9 +6049,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtStruct {
                 type Prototype = ArbitraryUdtStruct;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtStruct> for UdtStruct {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -6118,6 +6217,7 @@ mod test_with_wasm {
                 const { UdtRecursive::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtRecursive {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -6140,6 +6240,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtRecursive> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -6158,6 +6259,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtRecursive> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -6170,6 +6272,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for UdtRecursive {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6227,6 +6330,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtRecursive {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6241,6 +6345,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtRecursive> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6271,6 +6376,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtRecursive> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6278,6 +6384,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtRecursive> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6285,6 +6392,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtRecursive> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6483,9 +6591,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtRecursive {
                 type Prototype = ArbitraryUdtRecursive;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtRecursive> for UdtRecursive {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -6649,6 +6759,7 @@ mod test_with_wasm {
                 const { RecursiveToEnum::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveToEnum {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -6671,6 +6782,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveToEnum> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -6689,6 +6801,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &RecursiveToEnum> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -6701,6 +6814,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for RecursiveToEnum {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6758,6 +6872,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for RecursiveToEnum {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6772,6 +6887,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&RecursiveToEnum> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6802,6 +6918,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<RecursiveToEnum> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6809,6 +6926,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&RecursiveToEnum> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -6816,6 +6934,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<RecursiveToEnum> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7017,9 +7136,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for RecursiveToEnum {
                 type Prototype = ArbitraryRecursiveToEnum;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryRecursiveToEnum> for RecursiveToEnum {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -7181,6 +7302,7 @@ mod test_with_wasm {
                 const { ContractExecutableRef::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractExecutableRef {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -7203,6 +7325,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractExecutableRef> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -7223,6 +7346,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &ContractExecutableRef> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -7236,6 +7360,7 @@ mod test_with_wasm {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for ContractExecutableRef {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7295,6 +7420,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for ContractExecutableRef {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7309,6 +7435,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutableRef> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7341,6 +7468,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutableRef> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7348,6 +7476,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutableRef> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7355,6 +7484,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutableRef> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7549,9 +7679,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for ContractExecutableRef {
                 type Prototype = ArbitraryContractExecutableRef;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContractExecutableRef>
                 for ContractExecutableRef
             {
@@ -7745,6 +7877,7 @@ mod test_with_wasm {
                 const { ContractContext::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractContext {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -7770,6 +7903,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -7793,6 +7927,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &ContractContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -7805,6 +7940,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for ContractContext {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7881,6 +8017,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for ContractContext {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7895,6 +8032,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7938,6 +8076,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7945,6 +8084,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -7952,6 +8092,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8182,9 +8323,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for ContractContext {
                 type Prototype = ArbitraryContractContext;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContractContext> for ContractContext {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -8354,6 +8497,7 @@ mod test_with_wasm {
                 const { SubContractInvocation::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for SubContractInvocation {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -8376,6 +8520,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, SubContractInvocation> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -8398,6 +8543,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &SubContractInvocation> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -8411,6 +8557,7 @@ mod test_with_wasm {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap> for SubContractInvocation {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8470,6 +8617,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for SubContractInvocation {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8484,6 +8632,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&SubContractInvocation> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8516,6 +8665,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<SubContractInvocation> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8523,6 +8673,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&SubContractInvocation> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8530,6 +8681,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<SubContractInvocation> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -8733,9 +8885,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for SubContractInvocation {
                 type Prototype = ArbitrarySubContractInvocation;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitrarySubContractInvocation>
                 for SubContractInvocation
             {
@@ -8903,6 +9057,7 @@ mod test_with_wasm {
                 const { CreateContractHostFnContext::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for CreateContractHostFnContext {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -8925,6 +9080,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, CreateContractHostFnContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             fn try_from_val(
@@ -8945,6 +9101,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &CreateContractHostFnContext> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -8958,6 +9115,7 @@ mod test_with_wasm {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap>
             for CreateContractHostFnContext
         {
@@ -9019,6 +9177,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal>
             for CreateContractHostFnContext
         {
@@ -9035,6 +9194,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9069,6 +9229,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9076,6 +9237,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9085,6 +9247,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9288,9 +9451,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for CreateContractHostFnContext {
                 type Prototype = ArbitraryCreateContractHostFnContext;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryCreateContractHostFnContext>
                 for CreateContractHostFnContext
             {
@@ -9497,6 +9662,7 @@ mod test_with_wasm {
                 const { CreateContractWithConstructorHostFnContext::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val>
             for CreateContractWithConstructorHostFnContext
         {
@@ -9524,6 +9690,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, CreateContractWithConstructorHostFnContext>
             for soroban_sdk::Val
         {
@@ -9549,6 +9716,7 @@ mod test_with_wasm {
                     .into())
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &CreateContractWithConstructorHostFnContext>
             for soroban_sdk::Val
         {
@@ -9564,6 +9732,7 @@ mod test_with_wasm {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScMap>
             for CreateContractWithConstructorHostFnContext
         {
@@ -9642,6 +9811,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal>
             for CreateContractWithConstructorHostFnContext
         {
@@ -9658,6 +9828,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9703,6 +9874,7 @@ mod test_with_wasm {
                 ])))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScMap {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9712,6 +9884,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9721,6 +9894,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Map(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<CreateContractWithConstructorHostFnContext> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -9967,11 +10141,13 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary
                 for CreateContractWithConstructorHostFnContext
             {
                 type Prototype = ArbitraryCreateContractWithConstructorHostFnContext;
             }
+            #[automatically_derived]
             impl
                 soroban_sdk::TryFromVal<
                     soroban_sdk::Env,
@@ -10215,6 +10391,7 @@ mod test_with_wasm {
                 const { UdtEnum::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -10276,6 +10453,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -10314,6 +10492,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtEnum> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -10324,6 +10503,7 @@ mod test_with_wasm {
                 <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum>>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for UdtEnum {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -10395,6 +10575,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtEnum {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -10409,6 +10590,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtEnum> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -10459,6 +10641,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtEnum> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -10466,6 +10649,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&UdtEnum> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -10473,6 +10657,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<UdtEnum> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -10774,9 +10959,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtEnum {
                 type Prototype = ArbitraryUdtEnum;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtEnum> for UdtEnum {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -10968,6 +11155,7 @@ mod test_with_wasm {
                 const { RecursiveEnum::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for RecursiveEnum {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -11009,6 +11197,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveEnum> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -11033,6 +11222,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &RecursiveEnum> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -11045,6 +11235,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for RecursiveEnum {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11088,6 +11279,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for RecursiveEnum {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11102,6 +11294,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&RecursiveEnum> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11132,6 +11325,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<RecursiveEnum> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11139,6 +11333,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&RecursiveEnum> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11146,6 +11341,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<RecursiveEnum> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11390,9 +11586,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for RecursiveEnum {
                 type Prototype = ArbitraryRecursiveEnum;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryRecursiveEnum> for RecursiveEnum {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -11604,6 +11802,7 @@ mod test_with_wasm {
                 const { ContractExecutable::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractExecutable {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -11649,6 +11848,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractExecutable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -11675,6 +11875,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &ContractExecutable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -11687,6 +11888,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for ContractExecutable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11738,6 +11940,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for ContractExecutable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11752,6 +11955,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11781,6 +11985,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11788,6 +11993,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&ContractExecutable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -11795,6 +12001,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<ContractExecutable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12074,9 +12281,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for ContractExecutable {
                 type Prototype = ArbitraryContractExecutable;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContractExecutable> for ContractExecutable {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -12324,6 +12533,7 @@ mod test_with_wasm {
                 const { Context::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for Context {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -12383,6 +12593,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, Context> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -12421,6 +12632,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &Context> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -12431,6 +12643,7 @@ mod test_with_wasm {
                 <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, Context>>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for Context {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12496,6 +12709,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for Context {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12510,6 +12724,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Context> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12549,6 +12764,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<Context> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12556,6 +12772,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Context> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12563,6 +12780,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<Context> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -12881,9 +13099,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for Context {
                 type Prototype = ArbitraryContext;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryContext> for Context {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -13146,6 +13366,7 @@ mod test_with_wasm {
                 const { InvokerContractAuthEntry::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for InvokerContractAuthEntry {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -13205,6 +13426,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, InvokerContractAuthEntry> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -13243,6 +13465,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &InvokerContractAuthEntry> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -13256,6 +13479,7 @@ mod test_with_wasm {
                 >>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec>
             for InvokerContractAuthEntry
         {
@@ -13323,6 +13547,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal>
             for InvokerContractAuthEntry
         {
@@ -13339,6 +13564,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&InvokerContractAuthEntry> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -13378,6 +13604,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<InvokerContractAuthEntry> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -13385,6 +13612,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&InvokerContractAuthEntry> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -13392,6 +13620,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<InvokerContractAuthEntry> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -13740,9 +13969,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for InvokerContractAuthEntry {
                 type Prototype = ArbitraryInvokerContractAuthEntry;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryInvokerContractAuthEntry>
                 for InvokerContractAuthEntry
             {
@@ -13952,6 +14183,7 @@ mod test_with_wasm {
                 const { Executable::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for Executable {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -13999,6 +14231,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, Executable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -14028,6 +14261,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &Executable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -14040,6 +14274,7 @@ mod test_with_wasm {
                 )
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVec> for Executable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14089,6 +14324,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for Executable {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14103,6 +14339,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Executable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14144,6 +14381,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryFrom<Executable> for soroban_sdk::xdr::ScVec {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14151,6 +14389,7 @@ mod test_with_wasm {
                 (&val).try_into()
             }
         }
+        #[automatically_derived]
         impl TryFrom<&Executable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14158,6 +14397,7 @@ mod test_with_wasm {
                 Ok(soroban_sdk::xdr::ScVal::Vec(Some(val.try_into()?)))
             }
         }
+        #[automatically_derived]
         impl TryFrom<Executable> for soroban_sdk::xdr::ScVal {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14410,9 +14650,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for Executable {
                 type Prototype = ArbitraryExecutable;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryExecutable> for Executable {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(
@@ -14569,6 +14811,7 @@ mod test_with_wasm {
                 const { UdtEnum2::__SPEC_XDR_ENTRY.const_to_xdr() }
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for UdtEnum2 {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -14585,6 +14828,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum2> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -14598,6 +14842,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, &UdtEnum2> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
             #[inline(always)]
@@ -14608,6 +14853,7 @@ mod test_with_wasm {
                 <_ as soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum2>>::try_from_val(env, *val)
             }
         }
+        #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::xdr::ScVal> for UdtEnum2 {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14626,6 +14872,7 @@ mod test_with_wasm {
                 }
             }
         }
+        #[automatically_derived]
         impl TryInto<soroban_sdk::xdr::ScVal> for &UdtEnum2 {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14636,6 +14883,7 @@ mod test_with_wasm {
                 })
             }
         }
+        #[automatically_derived]
         impl TryInto<soroban_sdk::xdr::ScVal> for UdtEnum2 {
             type Error = soroban_sdk::xdr::Error;
             #[inline(always)]
@@ -14834,9 +15082,11 @@ mod test_with_wasm {
                     }
                 }
             };
+            #[automatically_derived]
             impl soroban_sdk::testutils::arbitrary::SorobanArbitrary for UdtEnum2 {
                 type Prototype = ArbitraryUdtEnum2;
             }
+            #[automatically_derived]
             impl soroban_sdk::TryFromVal<soroban_sdk::Env, ArbitraryUdtEnum2> for UdtEnum2 {
                 type Error = soroban_sdk::ConversionError;
                 fn try_from_val(

@@ -116,17 +116,51 @@ impl<T: SpecTypeDef + ?Sized> SpecTypeDef for &T {
     const SPEC_TYPE_DEF: ScSpecTypeDef = T::SPEC_TYPE_DEF;
 }
 
+// Whether a value of the type can be Void, which is how an Option's None is
+// encoded. Val is not included, as it is the type for any value.
+const fn can_be_void(def: &ScSpecTypeDef) -> bool {
+    match def {
+        ScSpecTypeDef::Void | ScSpecTypeDef::Option(_) => true,
+        ScSpecTypeDef::Result(r) => can_be_void(r.ok_type),
+        _ => false,
+    }
+}
+
+// Whether a value of the type can be an Error, which is how a Result's Err is
+// encoded. Val is not included, as it is the type for any value.
+const fn can_be_error(def: &ScSpecTypeDef) -> bool {
+    match def {
+        ScSpecTypeDef::Error | ScSpecTypeDef::Result(_) => true,
+        ScSpecTypeDef::Option(o) => can_be_error(o.value_type),
+        _ => false,
+    }
+}
+
 impl<T: SpecTypeDef> SpecTypeDef for Option<T> {
-    const SPEC_TYPE_DEF: ScSpecTypeDef = ScSpecTypeDef::Option(&ScSpecTypeOption {
-        value_type: &T::SPEC_TYPE_DEF,
-    });
+    const SPEC_TYPE_DEF: ScSpecTypeDef = {
+        // Option::None converts to Void, so T cannot be any type that can also
+        // be Void, otherwise Some(Void) would be indistinguishable from None.
+        if can_be_void(&T::SPEC_TYPE_DEF) {
+            None::<()>.expect("Option cannot contain a type that can be Void, such as () or Option, because Some of it would be indistinguishable from None");
+        }
+        ScSpecTypeDef::Option(&ScSpecTypeOption {
+            value_type: &T::SPEC_TYPE_DEF,
+        })
+    };
 }
 
 impl<T: SpecTypeDef, E: SpecTypeDef> SpecTypeDef for Result<T, E> {
-    const SPEC_TYPE_DEF: ScSpecTypeDef = ScSpecTypeDef::Result(&ScSpecTypeResult {
-        ok_type: &T::SPEC_TYPE_DEF,
-        error_type: &E::SPEC_TYPE_DEF,
-    });
+    const SPEC_TYPE_DEF: ScSpecTypeDef = {
+        // Err is encoded as an Error and Ok as its value, so a value that can
+        // be an Error would be indistinguishable from Err.
+        if can_be_error(&T::SPEC_TYPE_DEF) {
+            None::<()>.expect("Result cannot contain an Ok type that can be an Error, such as Error or Result, because Ok of it would be indistinguishable from Err");
+        }
+        ScSpecTypeDef::Result(&ScSpecTypeResult {
+            ok_type: &T::SPEC_TYPE_DEF,
+            error_type: &E::SPEC_TYPE_DEF,
+        })
+    };
 }
 
 impl<T: SpecTypeDef> SpecTypeDef for Vec<T> {
