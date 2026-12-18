@@ -53,7 +53,7 @@ pub fn derive_type_error_enum_int(
             };
             let try_from = quote! { #discriminant => Self::#ident };
             let into_error =
-                quote! { #enum_ident::#ident => #path::Error::from_contract_error(#discriminant) };
+                quote! { #enum_ident::#ident => #discriminant };
             let into_invoke_error =
                 quote! { #enum_ident::#ident => #path::InvokeError::Contract(#discriminant) };
             (spec_case, try_from, into_error, into_invoke_error)
@@ -168,9 +168,9 @@ pub fn derive_type_error_enum_int(
         impl From<&#enum_ident> for #path::Error {
             #[inline(always)]
             fn from(val: &#enum_ident) -> #path::Error {
-                match val {
+                #path::Error::from_contract_error(match val {
                     #(#into_errors,)*
-                }
+                })
             }
         }
 

@@ -1217,9 +1217,9 @@ mod test_a {
         impl From<&Error> for soroban_sdk::Error {
             #[inline(always)]
             fn from(val: &Error) -> soroban_sdk::Error {
-                match val {
-                    Error::Decline => soroban_sdk::Error::from_contract_error(1u32),
-                }
+                soroban_sdk::Error::from_contract_error(match val {
+                    Error::Decline => 1u32,
+                })
             }
         }
         #[automatically_derived]
@@ -2828,9 +2828,9 @@ mod test_b {
         impl From<&Error> for soroban_sdk::Error {
             #[inline(always)]
             fn from(val: &Error) -> soroban_sdk::Error {
-                match val {
-                    Error::Decline => soroban_sdk::Error::from_contract_error(1u32),
-                }
+                soroban_sdk::Error::from_contract_error(match val {
+                    Error::Decline => 1u32,
+                })
             }
         }
         #[automatically_derived]

@@ -236,9 +236,9 @@ impl From<Error> for soroban_sdk::Error {
 impl From<&Error> for soroban_sdk::Error {
     #[inline(always)]
     fn from(val: &Error) -> soroban_sdk::Error {
-        match val {
-            Error::Overflow => soroban_sdk::Error::from_contract_error(1u32),
-        }
+        soroban_sdk::Error::from_contract_error(match val {
+            Error::Overflow => 1u32,
+        })
     }
 }
 #[automatically_derived]
@@ -436,9 +436,9 @@ impl From<MyError> for soroban_sdk::Error {
 impl From<&MyError> for soroban_sdk::Error {
     #[inline(always)]
     fn from(val: &MyError) -> soroban_sdk::Error {
-        match val {
-            MyError::Overflow => soroban_sdk::Error::from_contract_error(1u32),
-        }
+        soroban_sdk::Error::from_contract_error(match val {
+            MyError::Overflow => 1u32,
+        })
     }
 }
 #[automatically_derived]

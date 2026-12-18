@@ -6031,11 +6031,11 @@ impl From<ErrorA> for soroban_sdk::Error {
 impl From<&ErrorA> for soroban_sdk::Error {
     #[inline(always)]
     fn from(val: &ErrorA) -> soroban_sdk::Error {
-        match val {
-            ErrorA::E1 => soroban_sdk::Error::from_contract_error(1u32),
-            ErrorA::E2 => soroban_sdk::Error::from_contract_error(2u32),
-            ErrorA::E3 => soroban_sdk::Error::from_contract_error(3u32),
-        }
+        soroban_sdk::Error::from_contract_error(match val {
+            ErrorA::E1 => 1u32,
+            ErrorA::E2 => 2u32,
+            ErrorA::E3 => 3u32,
+        })
     }
 }
 #[automatically_derived]
@@ -6274,11 +6274,11 @@ impl From<ErrorB> for soroban_sdk::Error {
 impl From<&ErrorB> for soroban_sdk::Error {
     #[inline(always)]
     fn from(val: &ErrorB) -> soroban_sdk::Error {
-        match val {
-            ErrorB::E1 => soroban_sdk::Error::from_contract_error(10u32),
-            ErrorB::E2 => soroban_sdk::Error::from_contract_error(11u32),
-            ErrorB::E3 => soroban_sdk::Error::from_contract_error(12u32),
-        }
+        soroban_sdk::Error::from_contract_error(match val {
+            ErrorB::E1 => 10u32,
+            ErrorB::E2 => 11u32,
+            ErrorB::E3 => 12u32,
+        })
     }
 }
 #[automatically_derived]
@@ -6517,11 +6517,11 @@ impl From<ErrorC> for soroban_sdk::Error {
 impl From<&ErrorC> for soroban_sdk::Error {
     #[inline(always)]
     fn from(val: &ErrorC) -> soroban_sdk::Error {
-        match val {
-            ErrorC::E1 => soroban_sdk::Error::from_contract_error(100u32),
-            ErrorC::E2 => soroban_sdk::Error::from_contract_error(101u32),
-            ErrorC::E3 => soroban_sdk::Error::from_contract_error(102u32),
-        }
+        soroban_sdk::Error::from_contract_error(match val {
+            ErrorC::E1 => 100u32,
+            ErrorC::E2 => 101u32,
+            ErrorC::E3 => 102u32,
+        })
     }
 }
 #[automatically_derived]
