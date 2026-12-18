@@ -4197,7 +4197,13 @@ mod test_with_wasm {
                 match val {
                     ContractExecutable::Wasm(ref value0) => {
                         let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Wasm")?.to_val(),
+                            {
+                                #[allow(deprecated)]
+                                const SYMBOL: soroban_sdk::Symbol =
+                                    soroban_sdk::Symbol::short("Wasm");
+                                SYMBOL
+                            }
+                            .to_val(),
                             value0.try_into_val(env)?,
                         );
                         tup.try_into_val(env).map_err(Into::into)
@@ -4943,7 +4949,13 @@ mod test_with_wasm {
                 match val {
                     Context::Contract(ref value0) => {
                         let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Contract")?.to_val(),
+                            {
+                                #[allow(deprecated)]
+                                const SYMBOL: soroban_sdk::Symbol =
+                                    soroban_sdk::Symbol::short("Contract");
+                                SYMBOL
+                            }
+                            .to_val(),
                             value0.try_into_val(env)?,
                         );
                         tup.try_into_val(env).map_err(Into::into)
@@ -5776,7 +5788,13 @@ mod test_with_wasm {
                 match val {
                     InvokerContractAuthEntry::Contract(ref value0) => {
                         let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Contract")?.to_val(),
+                            {
+                                #[allow(deprecated)]
+                                const SYMBOL: soroban_sdk::Symbol =
+                                    soroban_sdk::Symbol::short("Contract");
+                                SYMBOL
+                            }
+                            .to_val(),
                             value0.try_into_val(env)?,
                         );
                         tup.try_into_val(env).map_err(Into::into)
@@ -6582,7 +6600,13 @@ mod test_with_wasm {
                 match val {
                     Executable::Wasm(ref value0) => {
                         let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Wasm")?.to_val(),
+                            {
+                                #[allow(deprecated)]
+                                const SYMBOL: soroban_sdk::Symbol =
+                                    soroban_sdk::Symbol::short("Wasm");
+                                SYMBOL
+                            }
+                            .to_val(),
                             value0.try_into_val(env)?,
                         );
                         tup.try_into_val(env).map_err(Into::into)
@@ -6593,8 +6617,13 @@ mod test_with_wasm {
                         tup.try_into_val(env).map_err(Into::into)
                     }
                     Executable::Account => {
-                        let tup: (soroban_sdk::Val,) =
-                            (soroban_sdk::Symbol::try_from_val(env, &"Account")?.to_val(),);
+                        let tup: (soroban_sdk::Val,) = ({
+                            #[allow(deprecated)]
+                            const SYMBOL: soroban_sdk::Symbol =
+                                soroban_sdk::Symbol::short("Account");
+                            SYMBOL
+                        }
+                        .to_val(),);
                         tup.try_into_val(env).map_err(Into::into)
                     }
                 }

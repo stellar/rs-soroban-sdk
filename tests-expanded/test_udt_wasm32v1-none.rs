@@ -390,27 +390,46 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, UdtEnum> for soroban_sdk::Val {
         use soroban_sdk::{TryFromVal, TryIntoVal};
         match val {
             UdtEnum::UdtA => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"UdtA")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("UdtA");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
             UdtEnum::UdtB(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"UdtB")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("UdtB");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
             }
             UdtEnum::UdtC(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"UdtC")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("UdtC");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
             }
             UdtEnum::UdtD(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"UdtD")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("UdtD");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
@@ -1282,7 +1301,12 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, RecursiveEnum> for soroban_sdk::V
             }
             RecursiveEnum::Recursive(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Recursive")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("Recursive");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)

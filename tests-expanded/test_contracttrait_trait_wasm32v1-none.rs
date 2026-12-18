@@ -534,20 +534,34 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, MyEnumVariants> for soroban_sdk::
         use soroban_sdk::{TryFromVal, TryIntoVal};
         match val {
             MyEnumVariants::VarA => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"VarA")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("VarA");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
             MyEnumVariants::VarB(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"VarB")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("VarB");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
             }
             MyEnumVariants::VarC(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"VarC")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("VarC");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
