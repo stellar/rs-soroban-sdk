@@ -350,7 +350,7 @@ impl Env {
     ///
     /// Equivalent to `panic!`, but with an error value instead of a string.
     #[doc(hidden)]
-    #[inline(always)]
+    #[inline]
     pub fn panic_with_error<I>(&self, error: I) -> !
     where
         I: Into<internal::Error> + crate::SpecShakingMarker,
@@ -359,7 +359,7 @@ impl Env {
         self.panic_with_error_inner(error.into())
     }
 
-    #[inline(always)]
+    #[inline]
     fn panic_with_error_inner(&self, error: internal::Error) -> ! {
         _ = internal::Env::fail_with_error(self, error);
         #[cfg(target_family = "wasm")]

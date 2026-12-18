@@ -46,7 +46,7 @@ where
 {
     type Item = T;
 
-    #[inline(always)]
+    #[inline]
     fn next(&mut self) -> Option<Self::Item> {
         self.iter.next().map(Result::unwrap)
     }
@@ -62,7 +62,7 @@ where
     I: Iterator<Item = Result<T, E>> + DoubleEndedIterator,
     E: Debug,
 {
-    #[inline(always)]
+    #[inline]
     fn next_back(&mut self) -> Option<Self::Item> {
         self.iter.next_back().map(Result::unwrap)
     }
