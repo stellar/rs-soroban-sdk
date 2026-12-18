@@ -135,7 +135,20 @@
 //!    references. Custom accounts built with an earlier SDK cannot unpack the new variant and will
 //!    panic when attempting to unpack when the executable is an external ref.
 //!
+//! 7. [`Address::executable` resolves executable references, whose owner can change a contract's
+//!    code][v28_executable_refs]. For a contract using a [`ContractExecutable::ExternalRef`],
+//!    [`Address::executable`] returns `Executable::Wasm(hash)` with the hash resolved through the
+//!    reference, and the result doesn't show the indirection. The owner of the reference entry, a
+//!    third party, can change the contract's code at any time with [`ExecutableRefs::set`].
+//!    Contracts that allowlist a counterparty by Wasm hash should check the hash right before each
+//!    call to it instead of caching the decision. This change comes with protocol 28, not with the
+//!    SDK version, so it applies to contracts built with any SDK version, including contracts
+//!    already deployed.
+//!
 //! [`Env::upload`]: crate::Env::upload
+//! [`Address::executable`]: crate::Address::executable
+//! [`ExecutableRefs::set`]: crate::executable_refs::ExecutableRefs::set
+//! [v28_executable_refs]: v28_executable_refs
 //! [v28_contracttype_unpacking]: v28_contracttype_unpacking
 //! [v28_contractevent_packing]: v28_contractevent_packing
 //! [v28_check_auth_executable]: v28_check_auth_executable
@@ -499,6 +512,7 @@ pub mod v27_export;
 pub mod v28_check_auth_executable;
 pub mod v28_contractevent_packing;
 pub mod v28_contracttype_unpacking;
+pub mod v28_executable_refs;
 pub mod v28_native_contract_code;
 pub mod v28_spec_shaking;
 pub mod v30_cli_version;

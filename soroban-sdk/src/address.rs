@@ -342,6 +342,16 @@ impl Address {
     /// call stack, such as the contract that called it. That contract can
     /// replace its executable right before making the call, so the returned
     /// hash may not be the code it is executing.
+    ///
+    /// Whether or not a contract can change its executable, the returned hash
+    /// says nothing about the executables the contract had before, or about
+    /// storage written before its current executable. Only a contract's own
+    /// code writes its storage, but that can be earlier code, including its
+    /// constructor, that ran before an upgrade or before its executable
+    /// reference changed. A matching hash doesn't mean the contract's storage
+    /// was written by that code. Since storage affects how a contract behaves,
+    /// the returned hash alone isn't a practical basis for assumptions or
+    /// guarantees about the contract's behavior.
     pub fn executable(&self) -> Option<Executable> {
         let executable_val: Val =
             Env::get_address_executable(&self.env, self.obj).unwrap_infallible();
