@@ -1059,6 +1059,12 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "bbd2bcb4c963f2ddae06a2efc7e9f3591312473c50c6685e1f298068316e66fe"
 
 [[package]]
+name = "leb128fmt"
+version = "0.1.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "09edd9e8b54e49e587e4f6295a7d29c3ea94d469cb40ab8ca70b288248a81db2"
+
+[[package]]
 name = "libc"
 version = "0.2.158"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -1640,7 +1646,7 @@ dependencies = [
  "soroban-wasmi 0.31.1-soroban.29.0.0",
  "static_assertions",
  "stellar-xdr 28.0.0",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1659,7 +1665,7 @@ dependencies = [
  "soroban-wasmi 29.0.0",
  "static_assertions",
  "stellar-xdr 30.0.0",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1716,7 +1722,7 @@ dependencies = [
  "soroban-wasmi 0.31.1-soroban.29.0.0",
  "static_assertions",
  "stellar-strkey 0.0.13",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1754,7 +1760,7 @@ dependencies = [
  "soroban-wasmi 29.0.0",
  "static_assertions",
  "stellar-strkey 1.0.0",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1805,7 +1811,7 @@ version = "30.0.0"
 dependencies = [
  "stellar-xdr 30.0.0",
  "thiserror",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1861,7 +1867,7 @@ dependencies = [
  "stellar-xdr 30.0.0",
  "trybuild",
  "visibility",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1913,7 +1919,7 @@ dependencies = [
  "sha2",
  "stellar-xdr 28.0.0",
  "thiserror",
- "wasmparser",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -1925,7 +1931,8 @@ dependencies = [
  "hex",
  "stellar-xdr 30.0.0",
  "thiserror",
- "wasmparser",
+ "wasm-encoder",
+ "wasmparser 0.116.1",
 ]
 
 [[package]]
@@ -2768,6 +2775,16 @@ source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "c62a0a307cb4a311d3a07867860911ca130c3494e8c2719593806c08bc5d0484"
 
 [[package]]
+name = "wasm-encoder"
+version = "0.235.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "b3bc393c395cb621367ff02d854179882b9a351b4e0c93d1397e6090b53a5c2a"
+dependencies = [
+ "leb128fmt",
+ "wasmparser 0.235.0",
+]
+
+[[package]]
 name = "wasmi_arena"
 version = "0.4.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
@@ -2791,6 +2808,17 @@ version = "0.116.1"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "a58e28b80dd8340cb07b8242ae654756161f6fc8d0038123d679b7b99964fa50"
 dependencies = [
+ "indexmap 2.14.0",
+ "semver",
+]
+
+[[package]]
+name = "wasmparser"
+version = "0.235.0"
+source = "registry+https://github.com/rust-lang/crates.io-index"
+checksum = "161296c618fa2d63f6ed5fffd1112937e803cb9ec71b32b01a76321555660917"
+dependencies = [
+ "bitflags",
  "indexmap 2.14.0",
  "semver",
 ]

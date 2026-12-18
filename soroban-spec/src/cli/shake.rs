@@ -2,6 +2,7 @@ use std::{collections::HashSet, fs, io::Cursor, path::PathBuf};
 
 use clap::Args;
 use stellar_xdr::{Limited, Limits, ReadXdr, ScMetaEntry, ScSpecEntry, WriteXdr};
+use wasm_encoder::{CustomSection, Module, RawSection};
 use wasmparser::{Parser, Payload};
 
 use crate::{
@@ -127,39 +128,24 @@ fn replace_custom_section(
     name: &str,
     content: &[u8],
 ) -> Result<Vec<u8>, wasmparser::BinaryReaderError> {
-    // The magic and version.
-    let mut out = wasm[..8].to_vec();
+    let mut module = Module::new();
     for payload in Parser::new(0).parse_all(wasm) {
         let payload = payload?;
         if matches!(&payload, Payload::CustomSection(section) if section.name() == name) {
             continue;
         }
         if let Some((id, range)) = payload.as_section() {
-            out.push(id);
-            write_leb128(&mut out, range.len());
-            out.extend_from_slice(&wasm[range]);
+            module.section(&RawSection {
+                id,
+                data: &wasm[range],
+            });
         }
     }
-    let mut section = Vec::new();
-    write_leb128(&mut section, name.len());
-    section.extend_from_slice(name.as_bytes());
-    section.extend_from_slice(content);
-    out.push(0);
-    write_leb128(&mut out, section.len());
-    out.extend_from_slice(&section);
-    Ok(out)
-}
-
-fn write_leb128(out: &mut Vec<u8>, mut value: usize) {
-    loop {
-        let byte = (value & 0x7f) as u8;
-        value >>= 7;
-        if value == 0 {
-            out.push(byte);
-            return;
-        }
-        out.push(byte | 0x80);
-    }
+    module.section(&CustomSection {
+        name: name.into(),
+        data: content.into(),
+    });
+    Ok(module.finish())
 }
 
 #[cfg(test)]
