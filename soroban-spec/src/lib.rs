@@ -4,6 +4,8 @@
 #[cfg(test)]
 extern crate std;
 
+#[cfg(feature = "cli")]
+pub mod cli;
 pub mod names;
 #[cfg(feature = "std")]
 pub mod read;

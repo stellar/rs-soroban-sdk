@@ -224,3 +224,28 @@ jobs:
         
     - name: Diff
       run: git add -N . && git diff HEAD
+
+  wasm-sizes:
+    needs: test-example
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+    - uses: actions/checkout@v7
+
+    - name: Download WASM artifacts
+      uses: actions/download-artifact@v8
+      with:
+        pattern: wasm-latest-*
+        path: wasm
+
+    - name: Report WASM sizes
+      run: make --no-print-directory wasm-sizes-soroban-examples >> $GITHUB_STEP_SUMMARY
+
+    - name: Upload WASM sizes
+      uses: actions/upload-artifact@v7
+      with:
+        name: wasm-sizes
+        path: wasm-sizes/soroban-examples.csv
+
+    - name: Diff
+      run: git add -N wasm-sizes && git diff --exit-code wasm-sizes
