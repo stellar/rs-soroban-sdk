@@ -9,8 +9,9 @@ section). Each is named <top-level directory under <dir>>/<file name>. Prints
 a markdown table to stdout, sorted by code section size, and writes the same
 numbers to <csv-out>.
 
-The code and data columns are the payload sizes of the Wasm code and data
-sections, matching the sizes printed by `wasm-objdump -h`.
+The columns are the payload sizes of the Wasm code section, data section, and
+each custom section by name (summed when a name repeats), matching the sizes
+printed by `wasm-objdump -h`, followed by the file size.
 """
 
 import csv
@@ -54,26 +55,32 @@ def main():
         if "deps" in rel.parts:
             continue
         b = path.read_bytes()
-        secs = list(sections(b))
-        if not any(name == "contractenvmetav0" for _, _, name in secs):
+        sizes = {}
+        for id, size, name in sections(b):
+            col = name if id == CUSTOM else {CODE: "code", DATA: "data"}.get(id)
+            if col:
+                sizes[col] = sizes.get(col, 0) + size
+        if "contractenvmetav0" not in sizes:
             continue
-        code = sum(size for id, size, _ in secs if id == CODE)
-        data = sum(size for id, size, _ in secs if id == DATA)
-        rows.append(("/".join(dict.fromkeys((rel.parts[0], path.stem))), code, data, len(b)))
-    rows.sort(key=lambda r: (-r[1], r[0]))
+        sizes["file"] = len(b)
+        rows.append(("/".join(dict.fromkeys((rel.parts[0], path.stem))), sizes))
+    rows.sort(key=lambda r: (-r[1].get("code", 0), r[0]))
+
+    custom = sorted({col for _, sizes in rows for col in sizes} - {"code", "data", "file"})
+    cols = ["code", "data", *custom, "file"]
 
     with open(csv_out, "w", newline="") as f:
-        w = csv.writer(f)
-        w.writerow(["contract", "code_bytes", "data_bytes", "file_bytes"])
-        w.writerows(rows)
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["contract", *(f"{col}_bytes" for col in cols)])
+        w.writerows([name, *(sizes.get(col, 0) for col in cols)] for name, sizes in rows)
 
     print(f"### {title}\n")
-    print("| Contract | Code | Data | File |")
-    print("|---|--:|--:|--:|")
-    for name, code, data, size in rows:
-        print(f"| `{name}` | {code:,} | {data:,} | {size:,} |")
-    totals = [sum(r[i] for r in rows) for i in (1, 2, 3)]
-    print(f"| **Total ({len(rows)})** | **{totals[0]:,}** | **{totals[1]:,}** | **{totals[2]:,}** |")
+    print(f"| Contract | {' | '.join(cols)} |")
+    print(f"|---|{'--:|' * len(cols)}")
+    for name, sizes in rows:
+        print(f"| `{name}` | {' | '.join(f'{sizes.get(col, 0):,}' for col in cols)} |")
+    totals = (sum(sizes.get(col, 0) for _, sizes in rows) for col in cols)
+    print(f"| **Total ({len(rows)})** | {' | '.join(f'**{t:,}**' for t in totals)} |")
 
 
 if __name__ == "__main__":

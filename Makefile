@@ -146,6 +146,28 @@ spec-snapshots-from-built-wasms:
 		cargo run --quiet --package spec-json -- $$wasm > tests-specs/$$name.json || exit 1; \
 	done
 
+# Writes the sizes of the example contracts built by the test-with-* workflows
+# to the golden files in wasm-sizes/, and prints them as a markdown table. CI
+# runs these and fails if the golden files change. To regenerate one locally,
+# download the wasm-latest-* artifacts of a run of its workflow into
+# WASM_SIZES_DIR, one directory per artifact, e.g.:
+#
+#     gh run download <run-id> --pattern 'wasm-latest-*' --dir wasm
+#
+# The OpenZeppelin contracts are built with cargo, so their specs are shaken
+# first, as stellar contract build does. Shaking rewrites the wasms in place
+# and is not repeatable, so run that target once on freshly downloaded wasms.
+WASM_SIZES_DIR?=wasm
+
+wasm-sizes-soroban-examples:
+	@mkdir -p wasm-sizes
+	@.scripts/wasm-sizes.py 'Wasm sizes: soroban-examples' $(WASM_SIZES_DIR) wasm-sizes/soroban-examples.csv
+
+wasm-sizes-openzeppelin-stellar-contracts:
+	@mkdir -p wasm-sizes
+	@find $(WASM_SIZES_DIR) -name '*.wasm' -exec cargo run --quiet --package soroban-spec --features cli -- shake {} +
+	@.scripts/wasm-sizes.py 'Wasm sizes: OpenZeppelin stellar-contracts' $(WASM_SIZES_DIR) wasm-sizes/openzeppelin-stellar-contracts.csv
+
 miri:
 	RUST_BACKTRACE=1 \
 	MIRIFLAGS="-Zmiri-disable-isolation -Zmiri-strict-provenance" \

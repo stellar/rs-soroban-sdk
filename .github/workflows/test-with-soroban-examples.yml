@@ -239,12 +239,13 @@ jobs:
         path: wasm
 
     - name: Report WASM sizes
-      run: |
-        for dir in wasm/wasm-latest-*; do mv "$dir" "wasm/${dir#wasm/wasm-latest-}"; done
-        .scripts/wasm-sizes.py 'Wasm sizes: soroban-examples' wasm wasm-sizes.csv >> $GITHUB_STEP_SUMMARY
+      run: make --no-print-directory wasm-sizes-soroban-examples >> $GITHUB_STEP_SUMMARY
 
     - name: Upload WASM sizes
       uses: actions/upload-artifact@v7
       with:
         name: wasm-sizes
-        path: wasm-sizes.csv
+        path: wasm-sizes/soroban-examples.csv
+
+    - name: Diff
+      run: git add -N wasm-sizes && git diff --exit-code wasm-sizes
