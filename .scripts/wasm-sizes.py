@@ -70,7 +70,7 @@ def main():
     cols = ["code", "data", *custom, "file"]
 
     with open(csv_out, "w", newline="") as f:
-        w = csv.writer(f)
+        w = csv.writer(f, lineterminator="\n")
         w.writerow(["contract", *(f"{col}_bytes" for col in cols)])
         w.writerows([name, *(sizes.get(col, 0) for col in cols)] for name, sizes in rows)
 

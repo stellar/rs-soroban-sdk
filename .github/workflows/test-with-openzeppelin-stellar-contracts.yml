@@ -221,16 +221,14 @@ jobs:
     - name: Install rust version pinned in rust-toolchain.toml
       run: rustup toolchain install
 
-    - name: Shake specs, as stellar contract build does after building
-      run: find wasm -name '*.wasm' -exec cargo run --quiet --package soroban-spec --features cli -- shake {} +
-
     - name: Report WASM sizes
-      run: |
-        for dir in wasm/wasm-latest-*; do mv "$dir" "wasm/${dir#wasm/wasm-latest-}"; done
-        .scripts/wasm-sizes.py 'Wasm sizes: OpenZeppelin stellar-contracts' wasm wasm-sizes.csv >> $GITHUB_STEP_SUMMARY
+      run: make --no-print-directory wasm-sizes-openzeppelin-stellar-contracts >> $GITHUB_STEP_SUMMARY
 
     - name: Upload WASM sizes
       uses: actions/upload-artifact@v7
       with:
         name: wasm-sizes
-        path: wasm-sizes.csv
+        path: wasm-sizes/openzeppelin-stellar-contracts.csv
+
+    - name: Diff
+      run: git add -N wasm-sizes && git diff --exit-code wasm-sizes
