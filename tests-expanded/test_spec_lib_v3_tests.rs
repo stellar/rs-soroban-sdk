@@ -2967,18 +2967,30 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, EnumA> for soroban_sdk::Val {
         use soroban_sdk::{TryFromVal, TryIntoVal};
         match val {
             EnumA::V1 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V1");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
             EnumA::V2 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V2");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
             EnumA::V3 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V3");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
         }
@@ -3534,20 +3546,34 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, EnumB> for soroban_sdk::Val {
         use soroban_sdk::{TryFromVal, TryIntoVal};
         match val {
             EnumB::V1 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V1");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
             EnumB::V2(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V2");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
             }
             EnumB::V3(ref value0, ref value1) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V3");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                     value1.try_into_val(env)?,
                 );
@@ -4208,20 +4234,34 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, EnumC> for soroban_sdk::Val {
         use soroban_sdk::{TryFromVal, TryIntoVal};
         match val {
             EnumC::V1 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val(),);
+                let tup: (soroban_sdk::Val,) = ({
+                    #[allow(deprecated)]
+                    const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V1");
+                    SYMBOL
+                }
+                .to_val(),);
                 tup.try_into_val(env).map_err(Into::into)
             }
             EnumC::V2(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V2");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
             }
             EnumC::V3(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("V3");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)

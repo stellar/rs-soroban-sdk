@@ -6,6 +6,7 @@ use syn::{
     Visibility,
 };
 
+use soroban_env_common::Symbol;
 use stellar_xdr::{StringM, SCSYMBOL_LIMIT};
 
 use crate::{
@@ -347,6 +348,21 @@ struct VariantTokens {
     into_xdr: TokenStream2,
 }
 
+/// Generates code that renders a case's name as a Symbol: a compile-time const
+/// Symbol if the name fits in a small symbol, otherwise a Symbol built at
+/// runtime.
+fn case_symbol(path: &Path, case_name_str_lit: &Literal, case_name: &str) -> TokenStream2 {
+    if Symbol::try_from_small_str(case_name).is_ok() {
+        quote! {{
+            #[allow(deprecated)]
+            const SYMBOL: #path::Symbol = #path::Symbol::short(#case_name_str_lit);
+            SYMBOL
+        }}
+    } else {
+        quote! { #path::Symbol::try_from_val(env, &#case_name_str_lit)? }
+    }
+}
+
 fn map_empty_variant(
     path: &Path,
     enum_ident: &Ident,
@@ -361,6 +377,7 @@ fn map_empty_variant(
         name: case_name.try_into().unwrap_or_else(|_| StringM::default()),
         tuple: false,
     };
+    let case_symbol = case_symbol(path, case_name_str_lit, case_name);
     let try_from = quote! {
         #case_num_lit => {
             if iter.len() > 0 {
@@ -371,7 +388,7 @@ fn map_empty_variant(
     };
     let try_into = quote! {
         #enum_ident::#case_ident => {
-            let tup: (#path::Val,) = (#path::Symbol::try_from_val(env, &#case_name_str_lit)?.to_val(),);
+            let tup: (#path::Val,) = (#case_symbol.to_val(),);
             tup.try_into_val(env).map_err(Into::into)
         }
     };
@@ -415,6 +432,7 @@ fn map_tuple_variant(
         name: case_name.try_into().unwrap_or_else(|_| StringM::default()),
         tuple: true,
     };
+    let case_symbol = case_symbol(path, case_name_str_lit, case_name);
 
     let num_fields = fields.iter().len();
     let try_from = {
@@ -454,7 +472,7 @@ fn map_tuple_variant(
         let (binding_names, field_convs, tup_elem_types): (Vec<_>, Vec<_>, Vec<_>) = fragments;
         quote! {
             #enum_ident::#case_ident(#(ref #binding_names,)* ) => {
-                let tup: (#path::Val, #(#tup_elem_types,)* ) = (#path::Symbol::try_from_val(env, &#case_name_str_lit)?.to_val(), #(#field_convs,)* );
+                let tup: (#path::Val, #(#tup_elem_types,)* ) = (#case_symbol.to_val(), #(#field_convs,)* );
                 tup.try_into_val(env).map_err(Into::into)
             }
         }

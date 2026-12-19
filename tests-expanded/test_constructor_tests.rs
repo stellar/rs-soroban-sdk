@@ -282,14 +282,24 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, DataKey> for soroban_sdk::Val {
             }
             DataKey::Temp(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Temp")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("Temp");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
             }
             DataKey::Instance(ref value0) => {
                 let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"Instance")?.to_val(),
+                    {
+                        #[allow(deprecated)]
+                        const SYMBOL: soroban_sdk::Symbol = soroban_sdk::Symbol::short("Instance");
+                        SYMBOL
+                    }
+                    .to_val(),
                     value0.try_into_val(env)?,
                 );
                 tup.try_into_val(env).map_err(Into::into)
