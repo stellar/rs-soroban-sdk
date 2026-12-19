@@ -159,21 +159,14 @@ spec-snapshots-from-built-wasms:
 # and is not repeatable, so run that target once on freshly downloaded wasms.
 WASM_SIZES_DIR?=wasm
 
-wasm-sizes-soroban-examples: wasm-sizes-artifact-names
+wasm-sizes-soroban-examples:
+	@mkdir -p wasm-sizes
 	@.scripts/wasm-sizes.py 'Wasm sizes: soroban-examples' $(WASM_SIZES_DIR) wasm-sizes/soroban-examples.csv
 
-wasm-sizes-openzeppelin-stellar-contracts: wasm-sizes-artifact-names
+wasm-sizes-openzeppelin-stellar-contracts:
+	@mkdir -p wasm-sizes
 	@find $(WASM_SIZES_DIR) -name '*.wasm' -exec cargo run --quiet --package soroban-spec --features cli -- shake {} +
 	@.scripts/wasm-sizes.py 'Wasm sizes: OpenZeppelin stellar-contracts' $(WASM_SIZES_DIR) wasm-sizes/openzeppelin-stellar-contracts.csv
-
-# Strips the wasm-latest- prefix of the artifact directories, so that contracts
-# are named by their example.
-wasm-sizes-artifact-names:
-	@mkdir -p wasm-sizes
-	@for dir in $(WASM_SIZES_DIR)/wasm-latest-*; do \
-		[ -d "$$dir" ] || continue; \
-		mv "$$dir" "$(WASM_SIZES_DIR)/$${dir#$(WASM_SIZES_DIR)/wasm-latest-}"; \
-	done
 
 miri:
 	RUST_BACKTRACE=1 \
