@@ -4091,7 +4091,7 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for ContractExecutable {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &soroban_sdk::Val,
@@ -4099,10 +4099,16 @@ mod test {
                 use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
                 const CASES: &'static [&'static str] = &["Wasm", "ExternalRef"];
                 let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-                let mut iter = vec.try_iter();
-                let discriminant: soroban_sdk::Symbol = iter
-                    .next()
-                    .ok_or(soroban_sdk::ConversionError)??
+                let len = vec.len() as usize;
+                if len == 0 || len > 2 {
+                    return Err(soroban_sdk::ConversionError);
+                }
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+                let discriminant: soroban_sdk::Symbol = vals[0]
                     .try_into_val(env)
                     .map_err(|_| soroban_sdk::ConversionError)?;
                 Ok(
@@ -4110,24 +4116,16 @@ mod test {
                         as usize
                     {
                         0 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::Wasm(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::Wasm(vals[1].try_into_val(env)?)
                         }
                         1 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::ExternalRef(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::ExternalRef(vals[1].try_into_val(env)?)
                         }
                         _ => Err(soroban_sdk::ConversionError {})?,
                     },
@@ -4137,28 +4135,29 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, ContractExecutable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &ContractExecutable,
             ) -> Result<Self, soroban_sdk::ConversionError> {
-                use soroban_sdk::{TryFromVal, TryIntoVal};
-                match val {
+                use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                let len: usize = match val {
                     ContractExecutable::Wasm(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Wasm")?.to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Wasm")?.to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
                     ContractExecutable::ExternalRef(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"ExternalRef")?.to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"ExternalRef")?.to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
-                }
+                };
+                Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
             }
         }
         #[automatically_derived]
@@ -4822,7 +4821,7 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for Context {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &soroban_sdk::Val,
@@ -4834,10 +4833,16 @@ mod test {
                     "CreateContractWithCtorHostFn",
                 ];
                 let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-                let mut iter = vec.try_iter();
-                let discriminant: soroban_sdk::Symbol = iter
-                    .next()
-                    .ok_or(soroban_sdk::ConversionError)??
+                let len = vec.len() as usize;
+                if len == 0 || len > 2 {
+                    return Err(soroban_sdk::ConversionError);
+                }
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+                let discriminant: soroban_sdk::Symbol = vals[0]
                     .try_into_val(env)
                     .map_err(|_| soroban_sdk::ConversionError)?;
                 Ok(
@@ -4845,34 +4850,22 @@ mod test {
                         as usize
                     {
                         0 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::Contract(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::Contract(vals[1].try_into_val(env)?)
                         }
                         1 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::CreateContractHostFn(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::CreateContractHostFn(vals[1].try_into_val(env)?)
                         }
                         2 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::CreateContractWithCtorHostFn(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::CreateContractWithCtorHostFn(vals[1].try_into_val(env)?)
                         }
                         _ => Err(soroban_sdk::ConversionError {})?,
                     },
@@ -4882,40 +4875,39 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, Context> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &Context,
             ) -> Result<Self, soroban_sdk::ConversionError> {
-                use soroban_sdk::{TryFromVal, TryIntoVal};
-                match val {
+                use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                let len: usize = match val {
                     Context::Contract(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Contract")?.to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Contract")?.to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
                     Context::CreateContractHostFn(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"CreateContractHostFn")?
-                                .to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"CreateContractHostFn")?
+                            .to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
                     Context::CreateContractWithCtorHostFn(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(
-                                env,
-                                &"CreateContractWithCtorHostFn",
-                            )?
-                            .to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(
+                            env,
+                            &"CreateContractWithCtorHostFn",
+                        )?
+                        .to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
-                }
+                };
+                Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
             }
         }
         #[automatically_derived]
@@ -5655,7 +5647,7 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for InvokerContractAuthEntry {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &soroban_sdk::Val,
@@ -5667,10 +5659,16 @@ mod test {
                     "CreateContractWithCtorHostFn",
                 ];
                 let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-                let mut iter = vec.try_iter();
-                let discriminant: soroban_sdk::Symbol = iter
-                    .next()
-                    .ok_or(soroban_sdk::ConversionError)??
+                let len = vec.len() as usize;
+                if len == 0 || len > 2 {
+                    return Err(soroban_sdk::ConversionError);
+                }
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+                let discriminant: soroban_sdk::Symbol = vals[0]
                     .try_into_val(env)
                     .map_err(|_| soroban_sdk::ConversionError)?;
                 Ok(
@@ -5678,34 +5676,22 @@ mod test {
                         as usize
                     {
                         0 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::Contract(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::Contract(vals[1].try_into_val(env)?)
                         }
                         1 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::CreateContractHostFn(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::CreateContractHostFn(vals[1].try_into_val(env)?)
                         }
                         2 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::CreateContractWithCtorHostFn(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::CreateContractWithCtorHostFn(vals[1].try_into_val(env)?)
                         }
                         _ => Err(soroban_sdk::ConversionError {})?,
                     },
@@ -5715,40 +5701,39 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, InvokerContractAuthEntry> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &InvokerContractAuthEntry,
             ) -> Result<Self, soroban_sdk::ConversionError> {
-                use soroban_sdk::{TryFromVal, TryIntoVal};
-                match val {
+                use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                let len: usize = match val {
                     InvokerContractAuthEntry::Contract(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Contract")?.to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Contract")?.to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
                     InvokerContractAuthEntry::CreateContractHostFn(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"CreateContractHostFn")?
-                                .to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"CreateContractHostFn")?
+                            .to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
                     InvokerContractAuthEntry::CreateContractWithCtorHostFn(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(
-                                env,
-                                &"CreateContractWithCtorHostFn",
-                            )?
-                            .to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(
+                            env,
+                            &"CreateContractWithCtorHostFn",
+                        )?
+                        .to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
-                }
+                };
+                Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
             }
         }
         #[automatically_derived]
@@ -6472,7 +6457,7 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for Executable {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &soroban_sdk::Val,
@@ -6480,10 +6465,16 @@ mod test {
                 use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
                 const CASES: &'static [&'static str] = &["Wasm", "StellarAsset", "Account"];
                 let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-                let mut iter = vec.try_iter();
-                let discriminant: soroban_sdk::Symbol = iter
-                    .next()
-                    .ok_or(soroban_sdk::ConversionError)??
+                let len = vec.len() as usize;
+                if len == 0 || len > 2 {
+                    return Err(soroban_sdk::ConversionError);
+                }
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+                let discriminant: soroban_sdk::Symbol = vals[0]
                     .try_into_val(env)
                     .map_err(|_| soroban_sdk::ConversionError)?;
                 Ok(
@@ -6491,23 +6482,19 @@ mod test {
                         as usize
                     {
                         0 => {
-                            if iter.len() > 1usize {
+                            if len != 2 {
                                 return Err(soroban_sdk::ConversionError);
                             }
-                            Self::Wasm(
-                                iter.next()
-                                    .ok_or(soroban_sdk::ConversionError)??
-                                    .try_into_val(env)?,
-                            )
+                            Self::Wasm(vals[1].try_into_val(env)?)
                         }
                         1 => {
-                            if iter.len() > 0 {
+                            if len != 1 {
                                 return Err(soroban_sdk::ConversionError);
                             }
                             Self::StellarAsset
                         }
                         2 => {
-                            if iter.len() > 0 {
+                            if len != 1 {
                                 return Err(soroban_sdk::ConversionError);
                             }
                             Self::Account
@@ -6520,31 +6507,32 @@ mod test {
         #[automatically_derived]
         impl soroban_sdk::TryFromVal<soroban_sdk::Env, Executable> for soroban_sdk::Val {
             type Error = soroban_sdk::ConversionError;
-            #[inline(always)]
+            #[inline]
             fn try_from_val(
                 env: &soroban_sdk::Env,
                 val: &Executable,
             ) -> Result<Self, soroban_sdk::ConversionError> {
-                use soroban_sdk::{TryFromVal, TryIntoVal};
-                match val {
+                use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+                let mut vals = [
+                    soroban_sdk::Val::VOID.to_val(),
+                    soroban_sdk::Val::VOID.to_val(),
+                ];
+                let len: usize = match val {
                     Executable::Wasm(ref value0) => {
-                        let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                            soroban_sdk::Symbol::try_from_val(env, &"Wasm")?.to_val(),
-                            value0.try_into_val(env)?,
-                        );
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Wasm")?.to_val();
+                        vals[1] = value0.try_into_val(env)?;
+                        2
                     }
                     Executable::StellarAsset => {
-                        let tup: (soroban_sdk::Val,) =
-                            (soroban_sdk::Symbol::try_from_val(env, &"StellarAsset")?.to_val(),);
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"StellarAsset")?.to_val();
+                        1
                     }
                     Executable::Account => {
-                        let tup: (soroban_sdk::Val,) =
-                            (soroban_sdk::Symbol::try_from_val(env, &"Account")?.to_val(),);
-                        tup.try_into_val(env).map_err(Into::into)
+                        vals[0] = soroban_sdk::Symbol::try_from_val(env, &"Account")?.to_val();
+                        1
                     }
-                }
+                };
+                Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
             }
         }
         #[automatically_derived]

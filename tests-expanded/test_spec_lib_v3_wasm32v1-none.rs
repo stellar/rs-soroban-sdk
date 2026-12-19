@@ -1076,7 +1076,7 @@ impl EnumA {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumA {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -1084,29 +1084,32 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumA {
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
         const CASES: &'static [&'static str] = &["V1", "V2", "V3"];
         let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-        let mut iter = vec.try_iter();
-        let discriminant: soroban_sdk::Symbol = iter
-            .next()
-            .ok_or(soroban_sdk::ConversionError)??
+        let len = vec.len() as usize;
+        if len == 0 || len > 1 {
+            return Err(soroban_sdk::ConversionError);
+        }
+        let mut vals = [soroban_sdk::Val::VOID.to_val()];
+        env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+        let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
             .map_err(|_| soroban_sdk::ConversionError)?;
         Ok(
             match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize
             {
                 0 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::V1
                 }
                 1 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::V2
                 }
                 2 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::V3
@@ -1119,29 +1122,28 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumA {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, EnumA> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &EnumA,
     ) -> Result<Self, soroban_sdk::ConversionError> {
-        use soroban_sdk::{TryFromVal, TryIntoVal};
-        match val {
+        use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+        let mut vals = [soroban_sdk::Val::VOID.to_val()];
+        let len: usize = match val {
             EnumA::V1 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val();
+                1
             }
             EnumA::V2 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val();
+                1
             }
             EnumA::V3 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val();
+                1
             }
-        }
+        };
+        Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
     }
 }
 #[automatically_derived]
@@ -1306,7 +1308,7 @@ impl EnumB {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumB {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -1314,43 +1316,39 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumB {
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
         const CASES: &'static [&'static str] = &["V1", "V2", "V3"];
         let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-        let mut iter = vec.try_iter();
-        let discriminant: soroban_sdk::Symbol = iter
-            .next()
-            .ok_or(soroban_sdk::ConversionError)??
+        let len = vec.len() as usize;
+        if len == 0 || len > 3 {
+            return Err(soroban_sdk::ConversionError);
+        }
+        let mut vals = [
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+        ];
+        env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+        let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
             .map_err(|_| soroban_sdk::ConversionError)?;
         Ok(
             match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize
             {
                 0 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::V1
                 }
                 1 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::V2(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::V2(vals[1].try_into_val(env)?)
                 }
                 2 => {
-                    if iter.len() > 2usize {
+                    if len != 3 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::V3(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::V3(vals[1].try_into_val(env)?, vals[2].try_into_val(env)?)
                 }
                 _ => Err(soroban_sdk::ConversionError {})?,
             },
@@ -1360,34 +1358,35 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumB {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, EnumB> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &EnumB,
     ) -> Result<Self, soroban_sdk::ConversionError> {
-        use soroban_sdk::{TryFromVal, TryIntoVal};
-        match val {
+        use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+        let mut vals = [
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+        ];
+        let len: usize = match val {
             EnumB::V1 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val();
+                1
             }
             EnumB::V2(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
             EnumB::V3(ref value0, ref value1) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val(),
-                    value0.try_into_val(env)?,
-                    value1.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                vals[2] = value1.try_into_val(env)?;
+                3
             }
-        }
+        };
+        Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
     }
 }
 #[automatically_derived]
@@ -1547,7 +1546,7 @@ impl EnumC {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumC {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &soroban_sdk::Val,
@@ -1555,40 +1554,38 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumC {
         use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
         const CASES: &'static [&'static str] = &["V1", "V2", "V3"];
         let vec: soroban_sdk::Vec<soroban_sdk::Val> = val.try_into_val(env)?;
-        let mut iter = vec.try_iter();
-        let discriminant: soroban_sdk::Symbol = iter
-            .next()
-            .ok_or(soroban_sdk::ConversionError)??
+        let len = vec.len() as usize;
+        if len == 0 || len > 2 {
+            return Err(soroban_sdk::ConversionError);
+        }
+        let mut vals = [
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+        ];
+        env.vec_unpack_to_slice(vec.to_object(), &mut vals[..len])?;
+        let discriminant: soroban_sdk::Symbol = vals[0]
             .try_into_val(env)
             .map_err(|_| soroban_sdk::ConversionError)?;
         Ok(
             match u32::from(env.symbol_index_in_strs(discriminant.to_symbol_val(), CASES)?) as usize
             {
                 0 => {
-                    if iter.len() > 0 {
+                    if len != 1 {
                         return Err(soroban_sdk::ConversionError);
                     }
                     Self::V1
                 }
                 1 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::V2(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::V2(vals[1].try_into_val(env)?)
                 }
                 2 => {
-                    if iter.len() > 1usize {
+                    if len != 2 {
                         return Err(soroban_sdk::ConversionError);
                     }
-                    Self::V3(
-                        iter.next()
-                            .ok_or(soroban_sdk::ConversionError)??
-                            .try_into_val(env)?,
-                    )
+                    Self::V3(vals[1].try_into_val(env)?)
                 }
                 _ => Err(soroban_sdk::ConversionError {})?,
             },
@@ -1598,33 +1595,33 @@ impl soroban_sdk::TryFromVal<soroban_sdk::Env, soroban_sdk::Val> for EnumC {
 #[automatically_derived]
 impl soroban_sdk::TryFromVal<soroban_sdk::Env, EnumC> for soroban_sdk::Val {
     type Error = soroban_sdk::ConversionError;
-    #[inline(always)]
+    #[inline]
     fn try_from_val(
         env: &soroban_sdk::Env,
         val: &EnumC,
     ) -> Result<Self, soroban_sdk::ConversionError> {
-        use soroban_sdk::{TryFromVal, TryIntoVal};
-        match val {
+        use soroban_sdk::{EnvBase, TryFromVal, TryIntoVal};
+        let mut vals = [
+            soroban_sdk::Val::VOID.to_val(),
+            soroban_sdk::Val::VOID.to_val(),
+        ];
+        let len: usize = match val {
             EnumC::V1 => {
-                let tup: (soroban_sdk::Val,) =
-                    (soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val(),);
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V1")?.to_val();
+                1
             }
             EnumC::V2(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V2")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
             EnumC::V3(ref value0) => {
-                let tup: (soroban_sdk::Val, soroban_sdk::Val) = (
-                    soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val(),
-                    value0.try_into_val(env)?,
-                );
-                tup.try_into_val(env).map_err(Into::into)
+                vals[0] = soroban_sdk::Symbol::try_from_val(env, &"V3")?.to_val();
+                vals[1] = value0.try_into_val(env)?;
+                2
             }
-        }
+        };
+        Ok(env.vec_new_from_slice(&vals[..len])?.to_val())
     }
 }
 #[automatically_derived]

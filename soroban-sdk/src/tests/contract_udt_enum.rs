@@ -75,6 +75,29 @@ fn test_error_on_partial_decode() {
 }
 
 #[test]
+fn test_error_on_wrong_length_decode() {
+    let env = Env::default();
+
+    // An empty vec has no variant name.
+    let vec: Vec<Val> = vec![&env];
+    let udt = Udt::try_from_val(&env, &vec.to_val());
+    assert_eq!(udt, Err(ConversionError));
+
+    // A tuple like variant missing its value.
+    let vec: Vec<Val> = vec![&env, symbol_short!("Bbb").into_val(&env)];
+    let udt = Udt::try_from_val(&env, &vec.to_val());
+    assert_eq!(udt, Err(ConversionError));
+
+    // A vec longer than any variant of the enum.
+    let mut vec: Vec<Val> = vec![&env, Symbol::new(&env, "MaxFields").into_val(&env)];
+    for i in 0..13u32 {
+        vec.push_back(i.into());
+    }
+    let udt = Udt::try_from_val(&env, &vec.to_val());
+    assert_eq!(udt, Err(ConversionError));
+}
+
+#[test]
 fn round_trips() {
     let env = Env::default();
 
