@@ -81,7 +81,7 @@ jobs:
       with:
         deno-version: v2.x
 
-    - uses: stellar/stellar-cli@v30.0.1
+    - uses: stellar/stellar-cli@v30.1.0
 
     - uses: stellar/actions/rust-cache@main
 
